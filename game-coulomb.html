@@ -298,14 +298,19 @@ const AI={
   badge(){$('aiBadge').textContent=this.cfg?'已开启':'未配置';$('aiBadge').className='aibadge '+(this.cfg?'on':'off');},
   async ask(sys,user){
     if(!this.cfg||!this.cfg.key)return null;
+    this.lastErr=null;
     try{
       const r=await fetch(this.cfg.endpoint,{method:'POST',
         headers:{'Content-Type':'application/json','Authorization':'Bearer '+this.cfg.key},
         body:JSON.stringify({model:this.cfg.model||'glm-4-flash',temperature:0.9,
           messages:[{role:'system',content:sys},{role:'user',content:user}]})});
-      const j=await r.json();
-      return (j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||null;
-    }catch(e){return null;}
+      const j=await r.json().catch(()=>null);
+      if(!j){this.lastErr='HTTP '+r.status+'，响应无法解析';return null;}
+      if(j.error){this.lastErr=(j.error.message||j.error.code||'接口返回错误')+'（HTTP '+r.status+'）';return null;}
+      const txt=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+      if(!txt){this.lastErr='HTTP '+r.status+'，接口未返回内容';return null;}
+      return txt;
+    }catch(e){this.lastErr='网络或跨域错误：'+e.message+'（浏览器被接口拦截，请换支持浏览器直连的平台，如硅基流动）';return null;}
   }
 };
 AI.load();
@@ -655,7 +660,7 @@ STAGES.forEach((s,i)=>{
       '\n用户提出了他对下面这个现象的解释。请回应：1)引用他解释里的核心词；2)提出1到2个【你这个时代】能想到的追问或反例；3)绝对禁止使用未来的知识或历史结局；4)绝不判定对错；5)不超过90字，中文，同行讨论口吻，不要客套。';
     AI.ask(sys,'现象：'+s.recall+'\n我的解释：'+v).then(t=>{
       if(t){rep.innerHTML='<b>同行：</b>'+t+'<div class="muted aiopt">—— AI 扮演 · '+s.p+'</div>';}
-      else{rep.innerHTML=fallbackComp(i,v)+'<div class="muted aiopt">—— 离线引导（未配置 AI 或连接失败）</div>';}
+      else{rep.innerHTML=fallbackComp(i,v)+'<div class="muted aiopt">—— 离线引导（AI 调用失败：'+(AI.lastErr||'未配置 AI Key')+'）</div>';}
       cbtn.style.display='inline-block';
     });
     cbtn.onclick=()=>go(STAGE_BASE+i*4+2);
@@ -681,7 +686,7 @@ STAGES.forEach((s,i)=>{
       if(t){rep.innerHTML='<b>同行：</b>'+t+'<div class="muted aiopt">—— AI 扮演 · '+s.p+'</div>';}
       else{
         let fb=key?s.testRes[key]:'没人试过这个路子——它可能打开新门，也可能一无所获，只有做了才知道。';
-        rep.innerHTML='<b>同行：</b>'+fb+'<div class="muted aiopt">—— 离线引导（未配置 AI 或连接失败）</div>';
+        rep.innerHTML='<b>同行：</b>'+fb+'<div class="muted aiopt">—— 离线引导（AI 调用失败：'+(AI.lastErr||'未配置 AI Key')+'）</div>';
       }
       cbtn.style.display='inline-block';
     });
