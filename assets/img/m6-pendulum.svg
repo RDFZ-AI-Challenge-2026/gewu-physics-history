@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" role="img" aria-labelledby="t2 d2">
+  <title id="t2">马略特的单摆碰撞实验</title>
+  <desc id="d2">两只球各吊在等长细线上。左球拉到高度 h 释放，撞上静止的右球后几乎停下，右球升到相近的高度 h-prime。用升高代替速度测量，不需要秒表。</desc>
+
+  <rect width="680" height="400" fill="#ffffff"/>
+
+  <g stroke="#17181c" stroke-width="1.4" fill="none">
+    <path d="M70 60h540"/>
+    <path d="M70 60v-10M120 60v-10M170 60v-10M220 60v-10M270 60v-10M320 60v-10M370 60v-10M420 60v-10M470 60v-10M520 60v-10M570 60v-10M610 60v-10" stroke-width="0.8"/>
+  </g>
+
+  <g stroke="#17181c" fill="none" stroke-width="1.2">
+    <path d="M220 60L104 268"/>
+    <circle cx="100" cy="274" r="11" fill="#BA7517" stroke="#854F0B" stroke-width="1.1"/>
+    <path d="M420 60v234" stroke-dasharray="3 4" stroke="#8B8B90"/>
+    <circle cx="420" cy="300" r="11" fill="#ffffff" stroke="#17181c" stroke-width="1.2"/>
+  </g>
+
+  <g stroke="#B4B2A9" fill="none" stroke-width="1">
+    <path d="M104 268Q157 309 209 300" stroke-dasharray="3 4"/>
+    <path d="M420 60L536 268"/>
+    <circle cx="540" cy="274" r="11" fill="none" stroke="#B4B2A9" stroke-width="1"/>
+    <path d="M431 300Q484 309 536 268" stroke-dasharray="3 4"/>
+  </g>
+
+  <g stroke="#17181c" fill="none" stroke-width="1">
+    <path d="M60 300h40M55 300v-0"/>
+    <path d="M100 300v-26"/>
+    <path d="M96 296l4-8 4 8" stroke-width="1.1"/>
+    <path d="M580 300h-36"/>
+    <path d="M544 300v-26"/>
+    <path d="M540 296l4-8 4 8" stroke-width="1.1"/>
+  </g>
+
+  <circle cx="220" cy="60" r="3" fill="#17181c"/>
+  <circle cx="420" cy="60" r="3" fill="#17181c"/>
+
+  <g font-family="-apple-system, 'PingFang SC', sans-serif" fill="#17181c">
+    <text x="232" y="160" font-size="11.5" fill="#5F5E5A" transform="rotate(0)">摆长 L</text>
+    <text x="28" y="272" font-size="12" font-weight="500">h</text>
+    <text x="28" y="288" font-size="10.5" fill="#5F5E5A">释放高度</text>
+    <text x="592" y="272" font-size="12" font-weight="500">h′</text>
+    <text x="592" y="288" font-size="10.5" fill="#5F5E5A">碰后升高</text>
+
+    <text x="446" y="330" font-size="11" fill="#8B8B90">静止</text>
+    <text x="452" y="252" font-size="11" fill="#8B8B90">被撞后摆起</text>
+
+    <text x="20" y="378" font-size="11" fill="#8B8B90">碰前速度由 h 算出，碰后速度由 h′ 算出——都不需要测时间。摆起高度相同，说明速度交换。</text>
+  </g>
+</svg>

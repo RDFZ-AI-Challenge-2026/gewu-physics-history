@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模板 · 格物</title>
+<link rel="stylesheet" href="shared/theme.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="deck">
+
+    <section class="page">
+      <span class="tag">力学 · 模板</span>
+      <h1>这是一页的标题</h1>
+      <p class="lead">每一页只说一件事。用户翻页的成本很高，不要在一页里塞三件事。</p>
+      <p>正文放事实、放史料、放图。<strong>不要放结论</strong>——结论留给用户自己写。</p>
+    </section>
+
+    <section class="page">
+      <h2>第二页：让用户先写</h2>
+      <label class="field">
+        <span class="lb">你觉得会怎样？写下你的判断和理由。</span>
+        <textarea id="guess" placeholder="不用写对，写清楚你怎么想的就行。"></textarea>
+      </label>
+      <button class="btn" id="submit">说出我的想法</button>
+      <div class="ai-said" id="aiBox" style="display:none">
+        <span class="who">同行</span>
+        <div class="txt" id="aiText"></div>
+        <div class="sys" id="aiSys"></div>
+      </div>
+    </section>
+
+    <section class="page">
+      <h2>第三页：对照历史</h2>
+      <p>这一页才揭晓当年的人怎么做。</p>
+
+      <div class="source">
+        <div class="hd">史料</div>
+        郭奕玲、沈慧君《物理学史》第 2 版，p.19。
+      </div>
+
+      <figure style="margin:24px 0">
+        <img src="assets/img/m2-incline.svg" alt="伽利略斜面实验装置" style="width:100%;height:auto">
+        <figcaption class="small muted" style="margin-top:8px">图为自绘示意图，非扫描件。</figcaption>
+      </figure>
+
+      <div class="hint-box" id="hintBox"></div>
+      <button class="btn ghost sm" id="hintBtn">给我一条提示</button>
+
+      <div style="margin-top:28px">
+        <button class="btn ghost sm" id="dl">下载实验报告</button>
+      </div>
+
+      <footer class="foot">
+        <span>格物 GeWu · 力学模板</span>
+        <a href="mech.html">← 返回力学地图</a>
+      </footer>
+    </section>
+
+  </div>
+</div>
+
+<div class="pager">
+  <button class="btn ghost sm" id="prev">上一步</button>
+  <span class="mid" id="pnum"></span>
+  <button class="btn sm" id="next">下一步</button>
+</div>
+
+<script src="shared/ui.js"></script>
+<script src="shared/ai.js"></script>
+<script>
+(function () {
+  var deck = new GW.Deck({ total: 3 });
+
+  var hint = new GW.Hint({
+    items: ['先想想有没有办法让下落变慢。', '斜面上的加速度比自由落体小得多。'],
+    key: 'template'
+  });
+
+  var submit = document.getElementById('submit');
+  var guess = document.getElementById('guess');
+  var aiBox = document.getElementById('aiBox');
+  var aiText = document.getElementById('aiText');
+  var aiSys = document.getElementById('aiSys');
+
+  submit.addEventListener('click', function () {
+    var text = guess.value.trim();
+    if (!text) { guess.focus(); return; }
+    GW.Report.set('我的判断', text);
+
+    submit.disabled = true;
+    submit.textContent = '对方正在想……';
+
+    GW.AI.ask({ era: 'm2', text: text }).then(function (r) {
+      aiBox.style.display = 'block';
+      aiText.textContent = r.text;
+      aiSys.textContent = r.offline
+        ? '—— 离线引导（' + (r.err || '未配置 AI') + '）'
+        : '—— AI 扮演 · 同时代的同行';
+      GW.Report.set('同行回应', r.text);
+      submit.textContent = '已说出';
+    });
+  });
+
+  document.getElementById('dl').addEventListener('click', function () {
+    GW.Report.download('实验报告-模板', '力学 · 模板');
+  });
+})();
+</script>
+</body>
+</html>
