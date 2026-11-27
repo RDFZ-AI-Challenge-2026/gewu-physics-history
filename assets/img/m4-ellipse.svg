@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" role="img" aria-labelledby="t d">
+  <title id="t">开普勒的椭圆与面积定律</title>
+  <desc id="d">行星沿椭圆运行，太阳位于一个焦点上。相等时间内扫过的面积相等，所以在近日点走得快、在远日点走得慢。</desc>
+
+  <rect width="680" height="420" fill="#ffffff"/>
+
+  <ellipse cx="330" cy="205" rx="215" ry="170" fill="none" stroke="#17181c" stroke-width="1.6"/>
+
+  <circle cx="198" cy="205" r="9" fill="#BA7517" stroke="#854F0B" stroke-width="1.1"/>
+  <g stroke="#BA7517" stroke-width="1">
+    <path d="M198 190v-8M198 228v-8M183 205h-8M221 205h-8"/>
+  </g>
+
+  <circle cx="462" cy="205" r="2.6" fill="none" stroke="#8B8B90" stroke-width="1"/>
+
+  <g stroke="#B4B2A9" stroke-width="1" fill="none" stroke-dasharray="4 4">
+    <path d="M198 205H115"/>
+    <path d="M198 205H545"/>
+  </g>
+
+  <g fill="none" stroke="#3056d3" stroke-width="1.6">
+    <path d="M128 176l-10-12M128 234l-10 12"/>
+    <path d="M528 176l10-12M528 234l10 12"/>
+  </g>
+
+  <path d="M330 205v150" stroke="#e7e7e9" stroke-width="1" fill="none"/>
+  <circle cx="330" cy="205" r="2" fill="#8B8B90"/>
+
+  <g font-family="-apple-system, 'PingFang SC', sans-serif" fill="#17181c">
+    <text x="182" y="186" font-size="11.5" fill="#854F0B">太阳</text>
+    <text x="182" y="240" font-size="10.5" fill="#5F5E5A">（在一个焦点上）</text>
+
+    <text x="86" y="196" font-size="11.5">近日点</text>
+    <text x="86" y="212" font-size="10.5" fill="#3056d3">这里快</text>
+
+    <text x="500" y="196" font-size="11.5">远日点</text>
+    <text x="500" y="212" font-size="10.5" fill="#3056d3">这里慢</text>
+
+    <text x="248" y="378" font-size="11" fill="#8B8B90">同样长的时间里，扫过的面积一样大——所以靠近太阳时只能走得更快。</text>
+
+    <text x="604" y="200" font-size="10.5" fill="#8B8B90">另一焦点</text>
+    <path d="M600 204l-20 2" stroke="#B4B2A9" stroke-width="0.7"/>
+  </g>
+</svg>

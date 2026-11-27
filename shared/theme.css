@@ -241,6 +241,9 @@ th { font-weight: 600; font-size: 13px; color: var(--sub); }
 .portrait.lg { max-width: 200px; }
 .portrait.sm { max-width: 88px; }
 
+/* 油画人像和现代黑白界面容易打架时，加 .mono 统一成灰阶 */
+.portrait.mono { filter: grayscale(1) contrast(1.04) brightness(1.02); }
+
 .who-card {
   display: flex;
   gap: 16px;

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" role="img" aria-labelledby="t d">
+  <title id="t">伽利略的双斜面</title>
+  <desc id="d">球从左侧斜面同一高度释放，滚下后沿右侧斜面上升，几乎回到原来的高度；把右侧斜面放得越平，球走得越远。</desc>
+
+  <rect width="680" height="400" fill="#ffffff"/>
+
+  <g stroke="#17181c" fill="none" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M110 118 L330 322"/>
+    <path d="M330 322 L610 156"/>
+    <path d="M110 118 L110 322 L610 322 L610 156"/>
+  </g>
+
+  <path d="M110 118 L330 322" stroke="#17181c" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M330 322 L610 156" stroke="#17181c" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0"/>
+
+  <circle cx="110" cy="118" r="4" fill="#17181c"/>
+  <circle cx="330" cy="322" r="4" fill="#17181c"/>
+  <circle cx="610" cy="156" r="4" fill="#17181c"/>
+
+  <circle cx="196" cy="196" r="11" fill="#BA7517" stroke="#854F0B" stroke-width="1.1"/>
+  <path d="M208 208l14 14" stroke="#854F0B" stroke-width="1.1"/>
+  <path d="M219 219l3 7M219 219l-7-3" stroke="#854F0B" stroke-width="1.1"/>
+
+  <circle cx="496" cy="227" r="9" fill="none" stroke="#B4B2A9" stroke-width="1.1" stroke-dasharray="3 3"/>
+
+  <g stroke="#B4B2A9" fill="none" stroke-width="1" stroke-dasharray="4 4">
+    <path d="M110 118H40"/>
+    <path d="M610 156H644"/>
+  </g>
+
+  <path d="M126 322A24 24 0 0 0 130 305" fill="none" stroke="#17181c" stroke-width="1"/>
+  <path d="M556 322A52 52 0 0 1 566 296" fill="none" stroke="#3056d3" stroke-width="1.4"/>
+
+  <g font-family="-apple-system, 'PingFang SC', sans-serif" fill="#17181c">
+    <text x="18" y="112" font-size="11.5" font-weight="500">同一高度</text>
+    <text x="18" y="128" font-size="11" fill="#5F5E5A">释放，不推</text>
+
+    <text x="238" y="252" font-size="11.5">黄铜球</text>
+    <path d="M236 256l-28 16" stroke="#B4B2A9" stroke-width="0.7"/>
+
+    <text x="452" y="200" font-size="11.5" fill="#5F5E5A">几乎回到原高度</text>
+    <path d="M492 206l6 14" stroke="#B4B2A9" stroke-width="0.7"/>
+
+    <text x="574" y="288" font-size="11.5" fill="#3056d3">倾角可调</text>
+    <text x="574" y="304" font-size="11" fill="#5F5E5A">越小走得越远</text>
+
+    <text x="18" y="368" font-size="11" fill="#8B8B90">把右侧斜面一直放平，球要回到原来的高度就只能一直走——这正是惯性定律的入口。</text>
+  </g>
+</svg>
