@@ -225,6 +225,35 @@ table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 16px 
 th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
 th { font-weight: 600; font-size: 13px; color: var(--sub); }
 
+/* ── 人物像 ──────────────────────────── */
+
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 132px;
+  aspect-ratio: 1 / 0.9;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: #fff;
+}
+.portrait.lg { max-width: 200px; }
+.portrait.sm { max-width: 88px; }
+
+.who-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+}
+.who-card .meta { flex: 1; min-width: 0; }
+.who-card .nm { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.who-card .yr { font-size: 12px; color: var(--sub); margin-top: 2px; }
+
 /* ── 页脚 ────────────────────────────── */
 
 .foot {
