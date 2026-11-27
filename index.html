@@ -95,9 +95,9 @@
       <svg viewBox="0 0 34 34"><path d="M14 6a3 3 0 0 1 6 0v13a6 6 0 1 1-6 0z"/><circle cx="17" cy="24" r="2"/></svg>
       <div class="name">热</div><div class="st">建设中</div>
     </div>
-    <div class="mod locked" data-m="force">
+    <div class="mod open" data-m="force">
       <svg viewBox="0 0 34 34"><path d="M5 26 26 8M26 8h-8M26 8v8M5 26h8M5 26v-8"/></svg>
-      <div class="name">力</div><div class="st">建设中</div>
+      <div class="name">力</div><div class="st">1 / 8 关开放</div>
     </div>
   </div>
 
@@ -150,7 +150,64 @@
     <p class="note">六关是一条完整的推理链：琥珀之谜发现"电"的存在，雷电实验证明天上地下是同一种东西，杜菲分出两种电荷，<b>库仑把力变成公式</b>，伏打让电持续流动，法拉第让磁生出电。<b>但你不必从头玩起</b>——每一关都是独立的游戏，从任何一关进入都能玩懂；只有连起来通关，才能看到这条链完整的样子。</p>
   </section>
 
-  <footer>
+  <!-- 力学知识地图 -->
+  <section id="mapMech" style="display:none">
+    <div class="map-head">
+      <h2>力 · 运动需要原因吗</h2>
+      <span class="muted">八关沿着同一个问题往下问</span>
+    </div>
+    <div class="chain" id="chainMech">
+      <div class="node locked">
+        <div class="no">01 · 初中</div>
+        <div class="t">希腊人的世界</div>
+        <div class="d">一个主流，几种异端。为什么反对的声音一直有，却两千年没赢？</div>
+        <span class="go">建设中</span>
+      </div>
+      <div class="node playable" onclick="location.href='m2-fall.html'">
+        <div class="no">02 · 初中</div>
+        <div class="t">落体之争</div>
+        <div class="d">他说重物落得快——可谁测过？斜塔故事站不住，真相更绕。</div>
+        <span class="go">进入 →</span>
+      </div>
+      <div class="node locked">
+        <div class="no">03 · 高中</div>
+        <div class="t">为什么物体会停下来</div>
+        <div class="d">斜面一放平，球居然不停。伽利略自己还错了一回。</div>
+        <span class="go">建设中</span>
+      </div>
+      <div class="node locked">
+        <div class="no">04 · 高中</div>
+        <div class="t">天空为什么守规矩</div>
+        <div class="d">第谷的数据把开普勒逼到椭圆上，他错在 8 弧分。</div>
+        <span class="go">建设中</span>
+      </div>
+      <div class="node locked">
+        <div class="no">05 · 高中</div>
+        <div class="t">苹果与月亮</div>
+        <div class="d">平方反比谁都想到了，缺的是证明——他磨了二十年。</div>
+        <span class="go">建设中</span>
+      </div>
+      <div class="node locked">
+        <div class="no">06 · 高中</div>
+        <div class="t">两个球撞在一起</div>
+        <div class="d">定律有了，可它凭什么可信？自己找一次守恒量。</div>
+        <span class="go">建设中</span>
+      </div>
+      <div class="node locked">
+        <div class="no">07 · 拓展</div>
+        <div class="t">力学换了语言</div>
+        <div class="d">那半个 mv² 去哪了？争论五十年，逼出了能量。</div>
+        <span class="go">建设中</span>
+      </div>
+      <div class="node locked">
+        <div class="no">08 · 拓展</div>
+        <div class="t">完美的裂缝</div>
+        <div class="d">水桶实验、马赫的反驳、爱因斯坦接住。</div>
+        <span class="go">建设中</span>
+      </div>
+    </div>
+    <p class="note">八关是一条链：每一关的入口都是<b>上一关没答完的那个问题</b>。第 1 关还在做，但<b>第 2 关可以独立进入</b>——它自己就是完整的。</p>
+  </section>
     <span>格物 GeWu · 原型 v0.2 · 反馈入口见项目 README</span>
     <span>动效 <a href="https://github.com/juliangarnier/anime" target="_blank">anime.js (MIT)</a> · 实验模拟思路参考 <a href="https://phet.colorado.edu/" target="_blank">PhET</a></span>
   </footer>
@@ -162,12 +219,17 @@ function showToast(t){toast.textContent=t;toast.style.opacity=1;clearTimeout(toa
 document.querySelectorAll('.mod').forEach(m=>{
   m.addEventListener('click',()=>{
     if(m.classList.contains('open')){
-      document.getElementById('map').style.display='block';
-      showToast('电学 · 发现之路');
-      if(window.anime)anime({targets:'#chain .node',translateY:[14,0],opacity:[0,1],delay:anime.stagger(70),duration:520,easing:'easeOutQuad'});
-      document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});
+      const isForce = m.dataset.m==='force';
+      const box = document.getElementById(isForce?'mapMech':'map');
+      const other = document.getElementById(isForce?'map':'mapMech');
+      if(other) other.style.display='none';
+      box.style.display='block';
+      showToast(isForce?'力学 · 运动需要原因吗':'电学 · 发现之路');
+      const chainSel = isForce?'#chainMech .node':'#chain .node';
+      if(window.anime)anime({targets:chainSel,translateY:[14,0],opacity:[0,1],delay:anime.stagger(70),duration:520,easing:'easeOutQuad'});
+      box.scrollIntoView({behavior:'smooth',block:'start'});
     }else{
-      showToast('「'+m.querySelector('.name').textContent+'」板块建设中，先去玩「电」吧');
+      showToast('「'+m.querySelector('.name').textContent+'」板块建设中');
     }
   });
 });

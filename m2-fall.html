@@ -6,592 +6,923 @@
 <title>力学 02 · 落体之争 · 格物</title>
 <link rel="stylesheet" href="shared/theme.css">
 <style>
-  .lab-grid { display: grid; grid-template-columns: 1fr 120px; gap: 16px; align-items: start; }
-  @media (max-width: 620px) { .lab-grid { grid-template-columns: 1fr; } }
+  /* ── 时代轴：让人知道自己站在哪一年 ── */
+  .rail{display:flex;align-items:center;gap:0;margin:0 0 26px;font-size:11.5px;letter-spacing:.04em;color:var(--sub);user-select:none}
+  .rail .stop{display:flex;align-items:center;gap:7px;padding-right:14px;position:relative}
+  .rail .stop + .stop{padding-left:14px;border-left:1px solid var(--line)}
+  .rail .dot{width:6px;height:6px;border-radius:50%;background:var(--line);transition:.3s}
+  .rail .stop.now{color:var(--ink);font-weight:600}
+  .rail .stop.now .dot{background:var(--accent);box-shadow:0 0 0 3px rgba(48,86,211,.14)}
+  .rail .yr{font-family:var(--mono);font-size:11px}
 
-  .stage { border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; padding: 10px; }
-  #lab { display: block; width: 100%; height: auto; touch-action: none; }
+  /* ── 场景开场 ── */
+  .scene{border-left:2px solid var(--ink);padding:2px 0 2px 22px;margin:6px 0 22px}
+  .scene .where{font-family:var(--mono);font-size:11.5px;color:var(--sub);letter-spacing:.08em;margin-bottom:10px}
+  .scene h1{font-family:var(--serif,Georgia,"Songti SC",serif);font-size:30px;line-height:1.35;font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
 
-  .clock { border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; padding: 10px 8px; }
-  .clock svg { display: block; width: 100%; height: auto; }
-  .clock .rd { text-align: center; font-size: 12px; color: var(--sub); margin-top: 4px; }
-
-  .ctrl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
-  .ctrl label { font-size: 13.5px; color: #3a3b40; display: flex; align-items: center; gap: 8px; flex: 1 1 260px; }
-  input[type="range"] { flex: 1; accent-color: var(--accent); }
-
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-  .seg button {
-    border: 0; background: #fff; padding: 7px 13px; font: inherit; font-size: 13px;
-    cursor: pointer; color: var(--ink); border-right: 1px solid var(--line);
+  /* ── 档案卡：史料不是"资料"，是一份摆在你面前的卷宗 ── */
+  .dossier{
+    position:relative;background:#faf7f0;border:1px solid #e8e1d2;border-radius:var(--r-lg);
+    padding:26px 26px 22px;margin:22px 0;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
   }
-  .seg button:last-child { border-right: 0; }
-  .seg button.on { background: var(--ink); color: #fff; }
+  .dossier::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;background:#c9b98f;border-radius:2px}
+  .dossier .no{position:absolute;right:16px;top:14px;font-family:var(--mono);font-size:10.5px;color:#a89870;letter-spacing:.1em}
+  .dossier .stamp{font-size:11px;color:#8a7b55;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+  .dossier h3{font-family:var(--serif,Georgia,"Songti SC",serif);font-size:19px;font-weight:600;margin:0 0 14px;line-height:1.5}
+  .dossier p{font-size:14.5px;line-height:1.85;color:#3c3a33;margin:0 0 12px}
+  .dossier p:last-child{margin-bottom:0}
+  .dossier .quote{
+    font-family:var(--serif,Georgia,"Songti SC",serif);font-size:16px;line-height:1.9;color:#2b2820;
+    padding:14px 18px;margin:14px 0;background:rgba(255,255,255,.66);border-radius:6px;
+  }
+  .dossier .quote .attr{display:block;font-family:var(--sans,system-ui,sans-serif);font-size:11.5px;color:#8a7b55;margin-top:10px;letter-spacing:.03em}
+  .dossier .note{font-size:12.5px;color:#7a6f52;line-height:1.7;border-top:1px dashed #ded3b8;padding-top:12px;margin-top:16px}
 
-  table.dt { font-variant-numeric: tabular-nums; }
-  table.dt td.num { text-align: right; font-family: var(--mono); font-size: 13.5px; }
-  table.dt tr.new td { background: var(--accent-weak); }
+  /* ── "这和刚才有什么关系" —— 把探索和史料接起来的那句话 ── */
+  .bridge{
+    display:flex;gap:12px;align-items:flex-start;margin:20px 0;
+    font-size:13.5px;line-height:1.8;color:#4a4c52;
+    background:linear-gradient(180deg,rgba(48,86,211,.045),rgba(48,86,211,.015));
+    border:1px solid rgba(48,86,211,.16);border-radius:var(--r-lg);padding:14px 16px;
+  }
+  .bridge b{color:var(--accent);flex:none;font-weight:600}
 
-  .bad { color: #a32d2d; }
-  .good { color: var(--ok); }
+  /* ── 实验台 ── */
+  .lab{display:grid;grid-template-columns:1fr 132px;gap:14px;align-items:start}
+  @media(max-width:680px){.lab{grid-template-columns:1fr}}
+  .stage{border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;padding:8px;position:relative;overflow:hidden}
+  #lab{display:block;width:100%;height:auto}
+  .clock{border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;padding:9px 8px 7px}
+  .clock svg{display:block;width:100%;height:auto}
+  .clock .rd{text-align:center;font-size:11.5px;color:var(--sub);margin-top:2px;font-family:var(--mono)}
 
-  .eq { font-family: var(--mono); font-size: 14px; background: #f7f7f8; padding: 10px 12px; border-radius: var(--r); margin: 12px 0; }
+  .ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 6px}
+  .ctrl label{font-size:13px;color:#3a3b40;display:flex;align-items:center;gap:9px;flex:1 1 250px}
+  .ctrl label b{font-family:var(--mono);font-weight:600;min-width:44px;text-align:right}
+  input[type=range]{flex:1;accent-color:var(--accent);min-width:110px}
 
-  .portrait-row { display: flex; gap: 18px; align-items: flex-start; }
-  .portrait-row .portrait { flex: none; }
-  @media (max-width: 560px) { .portrait-row { flex-direction: column; } }
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:#fff;padding:7px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink);border-right:1px solid var(--line);transition:.15s}
+  .seg button:last-child{border-right:0}
+  .seg button.on{background:var(--ink);color:#fff}
+  .seg button:disabled{opacity:.35;cursor:default}
 
-  .geo { border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; padding: 12px; }
-  .geo svg { display: block; width: 100%; height: auto; }
-  .tri { animation: pulse 2.6s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { opacity: .3 } 50% { opacity: .9 } }
-  @media (prefers-reduced-motion: reduce) { .tri { animation: none; opacity: .6 } }
+  table.dt{width:100%;font-variant-numeric:tabular-nums;font-size:13.5px}
+  table.dt th{font-weight:500;color:var(--sub);font-size:12px;text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+  table.dt td{padding:6px;border-bottom:1px solid #f2f2f3}
+  table.dt td.num{text-align:right;font-family:var(--mono);font-size:13px}
+  table.dt tr.new td{background:rgba(48,86,211,.055)}
+  .warn{font-size:13px;color:#8a4b1f;background:#fdf6ee;border:1px solid #f0dcc3;border-radius:var(--r);padding:11px 14px;margin:12px 0;display:none}
+  .warn.on{display:block}
+
+  .bad{color:#a32d2d}.good{color:#1c7a4a}
+
+  /* ── 器材桌 ── */
+  .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin:16px 0}
+  .tool{border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;padding:13px 12px;cursor:pointer;transition:.16s;position:relative}
+  .tool:hover{border-color:#c9c9cd}
+  .tool.on{border-color:var(--accent);background:rgba(48,86,211,.04);box-shadow:0 0 0 1px var(--accent)}
+  .tool .ic{font-size:19px;line-height:1;margin-bottom:8px;opacity:.75}
+  .tool .nm{font-size:13px;font-weight:500;margin-bottom:3px}
+  .tool .ds{font-size:11.5px;color:var(--sub);line-height:1.55}
+
+  .portrait-row{display:flex;gap:20px;align-items:flex-start}
+  .portrait-row .txt{flex:1;min-width:0}
+  .portrait-row .portrait{flex:none}
+  @media(max-width:580px){.portrait-row{flex-direction:column}.portrait-row .portrait{max-width:150px}}
+
+  .lede{font-size:15px;line-height:1.9;color:#3f4147}
+  .sm{font-size:12.5px;color:var(--sub);line-height:1.75}
+
+  /* 手稿表 */
+  .ms{font-family:var(--mono);font-size:13px;display:inline-block;background:#faf7f0;border:1px solid #e8e1d2;border-radius:8px;padding:14px 18px;line-height:2}
+  .ms .c1{color:#b9482c;font-weight:600}
+  .ms .c3{color:#7a6f52}
+
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;font-size:12.5px}
+  .steps span{background:#f7f7f8;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .steps i{font-style:normal;color:var(--sub);margin-right:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="deck">
 
-  <!-- 1 预测 -->
-  <section class="page">
-    <span class="tag">力学 02 · 1600s</span>
-    <h1>一个重球，一个轻球</h1>
-    <p class="lead">同时松手，谁先落地？</p>
-
-    <div class="portrait-row" style="margin:22px 0">
-      <img src="assets/img/portraits/galileo-flat-b.jpg" alt="伽利略" class="portrait">
-      <p style="margin:0" class="small muted">
-        两千年来，所有人都会说：重的先落。<br>
-        因为重的"更急于回到它该在的地方"。<br><br>
-        <b style="color:var(--ink)">先别急着同意，也别急着反对。写下你的判断。</b>
-      </p>
+  <!-- ══ 1 · 1591 比萨 · 场景 ══ -->
+  <section class="page" data-era="1591">
+    <div class="rail"></div>
+    <div class="scene">
+      <div class="where">1591 · 意大利 · 比萨</div>
+      <h1>你手里有两个球，<br>一个重，一个轻。</h1>
     </div>
+    <p class="lede">教堂的吊灯还在头顶晃。你二十五岁，刚拿到数学教席，年薪六十银币，比同事少一半。</p>
+    <p class="lede">现在，把两个球举到同一高度，同时松手。</p>
 
-    <div class="ctrl" style="margin-bottom:8px">
-      <div class="seg" id="segGuess">
-        <button data-v="heavy" class="on">重的先落</button>
-        <button data-v="light">轻的先落</button>
-        <button data-v="same">同时落地</button>
+    <div class="portrait-row" style="margin-top:22px">
+      <img class="portrait" src="assets/img/portraits/galileo-flat-b.jpg" alt="伽利略，扁平矢量风格插画">
+      <div class="txt">
+        <p class="sm" style="margin-top:0">两千年来，这个问题的答案写在各大学的教科书上：<b>重的落得快</b>。因为重的东西“更急于”回到它该在的地方。</p>
+        <p class="sm">但教科书是两千年前的一个人写的，他自己没做过这个实验。</p>
       </div>
     </div>
+    <div class="pager"><span class="hint" style="font-size:12px;color:var(--sub)">往下翻 →</span></div>
+  </section>
 
-    <label class="field">
-      <span class="lb">为什么？用一句话说明你的理由。</span>
-      <textarea id="reason" placeholder="例如：重的更沉，被地球拉得更用力。"></textarea>
-    </label>
+  <!-- ══ 2 · 你的预测 ══ -->
+  <section class="page" data-era="1591">
+    <div class="rail"></div>
+    <span class="tag">你的判断</span>
+    <h2>你觉得谁会先落地？</h2>
+    <p class="sm">随便选，选错不要紧——这一关里没有人会因为选错而被扣分。</p>
 
-    <button class="btn" id="toDesign">说出我的想法</button>
-    <div class="ai-said" id="ai1" style="display:none">
-      <span class="who">同行</span>
-      <div class="txt" id="ai1t"></div>
-      <div class="sys" id="ai1s"></div>
+    <div class="seg" id="segGuess" style="margin:16px 0 6px">
+      <button data-v="heavy">重的先落地</button>
+      <button data-v="light">轻的先落地</button>
+      <button data-v="same">同时落地</button>
     </div>
-  </section>
 
-  <!-- 2 设计实验 -->
-  <section class="page">
-    <h2>你想怎么验证？</h2>
-    <p>桌上有这些东西。选你要用的，然后说一句怎么用。</p>
-
-    <div class="grid3" id="tools" style="margin:18px 0"></div>
-
-    <label class="field">
-      <span class="lb">我打算这么做：</span>
-      <textarea id="plan" placeholder="例如：把两个球从同一高度同时松手，看谁先到地。"></textarea>
+    <label class="field" style="display:block;margin-top:18px">
+      <span style="font-size:13px;color:#3a3b40;display:block;margin-bottom:8px">为什么？写一句就够。</span>
+      <textarea id="reason" rows="3" placeholder="比如：重的受的重力大，所以掉得更快" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:var(--r);font:inherit;font-size:13.5px;resize:vertical"></textarea>
     </label>
 
-    <button class="btn" id="runPlan">按这个方案做</button>
-    <div class="hint-box" id="hintBox"></div>
-    <button class="btn ghost sm" id="hintBtn" style="margin-bottom:30px">给我一条提示</button>
+    <div id="ai1" style="display:none;margin-top:18px" class="ai-said">
+      <div id="ai1t"></div>
+      <div id="ai1s" class="sm" style="margin-top:10px"></div>
+    </div>
+
+    <button class="btn" id="toDossier" style="margin-top:22px">写下我的判断</button>
+    <div class="pager"></div>
   </section>
 
-  <!-- 3 撞墙 / 或成功 -->
-  <section class="page" id="pResult">
+  <!-- ══ 3 · 档案 1591 ══ -->
+  <section class="page" data-era="1591">
+    <div class="rail"></div>
+    <span class="tag">同一年的档案</span>
+    <h2>他也做过这个实验。<br>而且他得出了和你一样的结论。</h2>
+
+    <div class="dossier">
+      <span class="no">GAL · 1591 · 01</span>
+      <div class="stamp">手稿摘录 · 未刊</div>
+      <h3>《论运动》(De Motu)</h3>
+      <p>伽利略在比萨确实做了落体实验——不是为了推翻亚里士多德，是为了<b>补他的漏洞</b>。他当时写下的结论是：</p>
+      <div class="quote">
+        “在物体材料不同的情况下，只要它们大小相同，则它们运动的速率之比，与它们的重量之比是相同的。”
+        <span class="attr">—— 伽利略《论运动》，1591 年（1842 年才整理出版）</span>
+      </div>
+      <p>他甚至为“观测对不上”找了理由：</p>
+      <div class="quote">
+        “如果从塔上落下两个同体积的球，其中之一比另一重一倍，我们会发现重的到达地面并不比轻的快一倍。其实，在运动开始时，<b>轻物会走在重物的前面</b>。”
+        <span class="attr">—— 同上</span>
+      </div>
+      <p class="note">这份手稿直到 1842 年才被整理发表。伽利略的学生维维亚尼写传记时（1657 年），并不知道有它。</p>
+    </div>
+
+    <div class="bridge">
+      <b>所以</b>
+      <span>刚才你写下的那个判断，不是“外行话”。<b>它和 1591 年的伽利略一模一样</b>——包括他看见的那个反常现象：轻的东西好像还快一点。</span>
+    </div>
+
+    <p class="lede">那接下来只有一个问题：<b>这个观察本身，可靠吗？</b></p>
+    <div class="pager"></div>
+  </section>
+
+  <!-- ══ 4 · 你的实验设计 ══ -->
+  <section class="page" data-era="1591">
+    <div class="rail"></div>
+    <span class="tag">你的实验</span>
+    <h2>桌上这些东西，<br>你打算怎么用？</h2>
+    <p class="sm">选几件，然后写下你的做法。可以只用一件，也可以全用——没人告诉你标准答案是什么。</p>
+
+    <div class="tools" id="tools">
+      <div class="tool" data-id="balls"><div class="ic">●●</div><div class="nm">两个球</div><div class="ds">一重一轻，大小相同</div></div>
+      <div class="tool" data-id="board"><div class="ic">▱</div><div class="nm">一块长木板</div><div class="ds">边缘有一道浅槽，6 米长</div></div>
+      <div class="tool" data-id="water"><div class="ic">◔</div><div class="nm">水桶和细管</div><div class="ds">桶底焊一根细管，能接水</div></div>
+      <div class="tool" data-id="scale"><div class="ic">⚖</div><div class="nm">一架天平</div><div class="ds">能称到很小的重量差</div></div>
+      <div class="tool" data-id="ruler"><div class="ic">⌇</div><div class="nm">一把尺</div><div class="ds">刻度很细</div></div>
+      <div class="tool" data-id="hand"><div class="ic">✋</div><div class="nm">你的手和眼睛</div><div class="ds">不需要任何器械</div></div>
+    </div>
+
+    <label class="field" style="display:block;margin-top:8px">
+      <span style="font-size:13px;color:#3a3b40;display:block;margin-bottom:8px">你打算怎么做？</span>
+      <textarea id="plan" rows="3" placeholder="比如：把木板垫高一点，让球顺着槽往下滚，同时用水桶接水来计时" style="width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:var(--r);font:inherit;font-size:13.5px;resize:vertical"></textarea>
+    </label>
+
+    <div id="ai2" style="display:none;margin-top:18px" class="ai-said">
+      <div id="ai2t"></div>
+      <div id="ai2s" class="sm" style="margin-top:10px"></div>
+    </div>
+
+    <button class="btn" id="runPlan" style="margin-top:20px">按这个做</button>
+    <div class="pager"></div>
+  </section>
+
+  <!-- ══ 5 · 结果分支 ══ -->
+  <section class="page" id="pResult" data-era="1591">
+    <div class="rail"></div>
+    <span class="tag" id="resTag">结果</span>
     <h2 id="resTitle">结果</h2>
     <div id="resBody"></div>
-    <div style="margin-top:24px">
-      <button class="btn" id="toLab">改成斜面，重新做</button>
-    </div>
+    <div class="pager"></div>
   </section>
 
-  <!-- 4 斜面实验 -->
-  <section class="page">
-    <h2>斜面实验台</h2>
-    <p class="small muted" style="margin-bottom:14px">
-      木板长 12 库比（≈5.5 米），凹槽内衬羊皮纸，铜球很圆。倾角可调，但**图里按真实比例画**，所以看起来很平。
-    </p>
+  <!-- ══ 6 · 档案 1983 ══ -->
+  <section class="page" data-era="1983">
+    <div class="rail"></div>
+    <span class="tag">四百年后，有人重新做了这个实验</span>
+    <h2>那个“轻物先走”，<br>其实是手的问题。</h2>
 
-    <div class="lab-grid">
-      <div>
-        <div class="stage"><canvas id="lab" width="680" height="330"></canvas></div>
+    <div class="dossier">
+      <span class="no">SET · 1983 · 01</span>
+      <div class="stamp">实验复现 · 高速摄影</div>
+      <h3>塞特尔与米克利希的重做</h3>
+      <p>1983 年，两位研究者（T. B. Settle 与 R. Miklich）用高速摄影重做了“两手各握一球同时释放”。他们真的拍到了“轻物先走”。</p>
+      <p>原因非常朴素：<b>人用两只手释放，握重球的那只手会握得更紧，松开的瞬间慢了那么一点。</b></p>
+      <p>伽利略当年，大概也是这样松手的。</p>
+      <p class="note">这个细节的分量在于：他的“错误观察”不是笨，是<b>手工释放的系统误差</b>。而这正是他后来必须造一台机器、把下落“放慢”的原因——人手的精度，卡住了整个问题。</p>
+    </div>
 
-        <div class="ctrl">
-          <label>倾角
-            <input type="range" id="ang" min="0.5" max="15" step="0.1" value="8">
-            <b id="angV" style="min-width:46px;text-align:right">8.0°</b>
-          </label>
-        </div>
+    <div class="bridge">
+      <b>于是</b>
+      <span>要回答“谁先落地”，光靠扔球不行。得让运动<b>慢到能用当时的工具量出来</b>。</span>
+    </div>
 
-        <div class="ctrl">
-          <span class="small muted" style="flex:none">释放距离</span>
-          <div class="seg" id="segDist">
-            <button data-v="1" class="on">全程</button>
-            <button data-v="0.75">3/4</button>
-            <button data-v="0.5">1/2</button>
-            <button data-v="0.25">1/4</button>
-          </div>
-        </div>
+    <p class="lede">这就是斜面出场的地方。</p>
+    <div class="pager"></div>
+  </section>
 
-        <button class="btn" id="release">释放铜球</button>
-        <span class="small muted" id="status" style="margin-left:10px"></span>
-      </div>
+  <!-- ══ 7 · 实验台（matter.js）══ -->
+  <section class="page" data-era="1638">
+    <div class="rail"></div>
+    <span class="tag">1638 · 帕多瓦 · 你的实验台</span>
+    <h2>把重力冲淡</h2>
+    <p class="sm">木板 6 米，边缘贴着打磨过的羊皮纸。球是黄铜的。倾角由你定——但倾角越小，球越慢，也越容易在中途停住。</p>
 
+    <div class="lab" style="margin-top:16px">
+      <div class="stage"><canvas id="lab" width="700" height="330"></canvas></div>
       <div class="clock">
         <svg viewBox="0 0 100 150" aria-label="水钟">
-          <rect x="18" y="8" width="64" height="54" rx="3" fill="none" stroke="#17181c" stroke-width="1.6"/>
-          <rect id="wTop" x="20" y="14" width="60" height="46" fill="#E6F1FB"/>
-          <line x1="20" y1="14" x2="80" y2="14" stroke="#85B7EB" stroke-width="1"/>
-          <rect x="48" y="62" width="4" height="26" fill="#17181c"/>
-          <path d="M34 88h32v34H34z" fill="none" stroke="#17181c" stroke-width="1.6"/>
-          <rect id="wCup" x="36" y="118" width="28" height="4" fill="#85B7EB"/>
-          <path d="M34 88h32v34H34z" fill="none" stroke="#17181c" stroke-width="1.6"/>
+          <rect x="14" y="8" width="72" height="58" rx="5" fill="none" stroke="#c9c9cd" stroke-width="1.6"/>
+          <rect id="wt" x="16.5" y="13" width="67" height="46" rx="3" fill="#dfe8fb"/>
+          <rect x="46" y="66" width="8" height="30" fill="none" stroke="#c9c9cd" stroke-width="1.4"/>
+          <rect x="30" y="96" width="40" height="42" rx="4" fill="none" stroke="#c9c9cd" stroke-width="1.6"/>
+          <rect id="wc" x="32" y="118" width="36" height="18" rx="2" fill="#9db8ee"/>
         </svg>
-        <div class="rd" id="clockRd">待释放</div>
+        <div class="rd" id="wtxt">水钟待用</div>
       </div>
     </div>
 
-    <h3 style="margin-top:28px">记录</h3>
-    <p class="small muted">每测一次就多一行。四个距离都测过，才能看出规律。</p>
-    <table class="dt" id="tbl">
-      <thead>
-        <tr><th>距离 s（米）</th><th style="text-align:right">时间 t（秒）</th><th style="text-align:right">t²</th><th style="text-align:right">s / t²</th></tr>
-      </thead>
-      <tbody id="tbody"><tr><td colspan="4" class="muted small">还没有数据</td></tr></tbody>
+    <div class="ctrl">
+      <label>倾角 <input type="range" id="ang" min="0.8" max="8" step="0.1" value="1.8"><b id="angv">1.8°</b></label>
+    </div>
+    <div class="ctrl" style="margin-top:2px">
+      <div class="seg" id="segDist">
+        <button data-v="1" class="on">全程 6 m</button>
+        <button data-v="0.75">3/4</button>
+        <button data-v="0.5">1/2</button>
+        <button data-v="0.25">1/4</button>
+      </div>
+      <button class="btn" id="release">松手</button>
+      <button class="mini" id="resetLab" style="border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;cursor:pointer">复位</button>
+    </div>
+    <p class="sm" id="status" style="min-height:20px">选一个距离，按“松手”。</p>
+
+    <h3 style="margin-top:26px">记录</h3>
+    <table class="dt">
+      <thead><tr><th>距离 s</th><th style="text-align:right">时间 t</th><th style="text-align:right">t²</th><th style="text-align:right">s / t²</th></tr></thead>
+      <tbody id="tbody"><tr><td colspan="4" class="sm" style="color:var(--sub)">还没有数据。</td></tr></tbody>
     </table>
 
-    <button class="btn" id="toCheck" disabled>看这四行数据</button>
-    <div id="dataWarn" style="margin-top:16px"></div>
+    <div class="warn" id="dataWarn"></div>
+
+    <div style="margin-top:18px">
+      <button class="btn" id="toCheck" disabled>看这四行数据</button>
+      <button class="mini" id="hintBtn" style="margin-left:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;cursor:pointer">给我一条提示</button>
+      <div class="hint-box" id="hintBox" style="display:none;margin-top:12px;font-size:13px;line-height:1.8;background:#f7f7f8;border-radius:var(--r);padding:12px 14px"></div>
+    </div>
+    <div class="pager"></div>
   </section>
 
-  <!-- 5 判断 -->
-  <section class="page">
-    <h2>先别看结论，看数字</h2>
-    <table class="dt" id="tbl2">
-      <thead>
-        <tr><th>距离</th><th style="text-align:right">时间</th><th style="text-align:right">s / t²</th></tr>
-      </thead>
+  <!-- ══ 8 · 你的判断 ══ -->
+  <section class="page" data-era="1638">
+    <div class="rail"></div>
+    <span class="tag">你的结论</span>
+    <h2>先别看公式。<br>看你自己的数字。</h2>
+    <table class="dt" style="margin:14px 0">
+      <thead><tr><th>距离 s</th><th style="text-align:right">时间 t</th><th style="text-align:right">t²</th><th style="text-align:right">s / t²</th></tr></thead>
       <tbody id="tbody2"></tbody>
     </table>
 
-    <p style="margin-top:20px">最后一列如果是个常数，说明 <b>s 与 t² 成正比</b>。</p>
+    <p class="lede" style="margin-top:16px">如果每条记录的 <b>s / t²</b> 都差不多，说明距离和时间的平方成正比。</p>
+    <p class="lede">那么：球走完 <b>1/4 距离</b>用的时间，大约是走完全程的几分之几？</p>
 
-    <label class="field" style="max-width:320px">
-      <span class="lb">那么：走 1/4 的距离，用掉的时间大约是全程的几分之几？</span>
-      <input type="text" id="ans" placeholder="填小数，例如 0.5">
-    </label>
-    <button class="btn" id="judge">提交</button>
+    <div class="seg" id="segAns" style="margin:14px 0">
+      <button data-v="0.25">1/4</button>
+      <button data-v="0.5">1/2</button>
+      <button data-v="0.7">0.7 倍</button>
+      <button data-v="1">几乎一样</button>
+    </div>
     <div id="judgeMsg" style="margin-top:14px"></div>
+
+    <div class="pager"></div>
   </section>
 
-  <!-- 6 史料 -->
-  <section class="page">
-    <h2>他也算错了一回</h2>
-    <p>你刚才做的事，伽利略也做过。但他不是一次就对的。</p>
+  <!-- ══ 9 · 档案 · 库依雷的质疑 ══ -->
+  <section class="page" data-era="1960s">
+    <div class="rail"></div>
+    <span class="tag">你刚做完实验，就有人说这是编的</span>
+    <h2>“伽利略的斜面实验，<br>大概是他虚构的。”</h2>
 
-    <div class="source">
-      <div class="hd">《物理学史》1.4.5，p.19</div>
-      起初他也跟别人一样，<b>假设下落速度与下落距离成正比</b>。他通过理想实验作出判断：若落下一段距离后速度为 v，距离加倍则速度也加倍，那么通过第二段距离就不必花时间——这显然荒谬。于是他改为假设<b>速度与时间成正比</b>。
+    <div class="dossier">
+      <span class="no">KOY · 1960s · 01</span>
+      <div class="stamp">史学论争</div>
+      <h3>库依雷的挑战</h3>
+      <p>二十世纪中叶，科学史家亚历山大·库依雷（Alexandre Koyré）提出一个让很多人不舒服的看法：</p>
+      <div class="quote">
+        “伽利略的斜面实验，和他在书上描述的其他许多实验一样，都是虚构的。他的运动定律源于逻辑推理和理想实验。”
+        <span class="attr">—— 转述自《物理学史》1.4 节</span>
+      </div>
+      <p>他的理由是：后人按伽利略写的方法重做，<b>根本得不到那么高的精度</b>。水钟称重、球滚 6 米、误差控制在几个百分点——以当时的条件，做不到。</p>
+      <p class="note">这个质疑很硬。如果库依雷对，那“伽利略做过斜面实验”就是一个后人编出来的科学神话。</p>
     </div>
 
-    <p>这个几何图就是他的推理：速度随时间均匀增加，曲线下的<b>三角形面积</b>就是走过的距离；它正好等于以"末速度的一半"匀速走同样时间所画的<b>矩形面积</b>。</p>
-
-    <div class="geo">
-      <svg viewBox="0 0 520 220" role="img" aria-label="平均速度定理：三角形面积等于等底半高矩形面积">
-        <g stroke="#17181c" stroke-width="1.2" fill="none">
-          <path d="M60 180H250M60 180V40"/>
-          <path d="M60 180L190 60" stroke="#3056D3" stroke-width="2"/>
-          <path d="M190 60V180" stroke="#B4B2A9" stroke-dasharray="4 4"/>
-        </g>
-        <polygon class="tri" points="60,180 190,180 190,60" fill="#3056D3" opacity=".3"/>
-        <rect x="205" y="120" width="130" height="60" fill="#3056D3" opacity=".18" stroke="#3056D3" stroke-width="1.6"/>
-        <path d="M205 180h130" stroke="#17181c" stroke-width="1.2"/>
-
-        <g font-family="-apple-system,'PingFang SC',sans-serif" font-size="12" fill="#5F5E5A">
-          <text x="112" y="205">三角形：实际走过的距离</text>
-          <text x="270" y="205">矩形：以一半速度匀速走</text>
-          <text x="255" y="112" fill="#3056D3">两块面积相等</text>
-          <text x="20" y="34" font-size="11">速度</text>
-          <text x="240" y="196" font-size="11">时间</text>
-        </g>
-      </svg>
+    <div class="bridge">
+      <b>现在问你</b>
+      <span>你刚才亲手测过。球滚得太快时，水钟接得准吗？倾角调小了，球会不会半路停住？<b>你的数据支持库依雷，还是反对他？</b></span>
     </div>
 
-    <p style="margin-top:20px">由此得到：s 与 t² 成正比。而<b>实验能测的正是 s 和 t</b>——所以他的路走得通。</p>
+    <div class="seg" id="segKoy" style="margin:16px 0">
+      <button data-v="yes">支持库依雷：这么难测，他大概是编的</button>
+      <button data-v="no">反对：我确实测出来了，他能做到</button>
+      <button data-v="mid">难说：方法对，但精度可疑</button>
+    </div>
+    <div id="koyMsg" style="margin-top:14px"></div>
+    <div class="pager"></div>
+  </section>
 
-    <div class="source">
-      <div class="hd">他要验的不是 v = at，是 v = at 的后果</div>
-      教科书的顺序是：v = at → s = ½at² → 实验验证。<br>
-      他的顺序是：定义匀加速是什么 → 用几何推出可检验的推论 → 做实验检验那个推论。<br>
-      <b>因为 s ∝ t² 能直接量，v ∝ t 不能。</b>
+  <!-- ══ 10 · 档案 · 手稿 ══ -->
+  <section class="page" data-era="1638">
+    <div class="rail"></div>
+    <span class="tag">答案在一张手稿上</span>
+    <h2>他确实做过。<br>但他不是用水钟计时的。</h2>
+
+    <div class="dossier">
+      <span class="no">GAL · 1638 · 02</span>
+      <div class="stamp">手稿 · 图 1-20</div>
+      <h3>一张数据表，和他真正用的钟</h3>
+      <p>伽利略留下的手稿里，有这样一张表（单位 punti，1 punti ≈ 29/30 毫米）：</p>
+      <div class="ms">
+        <span class="c1">1</span>　1　<span class="c3">32</span><br>
+        <span class="c1">4</span>　2　<span class="c3">130−</span><br>
+        <span class="c1">9</span>　3　<span class="c3">298+</span><br>
+        <span class="c1">16</span>　4　<span class="c3">526+</span><br>
+        <span class="c1">25</span>　5　<span class="c3">824</span><br>
+        <span class="c1">36</span>　6　<span class="c3">1192−</span><br>
+        <span class="c1">49</span>　7　<span class="c3">1600</span><br>
+        <span class="c1">64</span>　8　<span class="c3">2104</span>
+      </div>
+      <p>三个判读，一个比一个要命：</p>
+      <p><b>第一</b>：第二列是 1 到 8 的整数，第三列是距离。要在 2 米内量出 8 个相等的时间间隔，<b>斜面倾角只能落在 1.5°–2°</b>——和书里写的一致。</p>
+      <p><b>第二</b>：<span style="color:#b9482c;font-weight:600">最左边那列 1, 4, 9, 16, 25, 36, 49, 64 是最后才加上去的</span>——它是平方数，是“结论”。他先有了这个设想，才回头把平方数补在旁边的。</p>
+      <p><b>第三</b>：第三列有几处涂改（那个 − 和 +）。这是原始测量痕迹。</p>
+      <p class="note">而计时方法：靠称量水重<b>无法</b>取得连续的短时间间隔。他大概是用<b>乐器的节拍</b>报时——他擅长弹琵琶。这个实验不需要知道时间的绝对值，只需要相等的间隔。</p>
     </div>
 
-    <h3>这一关留给你的问题</h3>
-    <p>斜面一放平，球会怎样？下一关从这个问题开始。</p>
+    <div class="bridge">
+      <b>所以</b>
+      <span>库依雷说对了一半：那些“称水重计时”的漂亮描述，确实靠不住。<br>库依雷也错了一半：实验是真的做了，只是计时的办法和书上写的不一样。</span>
+    </div>
+    <div class="pager"></div>
+  </section>
 
-    <div style="margin-top:26px">
-      <button class="btn ghost sm" id="dl">下载实验报告</button>
+  <!-- ══ 11 · 档案 · 他的错 ══ -->
+  <section class="page" data-era="1638">
+    <div class="rail"></div>
+    <span class="tag">他还先设错了一次</span>
+    <h2>他一开始以为，<br>速度和距离成正比。</h2>
+
+    <div class="dossier">
+      <span class="no">GAL · 1638 · 03</span>
+      <div class="stamp">《两门新科学》第三日</div>
+      <h3>一个被自己推翻的假设</h3>
+      <p>起初，伽利略和别人一样，假设<b>下落速度与下落距离成正比</b>（v ∝ s）。</p>
+      <p>然后他做了一个理想实验：如果落下 1 米后速度是 v，那么落下 2 米时速度就是 2v。<b>那么在第二米这一段里，速度从 v 到 2v，一直在走——它凭什么还要花时间？</b>照这个假设推下去，通过第二段距离“就不必花时间”。</p>
+      <p>荒谬。于是他改设：<b>速度与时间成正比</b>（v ∝ t）。</p>
+      <p>而 v ∝ t 有个麻烦：<b>速度本身测不出来</b>。他能测的只有距离和时间。所以他要再推一步，推出一个只含距离和时间的结论——那就是 <b>s ∝ t²</b>，也就是你刚才在表里算出来的那个东西。</p>
+      <p class="note">书给的方法程序，正好是这条路径：<br><b>观察现象 → 提出假设 → 数学与逻辑推理 → 实验检验 → 形成理论</b>。<br>注意“实验检验”排在第四位。他先想清楚，再去做。</p>
     </div>
 
-    <footer class="foot">
-      <span>格物 GeWu · 力学 02</span>
-      <a href="index.html">← 返回地图</a>
-    </footer>
+    <div class="bridge">
+      <b>于是这一关的真相是</b>
+      <span>他不是先测出一堆数据、再发现规律。<b>他是先猜了一个规律，再用实验去验它</b>——而第一次猜错了。</span>
+    </div>
+    <div class="pager"></div>
+  </section>
+
+  <!-- ══ 12 · 报告 ══ -->
+  <section class="page" data-era="—">
+    <div class="rail"></div>
+    <span class="tag">你的实验报告</span>
+    <h2>这一关，你走了一遍他的路</h2>
+    <p class="lede">下面这份报告里，有你的预测、你的实验设计、你测的数据、你的判断。<b>它记录的不是“正确答案”，是你走过的路径。</b></p>
+
+    <pre id="reportOut" style="white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.85;background:#f7f7f8;border-radius:var(--r-lg);padding:18px;margin-top:18px;max-height:340px;overflow:auto"></pre>
+
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="dlBtn">下载报告</button>
+      <button class="btn ghost" id="copyBtn" style="border:1px solid var(--line);background:#fff">复制</button>
+    </div>
+
+    <div class="bridge" style="margin-top:26px">
+      <b>下一关</b>
+      <span>斜面一放平，球居然不停。他本来只想测落体，却撞见了另一件事——<b>运动原来不需要人推</b>。</span>
+    </div>
+    <div class="pager"></div>
   </section>
 
 </div>
+
+<div class="pager fixed" style="position:fixed;left:0;right:0;bottom:0;background:rgba(252,252,252,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:flex;justify-content:center;gap:14px;align-items:center;z-index:20">
+  <button class="mini" id="prev">← 上一页</button>
+  <span id="pnum" style="font-family:var(--mono);font-size:12px;color:var(--sub)"></span>
+  <button class="mini" id="next">下一页 →</button>
 </div>
 
-<div class="pager">
-  <button class="btn ghost sm" id="prev">上一步</button>
-  <span class="mid" id="pnum"></span>
-  <button class="btn sm" id="next">下一步</button>
 </div>
 
+<script src="assets/lib/matter.min.js"></script>
 <script src="shared/ui.js"></script>
 <script src="shared/ai.js"></script>
 <script>
 (function () {
   'use strict';
+  var $ = GW.$;
 
-  var G = 9.8, LEN = 5.5;
-  var theta = 8, dist = 1;
-  var measured = {};
-  var guess = 'heavy', busy = false;
-
-  var deck = new GW.Deck({ total: 6 });
-  var hint = new GW.Hint({
-    items: [
-      '球掉得太快，眼睛跟不上。有没有办法让它慢一点？',
-      '让球沿着一个斜的槽滚下去，倾角越小，它越慢。'
-    ],
-    key: 'm2'
-  });
-
-  /* ---------- 第 1 页：预测 ---------- */
-  var segG = document.getElementById('segGuess');
-  segG.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    [].forEach.call(segG.children, function (x) { x.classList.remove('on'); });
-    b.classList.add('on'); guess = b.dataset.v;
-  });
-
-  var submitted = false;
-  document.getElementById('toDesign').addEventListener('click', function () {
-    var btn = this;
-    if (submitted) { deck.go(2); return; }
-    var reason = document.getElementById('reason').value.trim();
-    if (!reason) { document.getElementById('reason').focus(); return; }
-    var map = { heavy: '重的先落', light: '轻的先落', same: '同时落地' };
-    GW.Report.set('我的预测', map[guess] + '。理由：' + reason);
-
-    btn.disabled = true; btn.textContent = '对方正在想……';
-    GW.AI.ask({ era: 'm2', text: '我认为' + map[guess] + '，因为' + reason }).then(function (r) {
-      document.getElementById('ai1').style.display = 'block';
-      document.getElementById('ai1t').textContent = r.text;
-      document.getElementById('ai1s').textContent = r.offline
-        ? '—— 离线引导（' + (r.err || '未配置 AI') + '）'
-        : '—— AI 扮演 · 同时代的同行';
-      GW.Report.set('同行回应', r.text);
-      submitted = true;
-      btn.disabled = false;
-      btn.textContent = '继续 →';
-    });
-  });
-
-  /* ---------- 第 2 页：器材桌 ---------- */
-  var TOOLS = [
-    { id: 'ball2', n: '两个大小不同的球', d: '一重一轻' },
-    { id: 'board', n: '一块长木板', d: '可垫高' },
-    { id: 'clock', n: '水桶、细管、杯子、天平', d: '能计时' },
-    { id: 'ruler', n: '尺', d: '量距离' },
-    { id: 'feather', n: '羽毛', d: '很轻' },
-    { id: 'hand', n: '你的手和眼睛', d: '看得见' }
+  /* ─── 时代轴 ─── */
+  var ERAS = [
+    { k: '1591', t: '1591 · 比萨' },
+    { k: '1638', t: '1638 · 帕多瓦' },
+    { k: '1983', t: '1983 · 重做' },
+    { k: '1960s', t: '1960s · 争论' },
+    { k: '—', t: '今天' }
   ];
-  var box = document.getElementById('tools'), picked = {};
-  TOOLS.forEach(function (t) {
-    var el = document.createElement('button');
-    el.className = 'card'; el.type = 'button';
-    el.style.cssText = 'text-align:left;cursor:pointer;padding:14px;background:#fff';
-    el.innerHTML = '<b style="font-size:14px">' + t.n + '</b><br><span class="small muted">' + t.d + '</span>';
-    el.addEventListener('click', function () {
-      picked[t.id] = !picked[t.id];
-      el.style.borderColor = picked[t.id] ? '#3056d3' : '#e7e7e9';
-      el.style.background = picked[t.id] ? '#eef1fd' : '#fff';
-    });
-    box.appendChild(el);
-  });
-
-  var HINT2 = ['把两个球从同一高度同时松手，看谁先到地。'];
-  document.getElementById('runPlan').addEventListener('click', function () {
-    var plan = document.getElementById('plan').value.trim();
-    if (!plan) { document.getElementById('plan').focus(); return; }
-    GW.Report.set('我的方案', plan);
-    GW.Report.set('我选的器材', Object.keys(picked).map(function (k) {
-      return (TOOLS.filter(function (t) { return t.id === k; })[0] || {}).n;
-    }).join('、') || '（未选）');
-
-    var btn = this; btn.disabled = true; btn.textContent = '正在按你的方案做……';
-
-    GW.AI.ask({ era: 'm2', text: '我打算这样做：' + plan }).then(function (r) {
-      GW.Report.set('同行回应（方案）', r.text);
-      // 分叉：选了木板 → 想到斜面；否则撞墙
-      var path = picked.board ? 'incline' : 'fail';
-      renderResult(path, r);
-      deck.go(3);
-    });
-  });
-
-  function renderResult(path, r) {
-    var t = document.getElementById('resTitle'), b = document.getElementById('resBody');
-    if (path === 'fail') {
-      t.textContent = '两次，结果不一样';
-      b.innerHTML =
-        '<p>你把两个球从同一高度松手，做了两次。</p>' +
-        '<div class="card" style="margin:16px 0">' +
-          '<div class="small muted">第 1 次</div><div style="font-size:15px">重球先到，轻球慢了一点点</div>' +
-          '<div class="small muted" style="margin-top:10px">第 2 次</div><div style="font-size:15px">两个几乎同时到</div>' +
-        '</div>' +
-        '<p>球掉得太快，眼睛根本分不出那一点差别。<b>手一松，两个球就不是真的同时出发</b>——握得紧的释放得慢。</p>' +
-        '<div class="source"><div class="hd">1983 年的复现实验，证明了这一点</div>' +
-        '塞特尔和米克利希用高速摄影重做两球下落，果然重现了"轻物先走"。原因很朴素：他们用两手各握一球释放，<b>握重球的手握得更紧，释放略慢</b>。（《物理学史》p.16）</div>' +
-        '<p style="margin-top:16px">所以问题不是"谁先落"，是<b>你怎么才能测准</b>。</p>';
-      document.getElementById('toLab').textContent = '让它慢下来';
-    } else {
-      t.textContent = '你想到斜面了';
-      b.innerHTML =
-        '<p>让球沿着斜槽滚下去——这样它就慢得多，慢到能测。</p>' +
-        '<p class="small muted">伽利略的原话是：按一定比例"冲淡"作用的力，"加长"运动的距离。（p.17）</p>' +
-        '<div class="card" style="margin-top:14px"><span class="small muted">同行刚才说</span><div style="margin-top:6px">' + r.text + '</div></div>';
-      document.getElementById('toLab').textContent = '去斜面实验台';
-    }
+  function paintRail(page) {
+    var cur = page ? page.dataset.era : '';
+    var rail = page ? page.querySelector('.rail') : null;
+    if (!rail) return;
+    rail.innerHTML = ERAS.map(function (e) {
+      return '<span class="stop' + (e.k === cur ? ' now' : '') + '">' +
+        '<i class="dot"></i><span class="yr">' + e.t + '</span></span>';
+    }).join('');
   }
 
-  document.getElementById('toLab').addEventListener('click', function () { deck.go(4); });
+  var deck = new GW.Deck({
+    onEnter: function (n, page) {
+      paintRail(page);
+      if (n === 7) initLab();
+      if (n === 8) fillTable2();
+      if (n === 12) makeReport();
+    }
+  });
 
-  /* ---------- 第 4 页：斜面 ---------- */
-  var canvas = document.getElementById('lab');
-  var ctx = canvas.getContext('2d');
-  var angEl = document.getElementById('ang'), angV = document.getElementById('angV');
-  var segD = document.getElementById('segDist'), st = document.getElementById('status');
+  /* ─── P2 预测 ─── */
+  var guess = '';
+  GW.$$('#segGuess button').forEach(function (b) {
+    b.onclick = function () {
+      GW.$$('#segGuess button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      guess = b.dataset.v;
+    };
+  });
 
-  function fitCanvas() {
-    var dpr = window.devicePixelRatio || 1;
-    var w = canvas.clientWidth || 680;
-    canvas.width = w * dpr;
-    canvas.height = 330 * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw(0);
+  var asked1 = false;
+  $('#toDossier').onclick = function () {
+    var btn = this;
+    var r = $('#reason').value.trim();
+    if (!guess) { $('#segGuess').style.outline = '2px solid #e6c2c2'; return; }
+    if (!r) { $('#reason').focus(); return; }
+    var map = { heavy: '重的先落地', light: '轻的先落地', same: '同时落地' };
+    GW.Report.set('我的预测', map[guess] + '。理由：' + r);
+
+    if (asked1) { deck.go(3); return; }
+    asked1 = true;
+    btn.disabled = true;
+    btn.textContent = '他在想……';
+    GW.AI.ask({ era: 'm2', text: '我认为' + map[guess] + '，因为' + r }).then(function (res) {
+      $('#ai1').style.display = 'block';
+      $('#ai1t').textContent = res.text;
+      $('#ai1s').textContent = res.offline ? '—— 离线引导（' + (res.err || '未配置 AI') + '）' : '—— AI 扮演 · 同时代的同行';
+      GW.Report.set('同行回应', res.text);
+      btn.disabled = false;
+      btn.textContent = '看看同一年的档案 →';
+    });
+  };
+
+  /* ─── P4 器材桌 ─── */
+  var picked = {};
+  GW.$$('#tools .tool').forEach(function (t) {
+    t.onclick = function () {
+      var id = t.dataset.id;
+      picked[id] = !picked[id];
+      t.classList.toggle('on', picked[id]);
+    };
+  });
+
+  var asked2 = false;
+  $('#runPlan').onclick = function () {
+    var btn = this;
+    var p = $('#plan').value.trim();
+    if (!p) { $('#plan').focus(); return; }
+    var names = { balls: '两个球', board: '长木板', water: '水桶细管', scale: '天平', ruler: '尺', hand: '手和眼睛' };
+    var list = Object.keys(picked).filter(function (k) { return picked[k]; }).map(function (k) { return names[k]; });
+    GW.Report.set('我选的器材', list.length ? list.join('、') : '（没选）');
+    GW.Report.set('我的实验方案', p);
+
+    function go() {
+      var usedBoard = !!picked.board;
+      var usedWater = !!picked.water;
+      if (!usedBoard) showFail();
+      else if (!usedWater && !picked.scale) showHalf();
+      else showWin();
+      deck.go(5);
+    }
+
+    if (asked2) { go(); return; }
+    asked2 = true;
+    btn.disabled = true; btn.textContent = '他在看你的方案……';
+    GW.AI.ask({ era: 'm2', text: '我打算这样验证：' + p + '。用的器材是：' + (list.join('、') || '没有') }).then(function (res) {
+      $('#ai2').style.display = 'block';
+      $('#ai2t').textContent = res.text;
+      $('#ai2s').textContent = res.offline ? '—— 离线引导（' + (res.err || '未配置 AI') + '）' : '—— AI 扮演 · 同时代的同行';
+      btn.disabled = false; btn.textContent = '按这个做 →';
+      btn.onclick = function () { showBranchAndGo(); };
+    });
+  };
+
+  function showBranchAndGo() {
+    if (!picked.board) showFail();
+    else if (!picked.water && !picked.scale) showHalf();
+    else showWin();
+    deck.go(5);
+  }
+
+  function showFail() {
+    $('#resTag').textContent = '结果 · 第一次';
+    $('#resTitle').textContent = '两次，结果不一样。';
+    $('#resBody').innerHTML =
+      '<p class="lede">第一次：重的那个好像先着地，快了那么一点点。</p>' +
+      '<p class="lede">第二次：几乎同时。你换了个高度再试，又变成轻的先落地。</p>' +
+      '<p class="lede">你盯着自己的手看了很久。</p>' +
+      '<div class="bridge" style="margin-top:22px"><b>问题是</b><span>球从二层楼落到地面，不到两秒。在没有高速摄影的年代，<b>人眼分不出这零点几秒的差别</b>——而你越用力想“同时松手”，手反而越不准。</span></div>' +
+      '<p class="sm" style="margin-top:18px">这条路走不通，不是因为你不够聪明。是因为<b>工具不够</b>。</p>' +
+      '<div style="margin-top:20px"><button class="btn" id="toLab">那换个办法 →</button></div>';
+    $('#toLab').onclick = function () { deck.go(7); };
+  }
+
+  function showHalf() {
+    $('#resTag').textContent = '结果 · 还差一步';
+    $('#resTitle').textContent = '你在斜面上试了，<br>但没法计时。';
+    $('#resBody').innerHTML =
+      '<p class="lede">把木板垫高之后，球确实慢下来了——慢到能用眼睛跟得上。</p>' +
+      '<p class="lede">可你没法说出它到底走了几秒。数“一、二、三”不准；盯着看，每次数出来都不一样。</p>' +
+      '<div class="bridge" style="margin-top:22px"><b>缺的是</b><span>一个能把时间<b>变成可以称量的东西</b>的装置。</span></div>' +
+      '<p class="sm" style="margin-top:18px">伽利略的答案是：让水从桶底细管流出来，用天平称流出来的水有多重。<b>水量之比，就是时间之比。</b></p>' +
+      '<div style="margin-top:20px"><button class="btn" id="toLab">去实验台 →</button></div>';
+    $('#toLab').onclick = function () { deck.go(7); };
+  }
+
+  function showWin() {
+    $('#resTag').textContent = '结果 · 可以了';
+    $('#resTitle').textContent = '你把它变慢了。';
+    $('#resBody').innerHTML =
+      '<p class="lede">木板垫起来，球顺着羊皮纸槽往下滚。同样的重力，现在只用了很小一部分去“拉”它——<b>下落被冲淡了</b>。</p>' +
+      '<p class="lede">时间用流出来的水来量。球滚得慢，水就接得准。</p>' +
+      '<div class="bridge" style="margin-top:22px"><b>现在</b><span>同一个问题——“距离和时间是什么关系”——终于<b>可以被测量</b>了。</span></div>' +
+      '<div style="margin-top:20px"><button class="btn" id="toLab">去实验台 →</button></div>';
+    $('#toLab').onclick = function () { deck.go(7); };
+  }
+
+  /* ─── 实验台：matter.js 真物理 ─── */
+  var inited = false, engine = null, world = null, ball = null, ramp = null;
+  var L_PX = 520, G_M = 6.0;          // 板长像素 / 实际 6 米
+  var curTheta = 1.8, curFrac = 1;
+  var measured = {};
+  var running = false, t0 = 0, elapsed = 0, startS = 0;
+  var rollAngle = 0, lastAlong = 6, stillFor = 0, started = false, startPx = 0;
+  var canvas, ctx2;
+
+  function initLab() {
+    if (inited) return;
+    inited = true;
+    canvas = $('#lab');
+    ctx2 = canvas.getContext('2d');
+    if (typeof Matter === 'undefined') {
+      $('#status').innerHTML = '物理引擎没能加载（离线打开时可能出现）。换用网络环境刷新即可。';
+      return;
+    }
+    try {
+      engine = Matter.Engine.create();
+      engine.gravity.y = 1;
+      world = engine.world;
+      buildRamp();
+      requestAnimationFrame(loop);
+    } catch (e) {
+      $('#status').textContent = '实验台初始化失败：' + e.message;
+    }
   }
 
   function geom() {
-    var rad = theta * Math.PI / 180;
-    var w = canvas.clientWidth || 680;
-    var px = Math.max(220, Math.min(470, w - 80));   // 斜面像素长度，随画布宽度自适应
-    var A = { x: 40, y: 290 - px * Math.sin(rad) };   // 高端
-    var B = { x: 40 + px * Math.cos(rad), y: 290 };   // 低端
-    return { A: A, B: B, px: px, rad: rad, w: w };
+    var rad = curTheta * Math.PI / 180;
+    var A = { x: 60, y: 292 };                                 // 低端（左下）
+    var B = { x: A.x + L_PX * Math.cos(rad), y: A.y - L_PX * Math.sin(rad) };
+    return { A: A, B: B, rad: rad };
   }
 
-  function draw(frac) {
-    var w = canvas.clientWidth || 680;
-    ctx.clearRect(0, 0, w, 330);
+  function buildRamp() {
+    if (ramp) { Matter.Composite.remove(world, ramp); Matter.Composite.remove(world, ball); }
+    var g = geom();
+    var mid = { x: (g.A.x + g.B.x) / 2, y: (g.A.y + g.B.y) / 2 };
+    // 羊皮纸打磨过的槽：摩擦极小。倾角太小时球停住，用静摩擦阈值单独判（见 release）
+    ramp = Matter.Bodies.rectangle(mid.x, mid.y, L_PX, 8, {
+      isStatic: true, angle: -g.rad, friction: 0, frictionStatic: 0, restitution: 0
+    });
+    var frac = curFrac;
+    var p = { x: g.A.x + L_PX * frac * Math.cos(g.rad), y: g.A.y - L_PX * frac * Math.sin(g.rad) };
+    ball = Matter.Bodies.circle(p.x - Math.sin(g.rad) * 12.2, p.y - Math.cos(g.rad) * 12.2, 8, {
+      friction: 0, frictionStatic: 0, frictionAir: 0.0004, restitution: 0, density: 0.004
+    });
+    Matter.Composite.add(world, [ramp, ball]);
+    startS = frac * G_M;
+    startPx = frac * L_PX;
+    running = false; elapsed = 0; rollAngle = 0; lastAlong = startPx; started = false;
+  }
+
+  function resetBall() {
+    if (!engine) return;
+    buildRamp();
+    $('#wtxt').textContent = '水钟待用';
+    setWater(0);
+  }
+
+  function loop() {
+    if (engine) {
+      Matter.Engine.update(engine, 16.667);
+      if (running) {
+        var g = geom();
+        var dx = ball.position.x - g.A.x, dy = g.A.y - ball.position.y;
+        var along = dx * Math.cos(g.rad) + dy * Math.sin(g.rad);
+
+        if (started) {
+          elapsed += 16.667 / 1000;
+          var est = Math.sqrt(2 * startS / (9.8 * Math.sin(curTheta * Math.PI / 180)));
+          setWater(Math.min(1, elapsed / (est * 1.02)));
+          rollAngle += Math.max(0, lastAlong - along) / 8;
+        }
+        lastAlong = along;
+
+        if (along <= 1) { finish(); }
+        else {
+          if (started && Math.abs(ball.speed) < 0.05) stillFor += 16.667 / 1000;
+          else stillFor = 0;
+          if (stillFor > 2.5) stall();
+        }
+      }
+      draw();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function setWater(k) {
+    var h = 46 * (1 - k * 0.55);
+    var wt = $('#wt'); if (wt) { wt.setAttribute('y', String(10 + (46 - h))); wt.setAttribute('height', String(h)); }
+    var wc = $('#wc'); if (wc) { wc.setAttribute('y', String(132 - 30 * k)); wc.setAttribute('height', String(4 + 30 * k)); }
+  }
+
+  function draw() {
+    if (!ctx2) return;
+    var W = 700, H = 330;
+    ctx2.clearRect(0, 0, W, H);
     var g = geom();
 
-    // 地面
-    ctx.strokeStyle = '#17181c'; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(20, 300); ctx.lineTo(w - 20, 300); ctx.stroke();
+    // 桌面
+    ctx2.strokeStyle = '#e7e7e9'; ctx2.lineWidth = 1.5;
+    ctx2.beginPath(); ctx2.moveTo(20, 292); ctx2.lineTo(660, 292); ctx2.stroke();
 
-    // 斜面（板）
-    ctx.fillStyle = '#F1EFE8';
-    ctx.beginPath();
-    ctx.moveTo(g.A.x, g.A.y); ctx.lineTo(g.B.x, g.B.y);
-    ctx.lineTo(g.B.x, 300); ctx.lineTo(g.A.x, 300); ctx.closePath();
-    ctx.fill();
-    ctx.beginPath(); ctx.moveTo(g.A.x, g.A.y); ctx.lineTo(g.B.x, g.B.y);
-    ctx.lineWidth = 3; ctx.strokeStyle = '#17181c'; ctx.stroke();
+    // 板
+    ctx2.save();
+    ctx2.translate((g.A.x + g.B.x) / 2, (g.A.y + g.B.y) / 2);
+    ctx2.rotate(-g.rad);
+    ctx2.fillStyle = '#f4f1ea'; ctx2.strokeStyle = '#c9c1b0'; ctx2.lineWidth = 1.5;
+    ctx2.beginPath(); ctx2.roundRect(-L_PX / 2, -4, L_PX, 8, 3); ctx2.fill(); ctx2.stroke();
+    // 槽
+    ctx2.strokeStyle = '#ddd5c4'; ctx2.lineWidth = 1;
+    ctx2.beginPath(); ctx2.moveTo(-L_PX / 2 + 6, -2); ctx2.lineTo(L_PX / 2 - 6, -2); ctx2.stroke();
+    ctx2.restore();
 
-    // 球
-    var d = frac * g.px;
-    var bx = g.A.x + d * Math.cos(g.rad);
-    var by = g.A.y + d * Math.sin(g.rad) - 10;
-    ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2);
-    ctx.fillStyle = '#BA7517'; ctx.fill();
-    ctx.lineWidth = 1.2; ctx.strokeStyle = '#854F0B'; ctx.stroke();
+    // 支撑
+    ctx2.strokeStyle = '#dcdcdf'; ctx2.setLineDash([4, 4]);
+    ctx2.beginPath(); ctx2.moveTo(g.B.x, g.B.y); ctx2.lineTo(g.B.x, 292); ctx2.stroke();
+    ctx2.setLineDash([]);
 
-    // 标注
-    ctx.fillStyle = '#8B8B90'; ctx.font = '12px -apple-system, PingFang SC, sans-serif';
-    ctx.fillText('12 库比 ≈ 5.5 m', g.A.x + 10, g.A.y - 12);
-    ctx.fillText(theta.toFixed(1) + '°', g.A.x + 46, 296);
-  }
-
-  angEl.addEventListener('input', function () {
-    theta = parseFloat(this.value);
-    angV.textContent = theta.toFixed(1) + '°';
-    draw(0);
-  });
-
-  segD.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    [].forEach.call(segD.children, function (x) { x.classList.remove('on'); });
-    b.classList.add('on'); dist = parseFloat(b.dataset.v);
-  });
-
-  function idealT(s, deg) {
-    var a = G * Math.sin(deg * Math.PI / 180);
-    return Math.sqrt(2 * s / a);
-  }
-  function noiseOf(deg) {
-    if (deg < 1.2) return 0.30;
-    if (deg < 1.5) return 0.09;
-    if (deg <= 2.0) return 0.02;
-    if (deg <= 4.0) return 0.06;
-    return 0.16;
-  }
-
-  var wTop = document.getElementById('wTop'), wCup = document.getElementById('wCup');
-  var clockRd = document.getElementById('clockRd');
-
-  document.getElementById('release').addEventListener('click', function () {
-    if (busy) return;
-    var s = LEN * dist;
-
-    if (theta < 1.2) {
-      st.innerHTML = '<span class="bad">球在中途停住了。</span>倾角太小，摩擦占了上风。';
-      clockRd.textContent = '无读数';
-      return;
+    // 球影 + 球
+    if (ball) {
+      ctx2.beginPath(); ctx2.arc(ball.position.x, 300, 8, 0, 6.284);
+      ctx2.fillStyle = 'rgba(0,0,0,.05)'; ctx2.fill();
+      var grd = ctx2.createRadialGradient(ball.position.x - 3, ball.position.y - 3, 1, ball.position.x, ball.position.y, 9);
+      grd.addColorStop(0, '#e8c98a'); grd.addColorStop(1, '#b8893f');
+      ctx2.save();
+      ctx2.translate(ball.position.x, ball.position.y);
+      ctx2.rotate(rollAngle);
+      ctx2.beginPath(); ctx2.arc(0, 0, 8, 0, 6.284);
+      ctx2.fillStyle = grd; ctx2.fill();
+      ctx2.strokeStyle = '#8f6a2c'; ctx2.lineWidth = 1; ctx2.stroke();
+      // 一条刻线，让滚动看得出来
+      ctx2.beginPath(); ctx2.moveTo(-5, 0); ctx2.lineTo(5, 0);
+      ctx2.strokeStyle = 'rgba(143,106,44,.55)'; ctx2.lineWidth = 1; ctx2.stroke();
+      ctx2.restore();
     }
 
-    var t = idealT(s, theta);
-    busy = true; st.textContent = '下落中……';
-    clockRd.textContent = '接水中';
-
-    var t0 = performance.now();
-    var play = Math.min(4.2, Math.max(1.4, t / 1.6)); // 播放时长（秒）
-    var dur = play * 1000;
-
-    function step(now) {
-      var k = Math.min(1, (now - t0) / dur);
-      draw(k);
-      wTop.setAttribute('height', String(Math.round(46 * (1 - k * 0.75))));
-      var ch = 4 + 26 * k;
-      wCup.setAttribute('height', String(Math.round(ch)));
-      wCup.setAttribute('y', String(Math.round(122 - ch)));
-      if (k < 1) requestAnimationFrame(step);
-      else finish(s, t);
-    }
-    requestAnimationFrame(step);
-  });
-
-  function finish(s, ideal) {
-    var n = noiseOf(theta);
-    var noise = (Math.random() - 0.5) * 2 * n;
-    var tm = ideal * (1 + noise);
-    tm = Math.round(tm * 10) / 10;
-
-    measured[dist] = { s: s, t: tm };
-    renderTable();
-    wTop.setAttribute('height', '46'); wCup.setAttribute('height', '4'); wCup.setAttribute('y', '118');
-    busy = false;
-    st.innerHTML = '用时 <b>' + tm.toFixed(1) + ' 秒</b>';
-    clockRd.textContent = tm.toFixed(1) + ' 秒';
-    draw(1);
+    // 角度标注
+    ctx2.font = '11px ui-monospace,monospace'; ctx2.fillStyle = '#8b8b90';
+    ctx2.fillText(curTheta.toFixed(1) + '°', g.A.x + 14, g.A.y - 6);
+    ctx2.fillText('6 m', (g.A.x + g.B.x) / 2 - 10, (g.A.y + g.B.y) / 2 - 14);
   }
 
-  function renderTable() {
-    var keys = Object.keys(measured).map(parseFloat).sort(function (a, b) { return b - a; });
-    var tb = document.getElementById('tbody');
-    if (!keys.length) return;
-    tb.innerHTML = keys.map(function (k, i) {
-      var d = measured[k], kk = d.s / (d.t * d.t);
-      return '<tr' + (i === 0 ? ' class="new"' : '') + '><td class="num">' + d.s.toFixed(2) +
-        '</td><td class="num">' + d.t.toFixed(1) +
-        '</td><td class="num">' + (d.t * d.t).toFixed(1) +
-        '</td><td class="num">' + kk.toFixed(2) + '</td></tr>';
-    }).join('');
-    document.getElementById('toCheck').disabled = keys.length < 4;
-    GW.Report.set('实验数据', keys.map(function (k) {
-      var d = measured[k];
-      return d.s.toFixed(2) + ' m → ' + d.t.toFixed(1) + ' s（s/t²=' + (d.s / (d.t * d.t)).toFixed(2) + '）';
-    }).join('\n'));
+  function finish() {
+    running = false;
+    var g = geom();
+    var rawT = elapsed;
+    // 水钟读数误差：角度越大，球越快，越接不准
+    var err;
+    if (curTheta < 1.2) err = 0.02;
+    else if (curTheta < 1.5) err = 0.09;
+    else if (curTheta <= 2.0) err = 0.02;
+    else if (curTheta <= 4) err = 0.06;
+    else err = 0.16;
+    var t = rawT * (1 + (Math.random() * 2 - 1) * err);
+    var s = startS;
+    measured[curFrac] = { s: s, t: t };
+    addRow(s, t);
+    $('#wtxt').textContent = 't ≈ ' + t.toFixed(1) + ' s';
+    $('#status').innerHTML = '球走完 ' + s.toFixed(2) + ' 米，用时 <b>' + t.toFixed(1) + ' 秒</b>。';
+    if (Object.keys(measured).length >= 3) $('#toCheck').disabled = false;
   }
 
-  function spread() {
-    var ks = Object.keys(measured);
-    if (ks.length < 2) return 0;
-    var vals = ks.map(function (k) {
-      var d = measured[k];
-      return d.s / (d.t * d.t);
+  function stall() {
+    running = false;
+    $('#wtxt').textContent = '球停了';
+    $('#status').innerHTML = '<span class="bad">球在中途停住了。</span>倾角太小，摩擦赢了重力。把倾角调大一点再试。';
+  }
+
+  function addRow(s, t) {
+    var tb = $('#tbody');
+    if (tb.querySelector('td[colspan]')) tb.innerHTML = '';
+    var tr = document.createElement('tr');
+    tr.className = 'new';
+    tr.innerHTML = '<td>' + s.toFixed(2) + ' m</td><td class="num">' + t.toFixed(1) +
+      '</td><td class="num">' + (t * t).toFixed(1) + '</td><td class="num">' + (s / (t * t)).toFixed(2) + '</td>';
+    tb.appendChild(tr);
+    setTimeout(function () { tr.classList.remove('new'); }, 1400);
+  }
+
+  if ($('#ang')) {
+    $('#ang').addEventListener('input', function () {
+      curTheta = parseFloat(this.value);
+      $('#angv').textContent = curTheta.toFixed(1) + '°';
+      resetBall();
     });
-    var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
-    return (mx - mn) / ((mx + mn) / 2);
+  }
+  GW.$$('#segDist button').forEach(function (b) {
+    b.onclick = function () {
+      GW.$$('#segDist button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      curFrac = parseFloat(b.dataset.v);
+      resetBall();
+    };
+  });
+  if ($('#release')) {
+    $('#release').onclick = function () {
+      if (!engine || running) return;
+      // 静摩擦：羊皮纸打磨得再滑，倾角小到一定程度球也压不动
+      if (curTheta < 1.2) {
+        resetBall();
+        $('#wtxt').textContent = '球没动';
+        $('#status').innerHTML = '<span class="bad">球没有动。</span>倾角太小，静摩擦把它按住了——' +
+          '真实实验里这是硬门槛，不是失误。把倾角调到 1.5° 以上再试。';
+        return;
+      }
+      buildRamp();
+      setWater(0);
+      stillFor = 0; started = true;
+      running = true; elapsed = 0;
+      $('#status').textContent = '球在滚……';
+    };
+  }
+  if ($('#resetLab')) $('#resetLab').onclick = function () {
+    resetBall(); measured = {};
+    $('#tbody').innerHTML = '<tr><td colspan="4" class="sm" style="color:var(--sub)">还没有数据。</td></tr>';
+    $('#toCheck').disabled = true;
+    $('#dataWarn').classList.remove('on');
+    $('#status').textContent = '选一个距离，按“松手”。';
+  };
+
+  var hint = new GW.Hint({
+    items: [
+      '球滚得太快的时候，水钟接得准吗？试试把倾角调到 2° 以下。',
+      '先测最长的那个距离，再测一半、四分之一。同样的倾角，别中途换。'
+    ],
+    key: 'm2'
+  });
+  if ($('#hintBtn')) {
+    $('#hintBtn').addEventListener('click', function () {
+      $('#hintBox').style.display = 'block';
+      hint.request();
+    });
   }
 
-  document.getElementById('toCheck').addEventListener('click', function () {
-    var ks = Object.keys(measured).map(parseFloat);
-    var sp = spread();
-    var warn = document.getElementById('dataWarn');
+  /* 数据质量闸门 */
+  if ($('#toCheck')) {
+    $('#toCheck').onclick = function () {
+      var ks = Object.keys(measured).map(parseFloat).sort(function (a, b) { return b - a; });
+      var vals = ks.map(function (k) { return measured[k].s / (measured[k].t * measured[k].t); });
+      var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+      var mean = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+      var spread = (mx - mn) / mean;
+      if (spread > 0.14) {
+        var w = $('#dataWarn');
+        w.classList.add('on');
+        w.innerHTML = '这几行数据太散了（' + (spread * 100).toFixed(0) + '%）。' +
+          '球滚得太快的时候，水钟来不及接准——倾角越小，球越慢，量得越准。<b>把倾角调到 2° 以下，重测一遍。</b>';
+        return;
+      }
+      $('#dataWarn').classList.remove('on');
+      GW.Report.set('实验数据', ks.map(function (k) {
+        var d = measured[k];
+        return d.s.toFixed(2) + ' m → ' + d.t.toFixed(1) + ' s，s/t² = ' + (d.s / (d.t * d.t)).toFixed(2);
+      }).join('\n'));
+      fillTable2();
+      deck.go(8);
+    };
+  }
 
-    if (sp > 0.14) {
-      warn.innerHTML = '<div class="hint-box on" style="border-left-color:#a32d2d;background:#fcebeb">' +
-        '<b class="bad">这几行数据太散了。</b>' +
-        '<span class="cnt">s / t² 那一列忽大忽小，说明每次测的时间都不准。</span><br>' +
-        '想一想：球滚得太快的时候，水钟来得及接准吗？把倾角调小一些，再测一遍。' +
-        '</div>';
-      return;
-    }
-    warn.innerHTML = '';
-
-    var tb = document.getElementById('tbody2');
-    tb.innerHTML = ks.sort(function (a, b) { return b - a; }).map(function (k) {
+  function fillTable2() {
+    var tb = $('#tbody2'); if (!tb) return;
+    var ks = Object.keys(measured).map(parseFloat).sort(function (a, b) { return b - a; });
+    if (!ks.length) { tb.innerHTML = '<tr><td colspan="4" class="sm">（还没测）</td></tr>'; return; }
+    tb.innerHTML = ks.map(function (k) {
       var d = measured[k];
       return '<tr><td>' + d.s.toFixed(2) + ' m</td><td class="num">' + d.t.toFixed(1) +
-        ' s</td><td class="num">' + (d.s / (d.t * d.t)).toFixed(2) + '</td></tr>';
+        '</td><td class="num">' + (d.t * d.t).toFixed(1) + '</td><td class="num">' + (d.s / (d.t * d.t)).toFixed(2) + '</td></tr>';
     }).join('');
-    deck.go(5);
+  }
+
+  /* P8 判断 */
+  var ansSel = '';
+  GW.$$('#segAns button').forEach(function (b) {
+    b.onclick = function () {
+      GW.$$('#segAns button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      ansSel = b.dataset.v;
+      var box = $('#judgeMsg');
+      if (ansSel === '0.5') {
+        box.innerHTML = '<p class="good" style="font-size:14px;line-height:1.8"><b>对了。</b>距离变成 1/4，时间减半——因为 s/t² 不变，t 只跟 √s 走。√(1/4) = 1/2。</p>' +
+          '<div class="bridge"><b>但更要知道</b><span>伽利略没有“开平方”这个工具。他用的是<b>几何</b>：一个三角形，面积代表距离；同底、半高的矩形，面积是一半。他证明的是“面积关系”，不是“开根号”。</span></div>' +
+          '<div style="margin-top:16px"><button class="btn" id="toKoy">可有人说这实验是编的 →</button></div>';
+      } else {
+        box.innerHTML = '<p style="font-size:14px;line-height:1.8">回去看看表里最后一列。<b>如果 s/t² 一直不变</b>，那 t 就只跟距离的平方根有关。1/4 的距离，时间是全程的多少？</p>';
+      }
+      var toK = $('#toKoy');
+      if (toK) toK.onclick = function () { GW.Report.set('我的判断', '1/4 距离用时是全程的一半'); deck.go(9); };
+    };
   });
 
-  /* ---------- 第 5 页：判断 ---------- */
-  document.getElementById('judge').addEventListener('click', function () {
-    var v = parseFloat(document.getElementById('ans').value);
-    var msg = document.getElementById('judgeMsg');
-    if (isNaN(v)) { document.getElementById('ans').focus(); return; }
-
-    if (Math.abs(v - 0.5) <= 0.08) {
-      msg.innerHTML = '<p class="good"><b>对了。</b>1/4 的距离，用掉一半的时间——这正是 s 与 t² 成正比的表现。</p>' +
-        '<p class="small muted">因为 s = ½at²，距离变成 1/4，时间就是 √(1/4) = 1/2。</p>';
-      GW.Report.set('我的结论', '1/4 距离用时约为全程的 ' + v + '，即 s 与 t² 成正比');
-      var btn = document.createElement('button');
-      btn.className = 'btn'; btn.textContent = '看看他当年怎么想'; btn.style.marginTop = '16px';
-      btn.onclick = function () { deck.go(6); };
-      msg.appendChild(btn);
-    } else {
-      msg.innerHTML = '<p class="bad">再想想。看看表里 s/t² 那一列——它是不是差不多一样大？</p>' +
-        '<p class="small muted">如果 s/t² 是常数，那么 s 变成 1/4 时，t² 也变成 1/4，t 就变成一半。</p>';
-    }
+  /* P9 库依雷判断 */
+  GW.$$('#segKoy button').forEach(function (b) {
+    b.onclick = function () {
+      GW.$$('#segKoy button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var v = b.dataset.v, html = '';
+      if (v === 'yes') html = '<p style="font-size:14px;line-height:1.85">你的直觉和库依雷一致。而且你有理由：<b>你亲手试过，那些数字确实很难稳。</b><br><br>这个怀疑一点不荒唐——它让科学史家吵了几十年。下一页给你看一张纸，是他自己留下的。</p>';
+      else if (v === 'no') html = '<p style="font-size:14px;line-height:1.85">你的经验支持“他做得到”。<br><br>但下一页会告诉你一件更麻烦的事：<b>他的手稿上，计时方法和你刚才用的（称水重）不一样。</b></p>';
+      else html = '<p style="font-size:14px;line-height:1.85">这是最接近真相的答案。<br><br>下一页那张手稿会说明：<b>实验是真的，但书上写的计时方法靠不住。</b></p>';
+      html += '<div style="margin-top:16px"><button class="btn" id="toMs">看那张手稿 →</button></div>';
+      $('#koyMsg').innerHTML = html;
+      GW.Report.set('我的判断（库依雷之争）', b.textContent.trim());
+      $('#toMs').onclick = function () { deck.go(10); };
+    };
   });
 
-  /* ---------- 报告 ---------- */
-  document.getElementById('dl').addEventListener('click', function () {
-    GW.Report.set('提示使用', GW.Report.get('提示使用') || '0 条');
-    GW.Report.download('实验报告-落体之争', '力学 02 · 落体之争');
-  });
-
-  /* ---------- 初始化 ---------- */
-  window.addEventListener('resize', fitCanvas);
-  fitCanvas();
-
-  deck.onEnter = function (n) {
-    if (n === 4) { fitCanvas(); draw(0); }
+  /* 报告 */
+  function makeReport() {
+    GW.Report.set('我读到的关键', '伽利略先设 v∝s（错），被理想实验推翻后改设 v∝t；斜面倾角须在 1.5°–2°；手稿第一列平方数是后加的。');
+    $('#reportOut').textContent = GW.Report.toText('落体之争');
+  }
+  if ($('#dlBtn')) $('#dlBtn').onclick = function () { GW.Report.download('实验报告-落体之争', '落体之争'); };
+  if ($('#copyBtn')) $('#copyBtn').onclick = function () {
+    GW.Report.copy('落体之争');
+    this.textContent = '已复制';
+    var s = this; setTimeout(function () { s.textContent = '复制'; }, 1500);
   };
 })();
 </script>

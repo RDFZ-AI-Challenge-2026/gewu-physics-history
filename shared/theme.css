@@ -225,6 +225,51 @@ table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 16px 
 th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
 th { font-weight: 600; font-size: 13px; color: var(--sub); }
 
+/* ── 图片、视频、动画容器 ─────────────── */
+
+figure { margin: 26px 0; }
+
+figure img,
+figure video,
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r);
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+.clip {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+}
+
+.anim-box {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  padding: 14px;
+}
+.anim-box svg, .anim-box canvas { display: block; width: 100%; height: auto; }
+
+/* 给 SVG 内部元素做动画时用，保证描边不被裁 */
+.anim-box svg { overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page.on { animation: none; }
+  .anim-box * { animation: none !important; }
+}
+
 /* ── 人物像 ──────────────────────────── */
 
 .portrait {
