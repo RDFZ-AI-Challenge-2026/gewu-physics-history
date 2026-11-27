@@ -119,6 +119,11 @@
   @keyframes msLater{from{opacity:0;transform:scale(.86)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
   @media(prefers-reduced-motion:reduce){.msr b,.msr i,.msr em{opacity:1;animation:none}}
 
+
+  /* 视频槽：有 assets/anim/sXX.mp4 就自动替换掉 SVG，没有就保持 SVG */
+  .anim-video{display:none;width:100%;height:auto;background:#faf9f5}
+  .anim-video.ready{display:block}
+
   /* ── 场景动效：插画 + 微动，不用视频 ── */
   .scene-anim{margin:22px 0 26px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
   .scene-anim svg{display:block;width:100%;height:auto}
@@ -227,6 +232,9 @@
     </div>
 
     <figure class="scene-anim">
+      <video class="anim-video" data-slot="s01" muted loop playsinline preload="none">
+        <source src="assets/anim/s01.mp4" type="video/mp4">
+      </video>
       <svg viewBox="0 0 680 272" role="img" aria-label="比萨斜塔旁，两个球被举到同一高度，反复落下">
         <rect width="680" height="272" fill="#faf9f5"/>
 
@@ -396,6 +404,9 @@
     <h2 id="resTitle">结果</h2>
     <div id="resBody"></div>
     <figure class="scene-anim" id="resAnim" style="display:none">
+      <video class="anim-video" data-slot="s06" muted loop playsinline preload="none">
+        <source src="assets/anim/s06.mp4" type="video/mp4">
+      </video>
       <svg viewBox="0 0 680 214" role="img" aria-label="第一次两球落点不同，第二次几乎齐平">
         <rect width="680" height="214" fill="#faf9f5"/>
         <line x1="20" y1="24" x2="300" y2="24" stroke="#d8d8db" stroke-width="1" stroke-dasharray="3 4"/>
@@ -437,6 +448,9 @@
     </div>
 
     <figure class="scene-anim">
+      <video class="anim-video" data-slot="s07" muted loop playsinline preload="none">
+        <source src="assets/anim/s07.mp4" type="video/mp4">
+      </video>
       <svg viewBox="0 0 680 230" role="img" aria-label="两个球从同一高度释放，重球因手握更紧而晚了一瞬">
         <rect width="680" height="230" fill="#faf9f5"/>
         <line x1="60" y1="46" x2="620" y2="46" stroke="#d8d8db" stroke-width="1" stroke-dasharray="3 4"/>
@@ -628,6 +642,9 @@
     </div>
 
     <figure class="scene-anim">
+      <video class="anim-video" data-slot="s14" muted loop playsinline preload="none">
+        <source src="assets/anim/s14.mp4" type="video/mp4">
+      </video>
       <svg viewBox="0 0 680 220" role="img" aria-label="若速度与距离成正比，第二段距离将在几乎零时间内走完">
         <rect width="680" height="220" fill="#faf9f5"/>
         <line x1="60" y1="34" x2="620" y2="186" stroke="#c9c9cd" stroke-width="1.6"/>
@@ -1157,6 +1174,25 @@
     this.textContent = '已复制';
     var s = this; setTimeout(function () { s.textContent = '复制'; }, 1500);
   };
+})();
+</script>
+
+<script>
+(function () {
+  var vids = document.querySelectorAll('.anim-video');
+  Array.prototype.forEach.call(vids, function (v) {
+    var src = v.querySelector('source');
+    if (!src) { v.remove(); return; }
+    src.addEventListener('error', function () { if (!v.classList.contains('ready')) v.remove(); });
+    v.addEventListener('loadeddata', function () {
+      v.classList.add('ready');
+      var svg = v.parentElement.querySelector('svg');
+      if (svg) svg.style.display = 'none';
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    v.load();
+  });
 })();
 </script>
 </body>
