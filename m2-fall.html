@@ -103,6 +103,83 @@
   .steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;font-size:12.5px}
   .steps span{background:#f7f7f8;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
   .steps i{font-style:normal;color:var(--sub);margin-right:6px}
+
+
+  /* 手稿表：数字逐行浮现，最左一列（平方数）最后补上 */
+  .ms{display:inline-block;background:#faf7f0;border:1px solid #e8e1d2;border-radius:8px;padding:14px 20px;margin:6px 0 4px}
+  .msr{display:grid;grid-template-columns:2.4em 1.4em 3.2em;line-height:1.95;font-family:var(--mono);font-size:13px}
+  .msr b,.msr i,.msr em{font-style:normal;opacity:0}
+  .msr b{color:#b9482c;font-weight:600}
+  .msr i{color:#2b2820}
+  .msr em{color:#7a6f52}
+  .page.on .msr i{animation:msIn .4s ease both;animation-delay:var(--d)}
+  .page.on .msr em{animation:msIn .4s ease both;animation-delay:calc(var(--d) + .12s)}
+  .page.on .msr b{animation:msLater .55s ease both;animation-delay:calc(var(--d) + 2.2s)}
+  @keyframes msIn{from{opacity:0;transform:translateX(-3px)}to{opacity:1;transform:none}}
+  @keyframes msLater{from{opacity:0;transform:scale(.86)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){.msr b,.msr i,.msr em{opacity:1;animation:none}}
+
+  /* ── 场景动效：插画 + 微动，不用视频 ── */
+  .scene-anim{margin:22px 0 26px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
+  .scene-anim svg{display:block;width:100%;height:auto}
+  .scene-anim figcaption{font-size:11.5px;color:var(--sub);padding:9px 14px 11px;border-top:1px solid #f2f2f3;line-height:1.6}
+  .clouds{animation:cloudDrift 22s ease-in-out infinite alternate}
+  .fall{animation:fallAnim 6.4s cubic-bezier(.42,0,.88,.58) infinite}
+  .fall.light{animation-delay:.05s}
+  .dust{transform-box:fill-box;transform-origin:center;opacity:0;animation:dustAnim 6.4s ease-out infinite}
+  .dust.d2{animation-delay:.05s}
+  @keyframes cloudDrift{from{transform:translateX(-10px)}to{transform:translateX(16px)}}
+  @keyframes fallAnim{
+    0%,14%   {transform:translateY(0);opacity:1}
+    52%      {transform:translateY(160px);opacity:1}
+    57%      {transform:translateY(160px);opacity:0}
+    58%,100% {transform:translateY(0);opacity:0}
+    66%,95%  {transform:translateY(0);opacity:1}
+    100%     {transform:translateY(0);opacity:1}
+  }
+  @keyframes dustAnim{
+    0%,52%   {opacity:0;transform:scale(.35)}
+    57%      {opacity:.85;transform:scale(1)}
+    67%      {opacity:0;transform:scale(1.7)}
+    100%     {opacity:0;transform:scale(.35)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .clouds,.fall,.dust{animation:none}
+    .dust{opacity:0}
+  }
+
+  /* 1983 双球释放：轻球先松，重球晚一瞬 */
+  .dropA{animation:dropLate 6.4s cubic-bezier(.42,0,.88,.58) infinite}
+  .dropB{animation:dropEarly 6.4s cubic-bezier(.42,0,.88,.58) infinite}
+  .ringA,.ringB{transform-box:fill-box;transform-origin:center;opacity:0}
+  .ringA{animation:ringPop 6.4s ease-out infinite;animation-delay:.28s}
+  .ringB{animation:ringPop 6.4s ease-out infinite}
+  @keyframes dropEarly{
+    0%,10%   {transform:translateY(0);opacity:1}
+    40%      {transform:translateY(148px);opacity:1}
+    46%      {transform:translateY(148px);opacity:1}
+    50%      {transform:translateY(148px);opacity:0}
+    51%,100% {transform:translateY(0);opacity:0}
+    58%,95%  {transform:translateY(0);opacity:1}
+  }
+  @keyframes dropLate{
+    0%,17%   {transform:translateY(0);opacity:1}
+    47%      {transform:translateY(148px);opacity:1}
+    53%      {transform:translateY(148px);opacity:1}
+    57%      {transform:translateY(148px);opacity:0}
+    58%,100% {transform:translateY(0);opacity:0}
+    65%,95%  {transform:translateY(0);opacity:1}
+  }
+  @keyframes ringPop{
+    0%,38%{opacity:0;transform:scale(.3)}
+    44%{opacity:.9;transform:scale(1)}
+    54%{opacity:0;transform:scale(1.8)}
+    100%{opacity:0;transform:scale(.3)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .dropA,.dropB,.ringA,.ringB{animation:none}
+    .ringA,.ringB{opacity:0}
+  }
 </style>
 </head>
 <body>
@@ -116,6 +193,68 @@
       <div class="where">1591 · 意大利 · 比萨</div>
       <h1>你手里有两个球，<br>一个重，一个轻。</h1>
     </div>
+
+    <figure class="scene-anim">
+      <svg viewBox="0 0 680 272" role="img" aria-label="比萨斜塔旁，两个球被举到同一高度，反复落下">
+        <rect width="680" height="272" fill="#faf9f5"/>
+
+        <g class="clouds">
+          <ellipse cx="118" cy="44" rx="44" ry="11" fill="#edf1f7"/>
+          <ellipse cx="163" cy="39" rx="28" ry="9" fill="#edf1f7"/>
+          <ellipse cx="536" cy="58" rx="50" ry="12" fill="#edf1f7"/>
+          <ellipse cx="578" cy="53" rx="30" ry="9" fill="#edf1f7"/>
+        </g>
+
+        <g class="tower" transform="rotate(-4 150 250)">
+          <rect x="118" y="58" width="66" height="192" fill="#f3efe5" stroke="#cfc7b6" stroke-width="1.5"/>
+          <g stroke="#d9d0be" stroke-width="1">
+            <line x1="118" y1="88" x2="184" y2="88"/>
+            <line x1="118" y1="118" x2="184" y2="118"/>
+            <line x1="118" y1="148" x2="184" y2="148"/>
+            <line x1="118" y1="178" x2="184" y2="178"/>
+            <line x1="118" y1="208" x2="184" y2="208"/>
+          </g>
+          <g fill="#e7e1d3">
+            <rect x="126" y="94" width="8" height="18" rx="2"/>
+            <rect x="146" y="94" width="8" height="18" rx="2"/>
+            <rect x="166" y="94" width="8" height="18" rx="2"/>
+            <rect x="126" y="124" width="8" height="18" rx="2"/>
+            <rect x="146" y="124" width="8" height="18" rx="2"/>
+            <rect x="166" y="124" width="8" height="18" rx="2"/>
+            <rect x="126" y="184" width="8" height="18" rx="2"/>
+            <rect x="146" y="184" width="8" height="18" rx="2"/>
+            <rect x="166" y="184" width="8" height="18" rx="2"/>
+          </g>
+          <rect x="112" y="52" width="78" height="8" rx="3" fill="#e9e3d5" stroke="#cfc7b6" stroke-width="1.2"/>
+        </g>
+
+        <line x1="0" y1="250" x2="680" y2="250" stroke="#dededf" stroke-width="1.6"/>
+        <ellipse cx="430" cy="252" rx="34" ry="3" fill="#ececee"/>
+        <ellipse cx="520" cy="252" rx="30" ry="3" fill="#ececee"/>
+
+        <line class="guide" x1="370" y1="80" x2="580" y2="80" stroke="#d8d8db" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="586" y="84" font-size="10" fill="#a8a8ae" font-family="ui-monospace,monospace">同一高度</text>
+
+        <line x1="430" y1="92" x2="430" y2="247" stroke="#e4e4e6" stroke-width="1" stroke-dasharray="2 5"/>
+        <line x1="520" y1="89" x2="520" y2="247" stroke="#e4e4e6" stroke-width="1" stroke-dasharray="2 5"/>
+
+        <g class="fall heavy">
+          <circle cx="430" cy="80" r="9" fill="#cfa565" stroke="#8a6529" stroke-width="1"/>
+        </g>
+        <g class="fall light">
+          <circle cx="520" cy="80" r="6" fill="#cfa565" stroke="#8a6529" stroke-width="1"/>
+        </g>
+
+        <g class="dust d1">
+          <ellipse cx="430" cy="248" rx="16" ry="4" fill="none" stroke="#d6cdb8" stroke-width="1.2"/>
+        </g>
+        <g class="dust d2">
+          <ellipse cx="520" cy="248" rx="13" ry="3" fill="none" stroke="#d6cdb8" stroke-width="1.2"/>
+        </g>
+      </svg>
+      <figcaption>两个球，同一高度，同时松手——你看得清谁先落地吗？</figcaption>
+    </figure>
+
     <p class="lede">教堂的吊灯还在头顶晃。你二十五岁，刚拿到数学教席，年薪六十银币，比同事少一半。</p>
     <p class="lede">现在，把两个球举到同一高度，同时松手。</p>
 
@@ -242,6 +381,27 @@
       <p>伽利略当年，大概也是这样松手的。</p>
       <p class="note">这个细节的分量在于：他的“错误观察”不是笨，是<b>手工释放的系统误差</b>。而这正是他后来必须造一台机器、把下落“放慢”的原因——人手的精度，卡住了整个问题。</p>
     </div>
+
+    <figure class="scene-anim">
+      <svg viewBox="0 0 680 230" role="img" aria-label="两个球从同一高度释放，重球因手握更紧而晚了一瞬">
+        <rect width="680" height="230" fill="#faf9f5"/>
+        <line x1="60" y1="46" x2="620" y2="46" stroke="#d8d8db" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="60" y="38" font-size="11" fill="#a8a8ae" font-family="ui-monospace,monospace">同一高度释放</text>
+        <line x1="0" y1="196" x2="680" y2="196" stroke="#dededf" stroke-width="1.6"/>
+        <line x1="330" y1="52" x2="330" y2="194" stroke="#e6e6e8" stroke-width="1" stroke-dasharray="2 5"/>
+        <line x1="410" y1="52" x2="410" y2="194" stroke="#e6e6e8" stroke-width="1" stroke-dasharray="2 5"/>
+        <g class="dropA"><circle cx="330" cy="46" r="9" fill="#cfa565" stroke="#8a6529" stroke-width="1"/></g>
+        <g class="dropB"><circle cx="410" cy="46" r="6" fill="#cfa565" stroke="#8a6529" stroke-width="1"/></g>
+        <g class="ringA"><ellipse cx="330" cy="194" rx="15" ry="4" fill="none" stroke="#d6cdb8" stroke-width="1.2"/></g>
+        <g class="ringB"><ellipse cx="410" cy="194" rx="13" ry="3.5" fill="none" stroke="#d6cdb8" stroke-width="1.2"/></g>
+        <text x="292" y="82" font-size="11" fill="#8b8b90">重</text>
+        <text x="404" y="82" font-size="11" fill="#8b8b90">轻</text>
+        <line x1="452" y1="46" x2="452" y2="72" stroke="#c0803a" stroke-width="1.2"/>
+        <line x1="447" y1="72" x2="457" y2="72" stroke="#c0803a" stroke-width="1.2"/>
+        <text x="462" y="76" font-size="11" fill="#a8662a">晚了一瞬</text>
+      </svg>
+      <figcaption>重球那只手握得更紧，松开慢了一点点——肉眼看不出来，高速摄影能。</figcaption>
+    </figure>
 
     <div class="bridge">
       <b>于是</b>
@@ -373,14 +533,14 @@
       <h3>一张数据表，和他真正用的钟</h3>
       <p>伽利略留下的手稿里，有这样一张表（单位 punti，1 punti ≈ 29/30 毫米）：</p>
       <div class="ms">
-        <span class="c1">1</span>　1　<span class="c3">32</span><br>
-        <span class="c1">4</span>　2　<span class="c3">130−</span><br>
-        <span class="c1">9</span>　3　<span class="c3">298+</span><br>
-        <span class="c1">16</span>　4　<span class="c3">526+</span><br>
-        <span class="c1">25</span>　5　<span class="c3">824</span><br>
-        <span class="c1">36</span>　6　<span class="c3">1192−</span><br>
-        <span class="c1">49</span>　7　<span class="c3">1600</span><br>
-        <span class="c1">64</span>　8　<span class="c3">2104</span>
+        <div class="msr" style="--d:0.00s"><b>1</b><i>1</i><em>32</em></div>
+        <div class="msr" style="--d:0.16s"><b>4</b><i>2</i><em>130−</em></div>
+        <div class="msr" style="--d:0.32s"><b>9</b><i>3</i><em>298+</em></div>
+        <div class="msr" style="--d:0.48s"><b>16</b><i>4</i><em>526+</em></div>
+        <div class="msr" style="--d:0.64s"><b>25</b><i>5</i><em>824</em></div>
+        <div class="msr" style="--d:0.80s"><b>36</b><i>6</i><em>1192−</em></div>
+        <div class="msr" style="--d:0.96s"><b>49</b><i>7</i><em>1600</em></div>
+        <div class="msr" style="--d:1.12s"><b>64</b><i>8</i><em>2104</em></div>
       </div>
       <p>三个判读，一个比一个要命：</p>
       <p><b>第一</b>：第二列是 1 到 8 的整数，第三列是距离。要在 2 米内量出 8 个相等的时间间隔，<b>斜面倾角只能落在 1.5°–2°</b>——和书里写的一致。</p>
