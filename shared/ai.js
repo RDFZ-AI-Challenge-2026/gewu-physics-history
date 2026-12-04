@@ -15,7 +15,9 @@
     m5: '你是 1685 年前后英国的一位自然哲学家。你知道平方反比的各种猜测，正在争论"能否证明"。绝不提前说出 1687 年《原理》的结论。',
     m6: '你是 1668 年伦敦的一位学者，正在参加皇家学会关于碰撞的征文。你知道动量，但"活力"之争尚未爆发，能量概念不存在。',
     m7: '你是 1750 年前后的一位数学家。你知道达朗贝尔的工作，知道"运动的量"之争。不得提及能量守恒定律——它还没有被建立。',
-    m8: '你是 1885 年前后的一位物理学家。你读马赫，对绝对空间存疑，但相对论尚未出现。不得提及爱因斯坦的结论。'
+    m8: '你是 1885 年前后的一位物理学家。你读马赫，对绝对空间存疑，但相对论尚未出现。不得提及爱因斯坦的结论。',
+    m2x: '你是 1960 年代一位研究科学史的人。你读过库依雷对伽利略手稿的质疑，也读过为伽利略辩护的研究。你知道这场争论没有定论，也不打算替任何一方裁决。',
+    m2t: '你是一位今天读物理学史的人，正陪对方回顾他刚走完的一趟旅程。你关心的是他的判断依据，不是他答对没有。'
   };
 
   var TONE = [
@@ -55,8 +57,9 @@
       var era = opts.era || 'm1';
       var userText = opts.text || '';
       var extra = opts.context || '';
+      var fb = opts.fallback || '';
       if (!this.hasKey()) {
-        return Promise.resolve({ text: this.offline(era, userText), offline: true, err: '未配置 AI' });
+        return Promise.resolve({ text: fb || this.offline(era, userText), offline: true, err: '未配置 AI' });
       }
       var sys = (PROMPTS[era] || PROMPTS.m1) + TONE;
       if (extra) sys += '\n对方刚才说的是：「' + extra + '」';
@@ -80,7 +83,7 @@
         });
       } catch (e) {
         /* fetch 不可用或参数错误时，不能抛给调用方——否则页面会卡在"思考中" */
-        return Promise.resolve({ text: this.offline(era, userText), offline: true, err: '浏览器不支持 fetch' });
+        return Promise.resolve({ text: fb || this.offline(era, userText), offline: true, err: '浏览器不支持 fetch' });
       }
       return req.then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -94,7 +97,7 @@
         if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) {
           msg = '跨域被拦或网络不通';
         }
-        return { text: self.offline(era, userText), offline: true, err: msg };
+        return { text: fb || self.offline(era, userText), offline: true, err: msg };
       });
     },
 

@@ -365,6 +365,40 @@
     font-family:var(--mono);line-height:1;
   }
   .sim-steps li b{color:#2b2d33;font-weight:600}
+
+  /* ══ 三套器材的分工指引 ══ */
+  .howto{
+    margin:16px 0 22px;border:1px solid var(--line);border-radius:var(--r-lg);
+    background:#fff;padding:16px 18px 12px;
+  }
+  .howto-t{font-size:13.5px;font-weight:600;margin-bottom:12px;color:var(--ink)}
+  .howto-row{display:flex;gap:11px;align-items:flex-start;padding:8px 0;border-top:1px solid #f2f2f4;font-size:13px;line-height:1.75;color:#3f4147}
+  .howto-row .badge{flex:none;margin-top:2px}
+  .howto-row b{color:#1f2126}
+  .badge{
+    display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;
+    font-family:var(--mono);white-space:nowrap;
+  }
+  .badge.a{background:#e8eefc;color:#2b4bb5}
+  .badge.b{background:#f3f1ea;color:#7a6a41}
+  .badge.c{background:#eef3ec;color:#4c6b45}
+  .howto-n{margin:12px 0 0;padding-top:11px;border-top:1px solid #f2f2f4;font-size:12px;line-height:1.75;color:var(--sub)}
+  .lab-h{font-size:14px;font-weight:600;margin:28px 0 10px;color:var(--ink)}
+  .lab-h::before{content:"";display:inline-block;width:4px;height:13px;background:var(--accent);border-radius:2px;margin-right:8px;vertical-align:-2px}
+
+  .ai-lead{font-size:12px;font-weight:500;color:var(--sub);letter-spacing:.02em;margin:26px 0 0}
+  .ai-lead + .ai-said{margin-top:10px}
+
+  /* ══ 参考文献 ══ */
+  .refs{margin-top:34px;padding:20px 22px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fbfbfa}
+  .refs h3{font-size:14px;font-weight:600;margin:0 0 8px;color:var(--ink)}
+  .refs-g{font-size:11.5px;color:#7c7d84;letter-spacing:.06em;margin:18px 0 6px;font-family:var(--mono)}
+  .refs ol{margin:0;padding-left:20px}
+  .refs li{font-size:12.5px;line-height:1.85;color:#46484e;margin-bottom:7px}
+  .refs li i{font-style:italic}
+  .refs .url{font-family:var(--mono);font-size:11.5px;color:#5a6070;word-break:break-all}
+  .refs-n{font-size:11.5px;line-height:1.8;color:var(--sub);margin:0 0 4px}
+  .refs-n:last-child{margin:16px 0 0;padding-top:12px;border-top:1px solid #eeeeef}
 </style>
 </head>
 <body>
@@ -622,6 +656,11 @@
       </svg>
       <figcaption>同样“同时松手”，两次落点差了这么多——不是理论不准，是手不准。</figcaption>
     </figure>
+    <h3 class="ai-lead">他看了你的结果</h3>
+    <div id="ai3" class="ai-said" style="display:none;margin-top:20px">
+      <div id="ai3t"></div>
+      <div id="ai3s" class="sm" style="margin-top:10px"></div>
+    </div>
     <div class="pager"></div>
   </section>  <!-- ══  6 · 实验台（matter.js）══ -->
   <section class="page long" data-era="1638">
@@ -630,32 +669,25 @@
     <h2>把重力冲淡</h2>
     <p class="sm">木板 6 米，边缘贴着打磨过的羊皮纸。球是黄铜的。倾角由你定——但倾角越小，球越慢，也越容易在中途停住。</p>
 
-    <details class="src-more">
-      <summary>他当年那台机器，到底长什么样？</summary>
-      <div>
-        <p>木板长 <b>12 库比</b>（1 库比约 45.7 厘米，全长约 5.5 米），宽半库比，厚三指。边缘刻一道一指多宽的槽，<b>打磨后贴上羊皮纸</b>，让表面尽量光滑。球是<b>光滑的黄铜球</b>——不是青铜，也不是铁。</p>
-        <p>计时不用钟，用<b>水</b>：桶底焊一根细管，下面放小杯接水，再用一杆极精密的天平称流出来的水有多重。他写：「<b>这些水量之差和比值，就给出时间之差和比值。</b>」</p>
-        <p>他让球滚下全程的四分之一，测出的时间「<b>刚好是全程的一半</b>」。而这样的实验，他写的是「<b>重复了整整一百次</b>」。</p>
-        <p class="q">—— 伽利略《两门新科学》第三日，1638</p>
+    <div class="howto">
+      <div class="howto-t">这一页有三套器材，但只有一套是要交的</div>
+      <div class="howto-row">
+        <span class="badge a">A · 必做</span>
+        <div><b>你自己的实验台</b>（下面那台斜面 + 水钟）——用来<b>采数据</b>。你测的每一组都会进最后的实验报告。</div>
       </div>
-    </details>
-
-    <div class="sim" id="simBox">
-      <div class="sim-head">
-        <div class="t2">换一套仪器再做一次</div>
-        <div class="d2">这两个是真实的物理模拟，不是动画——你可以真的拖、真的调。加载后照着下面三步做，不用全做完，能做一步就有收获。</div>
+      <div class="howto-row">
+        <span class="badge b">B · 选做 2 分钟</span>
+        <div><b>oPhysics 斜面</b>——只用来对账：把角度拖大，看别人的模拟里是不是也越滚越快。</div>
       </div>
-      <div class="sim-tabs">
-        <button class="sim-tab on" data-key="op" data-src="https://ophysics.com/f2.html">斜面 · oPhysics</button>
-        <button class="sim-tab" data-key="phet" data-src="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_CN.html">滑板场 · PhET 中文</button>
+      <div class="howto-row">
+        <span class="badge c">C · 选做 1 分钟</span>
+        <div><b>PhET 滑板场</b>——只换一个量看：这次不看时间，看能量怎么换手。</div>
       </div>
-      <ol class="sim-steps" id="simSteps"></ol>
-      <div class="sim-body">
-        <button class="btn" id="simLoad">加载这个模拟</button>
-        <iframe id="simFrame" title="可操作的物理模拟" loading="lazy"></iframe>
-      </div>
-      <div class="sim-foot">加载需要 3–5 秒。oPhysics 是英文界面；PhET 是中文界面，由科罗拉多大学开发。</div>
+      <p class="howto-n">B 和 C 不做也能通关，它们的数据也进不了报告——那是别人的网页，我们读不到。要交的数字，只能来自 A。</p>
     </div>
+
+    <h3 class="lab-h">实验 A · 自己测三到四组数据</h3>
+
 
     <div class="lab" style="margin-top:16px">
       <div class="stage"><canvas id="lab" width="700" height="330"></canvas></div>
@@ -700,6 +732,36 @@
       <button class="mini" id="hintBtn" style="margin-left:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;cursor:pointer">给我一条提示</button>
       <div class="hint-box" id="hintBox" style="display:none;margin-top:12px;font-size:13px;line-height:1.8;background:#f7f7f8;border-radius:var(--r);padding:12px 14px"></div>
     </div>
+    <h3 class="lab-h">实验 B / C · 换一套仪器，再验一次（选做）</h3>
+
+    <div class="sim" id="simBox">
+      <div class="sim-head">
+        <div class="t2">选做 · 别人的模拟里，同一件事对不对得上</div>
+        <div class="d2">这两个是真实的物理模拟，不是动画，可以真的拖、真的调。但它们的数据进不了你的报告，所以只当“对账”和“换视角”用——<b>要交的数字仍然来自上面的实验 A</b>。</div>
+      </div>
+      <div class="sim-tabs">
+        <button class="sim-tab on" data-key="op" data-src="https://ophysics.com/f2.html">斜面 · oPhysics</button>
+        <button class="sim-tab" data-key="phet" data-src="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_CN.html">滑板场 · PhET 中文</button>
+      </div>
+      <ol class="sim-steps" id="simSteps"></ol>
+      <div class="sim-body">
+        <button class="btn" id="simLoad">加载这个模拟</button>
+        <iframe id="simFrame" title="可操作的物理模拟" loading="lazy"></iframe>
+      </div>
+      <div class="sim-foot">加载需要 3–5 秒。oPhysics 是英文界面；PhET 是中文界面，由科罗拉多大学开发。</div>
+    </div>
+
+
+    <details class="src-more" style="margin-top:22px">
+      <summary>读完了？看看他当年那台机器到底长什么样</summary>
+      <div>
+        <p>木板长 <b>12 库比</b>（1 库比约 45.7 厘米，全长约 5.5 米），宽半库比，厚三指。边缘刻一道一指多宽的槽，<b>打磨后贴上羊皮纸</b>，让表面尽量光滑。球是<b>光滑的黄铜球</b>——不是青铜，也不是铁。</p>
+        <p>计时不用钟，用<b>水</b>：桶底焊一根细管，下面放小杯接水，再用一杆极精密的天平称流出来的水有多重。他写：「<b>这些水量之差和比值，就给出时间之差和比值。</b>」</p>
+        <p>他让球滚下全程的四分之一，测出的时间「<b>刚好是全程的一半</b>」。而这样的实验，他写的是「<b>重复了整整一百次</b>」。</p>
+        <p class="q">—— 伽利略《两门新科学》第三日，1638</p>
+      </div>
+    </details>
+
     <div class="pager"></div>
   </section>  <!-- ══  7 · 你的判断 ══ -->
   <section class="page" data-era="1638">
@@ -727,6 +789,12 @@
       <tbody id="tbody2"></tbody>
     </table>
 
+    <h3 class="ai-lead">他看了你的四行记录</h3>
+    <div id="ai4" class="ai-said" style="display:none;margin-top:20px">
+      <div id="ai4t"></div>
+      <div id="ai4s" class="sm" style="margin-top:10px"></div>
+    </div>
+
     <p class="lede" style="margin-top:16px">如果每条记录的 <b>s / t²</b> 都差不多，说明距离和时间的平方成正比。</p>
     <p class="lede">那么：球走完 <b>1/4 距离</b>用的时间，大约是走完全程的几分之几？</p>
 
@@ -737,6 +805,11 @@
       <button data-v="1">几乎一样</button>
     </div>
     <div id="judgeMsg" style="margin-top:14px"></div>
+    <h3 class="ai-lead">他对你的结论说</h3>
+    <div id="ai5" class="ai-said" style="display:none;margin-top:20px">
+      <div id="ai5t"></div>
+      <div id="ai5s" class="sm" style="margin-top:10px"></div>
+    </div>
 
     <div class="pager"></div>
   </section>  <!-- ══  8 · 档案 · 手稿 ══ -->
@@ -867,6 +940,11 @@
       <button data-v="mid">难说：方法对，但精度可疑</button>
     </div>
     <div id="koyMsg" style="margin-top:14px"></div>
+    <h3 class="ai-lead">1960 年代的那位同行说</h3>
+    <div id="ai6" class="ai-said" style="display:none;margin-top:20px">
+      <div id="ai6t"></div>
+      <div id="ai6s" class="sm" style="margin-top:10px"></div>
+    </div>
     <div class="pager"></div>
   </section>  <!-- ══  11 · 档案 1983 ══ -->
   <section class="page long" data-era="1983">
@@ -943,9 +1021,46 @@
       <button class="btn ghost" id="copyBtn" style="border:1px solid var(--line);background:#fff">复制</button>
     </div>
 
+    <h3 class="ai-lead">走完这一趟，同行为你的报告说一句</h3>
+    <div id="ai7" class="ai-said" style="display:none;margin-top:20px">
+      <div id="ai7t"></div>
+      <div id="ai7s" class="sm" style="margin-top:10px"></div>
+    </div>
+
     <div class="bridge" style="margin-top:26px">
       <b>下一关</b>
       <span>斜面一放平，球居然不停。他本来只想测落体，却撞见了另一件事——<b>运动原来不需要人推</b>。</span>
+    </div>
+
+    <div class="refs">
+      <h3>参考文献与素材来源</h3>
+      <p class="refs-n">本关的史实、数字与引文依据下列文献。引号内的原话，出自一手文献或教材转引；凡标「教材」处，对应该书第 1 章的节次。</p>
+
+      <div class="refs-g">一手文献</div>
+      <ol>
+        <li>伽利略《关于两门新科学的对话》，1638。第三日论匀加速运动。英译 H. Crew &amp; A. de Salvio, <i>Dialogues Concerning Two New Sciences</i>, 1914；全文见 Internet Archive：<span class="url">archive.org/details/in.ernet.dli.2015.203974</span>。本关所引「12 库比」「羊皮纸衬槽」「黄铜球」「称水量之比即时间之比」「重复一百次」，均出此篇。</li>
+        <li>伽利略《论运动》（<i>De Motu</i>），1591 年前后未刊手稿。所引「速率之比等于重量之比」见于此；英译见 S. Drake, <i>Galileo on Motion</i>。</li>
+        <li>维维亚尼《伽利略传》，1654 年成稿、1657 年刊行。比萨斜塔实验最早的记载出自此书，本关对其的三条质疑亦针对此书。</li>
+      </ol>
+
+      <div class="refs-g">教材与专门研究</div>
+      <ol>
+        <li>郭奕玲、沈慧君《物理学史》（第 2 版），清华大学出版社。第 1 章「力学的发展」1.1 历史概述（含《墨经》）、1.4 伽利略的落体研究。斜面尺寸、手稿数据表、库依雷之争、1983 年复现，均见该节。</li>
+        <li>Alexandre Koyré, <i>Galileo Studies</i>, 1939（英译 1978）。质疑斜面实验真实性的代表作。</li>
+        <li>Stillman Drake, <i>Galileo at Work</i>, 1978。依手稿为伽利略辩护，含琵琶节拍计时的讨论。</li>
+        <li>Lane Cooper, <i>Aristotle, Galileo, and the Tower of Pisa</i>, 1935。比萨斜塔传说的经典辨伪。</li>
+        <li>T. B. Settle 与 R. Miklich 于 1983 年以高速摄影复现「两手同时释放」；本关所述「握得紧、松得慢」即其结论。具体卷期页码请按教材该节所引文献核对。</li>
+      </ol>
+
+      <div class="refs-g">模拟与图像</div>
+      <ol>
+        <li>oPhysics（<span class="url">ophysics.com</span>）斜面模拟，用于「对账」，可免费用于教学。</li>
+        <li>PhET Interactive Simulations, University of Colorado Boulder，能量滑板场中文版，CC BY 4.0。</li>
+        <li>伽利略像：Justus Sustermans，1636；牛顿像：Godfrey Kneller，1689。均取自 Wikimedia Commons，公有领域。</li>
+        <li>本关的插画、装置图与数据图为原创 SVG，不使用第三方版权素材，也不使用 AI 生成的视频。</li>
+      </ol>
+
+      <p class="refs-n">关于页码：本书各印次页码不同，故此处只标节次、不标页。若要引用，建议以你手上的版本核对后再补页码——这也是本页特意不写「第 XX 页」的原因。</p>
     </div>
     <div class="pager"></div>
   </section>
@@ -961,7 +1076,7 @@
 </div>
 
 
-<button class="ai-btn" id="aiBtn" title="接入 AI 引导"><span class="dot2"></span><span id="aiTxt">AI 未开启</span></button>
+<button class="ai-btn" id="aiBtn" title="接入 AI 引导"><span class="dot2"></span><span id="aiTxt">AI 未开启 · 点此接入</span></button>
 
 <div class="ai-mask" id="aiMask">
   <div class="ai-card">
@@ -986,6 +1101,29 @@
   'use strict';
   var $ = GW.$;
 
+  /* ─── AI 回应：六处互动共用。AI 只问"你怎么想"，不判对错、不替史料说话 ─── */
+  function aiSay(id, opts, who) {
+    var box = document.getElementById('ai' + id);
+    if (!box) return;
+    var t = document.getElementById('ai' + id + 't');
+    var sg = document.getElementById('ai' + id + 's');
+    box.style.display = 'block';
+    t.textContent = '……';
+    sg.textContent = '';
+    var o = opts;
+    o.who = who || '同时代的同行';
+    GW.AI.ask(o).then(function (res) {
+      t.textContent = res.text;
+      sg.textContent = res.offline
+        ? '—— 离线引导（' + (res.err || '未配置 AI') + '）'
+        : '—— AI 扮演 · ' + o.who;
+      if (o.key) GW.Report.set(o.key, res.text);
+    }).catch(function () {
+      t.textContent = o.fallback || '（AI 暂时没接上，先按你自己的想法往下走。）';
+      sg.textContent = '—— 离线引导';
+    });
+  }
+
   /* ─── 时代轴 ─── */
   var ERAS = [
     { k: '1591', t: '1591 · 比萨' },
@@ -1008,8 +1146,8 @@
     onEnter: function (n, page) {
       paintRail(page);
       if (n === 6) initLab();
-      if (n === 7) fillTable2();
-      if (n === 12) makeReport();
+      if (n === 7) { fillTable2(); aiDataComment(); }
+      if (n === 12) { makeReport(); aiWrapUp(); }
     }
   });
 
@@ -1094,6 +1232,13 @@
     deck.go(5);
   }
 
+  var ai3Sig = '';
+  function ai3(text, fb) {
+    if (ai3Sig === text) return;
+    ai3Sig = text;
+    aiSay(3, { era: 'm2', text: text, fallback: fb, key: '同行对结果的回应' });
+  }
+
   function showFail() {
     $('#resAnim').style.display = 'block';
     $('#resTag').textContent = '结果 · 第一次';
@@ -1105,7 +1250,11 @@
       '<div class="bridge" style="margin-top:22px"><b>问题是</b><span>球从二层楼落到地面，不到两秒。在没有高速摄影的年代，<b>人眼分不出这零点几秒的差别</b>——而你越用力想“同时松手”，手反而越不准。</span></div>' +
       '<p class="sm" style="margin-top:18px">这条路走不通，不是因为你不够聪明。是因为<b>工具不够</b>。</p>' +
       '<div style="margin-top:20px"><button class="btn" id="toLab">那换个办法 →</button></div>';
-    $('#toLab').onclick = function () { deck.go(6); };
+    $('#toLab').onclick = function () {
+      deck.go(6);
+      ai3('我让两个球同时落下：第一次重的快一点点，第二次几乎同时，换了高度再试又变成轻的先落。三次"同时松手"，结果都不一样。',
+        '三次都"同时松手"，结果却不一样。变的到底是球，还是你的手？');
+    };
   }
 
   function showHalf() {
@@ -1118,7 +1267,11 @@
       '<div class="bridge" style="margin-top:22px"><b>缺的是</b><span>一个能把时间<b>变成可以称量的东西</b>的装置。</span></div>' +
       '<p class="sm" style="margin-top:18px">伽利略的答案是：让水从桶底细管流出来，用天平称流出来的水有多重。<b>水量之比，就是时间之比。</b></p>' +
       '<div style="margin-top:20px"><button class="btn" id="toLab">去实验台 →</button></div>';
-    $('#toLab').onclick = function () { deck.go(6); };
+    $('#toLab').onclick = function () {
+      deck.go(6);
+      ai3('我把木板垫高了，球确实慢下来，慢到眼睛跟得上。可我报不出它走了几秒——数"一二三"不准，盯着看每次都不一样。',
+        '球慢下来了，你还是说不出"几秒"。要让别人相信你的结论，你缺的到底是什么？');
+    };
   }
 
   function showWin() {
@@ -1130,7 +1283,11 @@
       '<p class="lede">时间用流出来的水来量。球滚得慢，水就接得准。</p>' +
       '<div class="bridge" style="margin-top:22px"><b>现在</b><span>同一个问题——“距离和时间是什么关系”——终于<b>可以被测量</b>了。</span></div>' +
       '<div style="margin-top:20px"><button class="btn" id="toLab">去实验台 →</button></div>';
-    $('#toLab').onclick = function () { deck.go(6); };
+    $('#toLab').onclick = function () {
+      deck.go(6);
+      ai3('我把木板垫高，让球顺着槽滚下来，用流出来的水计时——球滚得慢，水就接得准。',
+        '你说"用流出来的水计时"。可水多水少，怎么变成"几秒"？这一步你打算怎么定？');
+    };
   }
 
   /* ─── 实验台：matter.js 真物理 ─── */
@@ -1407,6 +1564,42 @@
     }).join('');
   }
 
+  /* P7 数据回应：AI 看你采到的数字 */
+  var ai4Done = false;
+  function aiDataComment() {
+    if (ai4Done) return;
+    var ks = Object.keys(measured).map(parseFloat).sort(function (a, b) { return b - a; });
+    if (ks.length < 3) return;
+    ai4Done = true;
+    var vals = ks.map(function (k) { return (measured[k].s / (measured[k].t * measured[k].t)).toFixed(2); });
+    var rows = ks.map(function (k) {
+      return measured[k].s.toFixed(1) + ' 米用了 ' + measured[k].t.toFixed(1) + ' 秒';
+    }).join('；');
+    aiSay(4, {
+      era: 'm2',
+      text: '我在斜面上量了 ' + ks.length + ' 组：' + rows + '。每一组算出来的 s/t² 是 ' + vals.join('、') + '。',
+      fallback: '你的 s/t² 是 ' + vals.join('、') + '——几乎一样。那到底是距离跟着时间变，还是时间跟着距离变？',
+      key: 'AI 对我的数据的追问'
+    });
+  }
+
+  /* P12 总评 */
+  var ai7Done = false;
+  function aiWrapUp() {
+    if (ai7Done) return;
+    ai7Done = true;
+    var d = GW.Report.data || {};
+    var brief = ['我的预测', '我的实验方案', '我的判断']
+      .map(function (k) { return d[k] ? k + '：' + String(d[k]).replace(/\s+/g, ' ') : ''; })
+      .filter(Boolean).join('；').slice(0, 180);
+    aiSay(7, {
+      era: 'm2t',
+      text: '我走完了 1591 到 1983 这一趟。' + (brief || '我预测过、设计过实验、也做过判断。'),
+      fallback: '五站走过来，哪一站最让你停下来想了一会儿？说说那一站。',
+      key: 'AI 对我的报告的回应'
+    }, '今天的读者');
+  }
+
   /* P8 判断 */
   var ansSel = '';
   GW.$$('#segAns button').forEach(function (b) {
@@ -1422,6 +1615,13 @@
       } else {
         box.innerHTML = '<p style="font-size:14px;line-height:1.8">回去看看表里最后一列。<b>如果 s/t² 一直不变</b>，那 t 就只跟距离的平方根有关。1/4 的距离，时间是全程的多少？</p>';
       }
+      aiSay(5, {
+        era: 'm2',
+        text: '球走 1/4 距离，我判断用的时间是全程的 ' + b.textContent.trim() + '。依据是最后一列 s/t² 一直没变。',
+        fallback: '你答「' + b.textContent.trim() + '」。可 1638 年还没有"开平方"这个符号——你能只用那张表，把"一半"推出来吗？',
+        key: 'AI 对我的判断的追问'
+      });
+
       var toK = $('#toKoy');
       if (toK) toK.onclick = function () { GW.Report.set('我的判断', '1/4 距离用时是全程的一半'); deck.go(8); };
     };
@@ -1439,6 +1639,12 @@
       html += '<div style="margin-top:16px"><button class="btn" id="toMs">继续 →</button></div>';
       $('#koyMsg').innerHTML = html;
       GW.Report.set('我的判断（库依雷之争）', b.textContent.trim());
+      aiSay(6, {
+        era: 'm2x',
+        text: '关于库依雷的质疑——伽利略的斜面实验是不是后人编的——我的立场是：' + b.textContent.trim() + '。我亲手测过，倾角小于一度球就会停住。',
+        fallback: '你站这一边。要是有人把伽利略的手稿推到你面前说"数据在这儿"，你打算怎么回应？',
+        key: 'AI 对我立场的追问'
+      }, '1960 年代的同行');
       $('#toMs').onclick = function () { deck.go(11); };
     };
   });
@@ -1487,7 +1693,7 @@
     var on = GW.AI.hasKey();
     if (btn) btn.classList.toggle('on', on);
     var t = $('#aiTxt');
-    if (t) t.textContent = on ? 'AI 已开启' : 'AI 未开启';
+    if (t) t.textContent = on ? 'AI 已开启' : 'AI 未开启 · 点此接入';
   }
   refresh();
 
