@@ -223,22 +223,26 @@
   .wrap{max-width:none;padding:0;margin:0}
   .page{
     position:relative;display:none;box-sizing:border-box;
-    min-height:100vh;flex-direction:column;justify-content:flex-end;
-    padding:72px 0 104px;
+    min-height:100vh;padding:48vh 0 104px;
   }
-  .page.on{display:flex}
+  .page.on{display:block}
   .page > *:not(.scene-anim){margin-left:24px;margin-right:24px;position:relative;z-index:2}
   .page > .rail{position:absolute;top:20px;left:24px;right:24px;margin:0;z-index:3}
+  /* 画面与文字分区：上方 40% 完全留给画面，中段渐变过渡，下方才是文字 */
   .page::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:62%;
+    content:"";position:absolute;left:0;right:0;top:38vh;bottom:0;
     z-index:1;pointer-events:none;
-    background:linear-gradient(to top,rgba(252,252,252,.985) 34%,rgba(252,252,252,.9) 58%,rgba(252,252,252,.55) 80%,rgba(252,252,252,0) 100%);
+    background:linear-gradient(to bottom,
+      rgba(252,252,252,0) 0%,
+      rgba(252,252,252,.86) 20%,
+      rgba(252,252,252,.975) 42%,
+      #fcfcfc 62%);
   }
   .scene-anim.full{
     position:absolute;top:0;left:0;right:0;margin:0;border:0;border-radius:0;
     width:auto;height:100vh;z-index:0;overflow:hidden;background:#f6f5f0;
   }
-  .scene-anim.full svg,.scene-anim.full video{width:100%;height:100%;display:block;object-fit:cover}
+  .scene-anim.full svg,.scene-anim.full video{width:100%;height:100%;display:block;object-fit:cover;object-position:center 32%}
   .scene-anim.full figcaption{display:none}
   @media(max-width:700px){
     .page{padding:62px 0 96px}
@@ -345,6 +349,22 @@
   .page.long .scene-anim.full::after{
     content:"";position:absolute;inset:0;background:rgba(252,252,252,.8);
   }
+
+  /* ══ 可操作模拟 ══ */
+  .sim{margin:0 0 20px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
+  .sim-head{padding:15px 16px 12px}
+  .sim-head .t2{font-size:14.5px;font-weight:500}
+  .sim-head .d2{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:4px}
+  .sim-tabs{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
+  .sim-tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+  .sim-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .sim-body{position:relative;background:#f7f7f8;border-top:1px solid #f2f2f3}
+  .sim-body .btn{margin:18px auto;display:block}
+  .sim-body iframe{width:100%;height:540px;border:0;display:none;background:#fff}
+  .sim.on .sim-body .btn{display:none}
+  .sim.on .sim-body iframe{display:block}
+  .sim-foot{font-size:11px;color:var(--sub);padding:8px 16px 10px;line-height:1.6;display:none}
+  .sim.on .sim-foot{display:block}
 </style>
 </head>
 <body>
@@ -679,6 +699,21 @@
       </div>
     </details>
 
+    <div class="sim" id="simBox">
+      <div class="sim-head">
+        <div class="t2">直接操作一套实验器材</div>
+        <div class="d2">下面两个是真实的物理模拟，不是动画。选一个加载，然后自己拖、自己调——看角度、摩擦、速度怎么互相牵扯。</div>
+      </div>
+      <div class="sim-tabs">
+        <button class="sim-tab on" data-src="https://ophysics.com/f2.html" data-name="斜面 · oPhysics">斜面 · oPhysics</button>
+        <button class="sim-tab" data-src="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_CN.html" data-name="滑板场 · PhET">滑板场 · PhET 中文</button>
+      </div>
+      <div class="sim-body">
+        <button class="btn" id="simLoad">加载这个模拟</button>
+        <iframe id="simFrame" title="可操作的物理模拟" loading="lazy"></iframe>
+      </div>
+      <div class="sim-foot" id="simFoot">点「加载这个模拟」，等 3–5 秒。oPhysics 为英文界面、PhET 为中文界面。两者均为开放授权，可自由用于教学。</div>
+    </div>
     <div class="lab" style="margin-top:16px">
       <div class="stage"><canvas id="lab" width="700" height="330"></canvas></div>
       <div class="clock">
@@ -717,16 +752,6 @@
     <div class="warn" id="dataWarn"></div>
 
 
-    <div class="phet" id="phetBox">
-      <div class="phet-head">
-        <div>
-          <div class="t2">用今天的仪器，再试一次</div>
-          <div class="d2">这是 PhET 的「能量滑板场」——能拖、能调摩擦、能看速度。你自己动手，看斜坡上的速度怎么变。</div>
-        </div>
-        <button class="btn" id="phetBtn">加载模拟</button>
-      </div>
-      <iframe id="phetFrame" data-src="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_CN.html" title="PhET 能量滑板场模拟" loading="lazy"></iframe>
-      <div class="phet-foot">PhET Interactive Simulations, University of Colorado Boulder · CC BY 4.0</div>
     </div>
     <div style="margin-top:18px">
       <button class="btn" id="toCheck" disabled>看这四行数据</button>
@@ -1504,11 +1529,23 @@
     mask.classList.remove('on');
   };
 
-  var pb = $('#phetBtn'), pf = $('#phetFrame');
-  if (pb && pf) pb.onclick = function () {
-    if (!pf.src) pf.src = pf.dataset.src;
-    $('#phetBox').classList.add('on');
-    pb.style.display = 'none';
+  var simBox = $('#simBox'), simFrame = $('#simFrame'), simLoad = $('#simLoad');
+  var curSrc = '';
+  Array.prototype.forEach.call(document.querySelectorAll('.sim-tab'), function (t) {
+    t.onclick = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.sim-tab'), function (x) { x.classList.remove('on'); });
+      t.classList.add('on');
+      curSrc = t.dataset.src;
+      if (simFrame.getAttribute('src')) { simFrame.src = curSrc; }
+      simBox.classList.remove('on');
+    };
+  });
+  if (simLoad) simLoad.onclick = function () {
+    var t = document.querySelector('.sim-tab.on');
+    curSrc = curSrc || (t && t.dataset.src);
+    if (!curSrc) return;
+    simFrame.src = curSrc;
+    simBox.classList.add('on');
   };
 })();
 </script>
