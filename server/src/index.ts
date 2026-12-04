@@ -9,11 +9,41 @@
  * 打包成单文件后可以脱离源码树直接：node dist/server/index.mjs
  */
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
-import { createReadStream } from 'node:fs'
+import { createReadStream, readFileSync } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { systemPrompt } from './prompts'
+
+/* ── 先读 .env，再读配置 ───────────────────────────────────
+ * 不用 dotenv，二十行就够，保持零依赖。
+ * 已经存在的环境变量优先（便于容器里直接覆盖），.env 只做兜底。
+ */
+function loadEnvFile(file = process.env.ENV_FILE || '.env') {
+  let text = ''
+  try {
+    text = readFileSync(file, 'utf8')
+  } catch {
+    return // 没有 .env 是正常情况，继续用系统环境变量
+  }
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim()
+    if (!line || line.startsWith('#')) continue
+    const eq = line.indexOf('=')
+    if (eq <= 0) continue
+    const key = line.slice(0, eq).trim()
+    let value = line.slice(eq + 1).trim()
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1)
+    }
+    if (process.env[key] === undefined) process.env[key] = value
+  }
+}
+
+loadEnvFile()
 
 /* ── 配置：全部来自环境变量，代码里不出现任何密钥 ───────────── */
 const PORT = Number(process.env.PORT || 8787)
