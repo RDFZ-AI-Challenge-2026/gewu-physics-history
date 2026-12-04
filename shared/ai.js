@@ -61,21 +61,28 @@
       var sys = (PROMPTS[era] || PROMPTS.m1) + TONE;
       if (extra) sys += '\n对方刚才说的是：「' + extra + '」';
 
-      return fetch(this.cfg.endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + this.cfg.key
-        },
-        body: JSON.stringify({
-          model: this.cfg.model || 'glm-4-flash',
-          temperature: 0.9,
-          messages: [
-            { role: 'system', content: sys },
-            { role: 'user', content: userText }
-          ]
-        })
-      }).then(function (r) {
+      var req;
+      try {
+        req = fetch(this.cfg.endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + this.cfg.key
+          },
+          body: JSON.stringify({
+            model: this.cfg.model || 'glm-4-flash',
+            temperature: 0.9,
+            messages: [
+              { role: 'system', content: sys },
+              { role: 'user', content: userText }
+            ]
+          })
+        });
+      } catch (e) {
+        /* fetch 不可用或参数错误时，不能抛给调用方——否则页面会卡在"思考中" */
+        return Promise.resolve({ text: this.offline(era, userText), offline: true, err: '浏览器不支持 fetch' });
+      }
+      return req.then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       }).then(function (j) {

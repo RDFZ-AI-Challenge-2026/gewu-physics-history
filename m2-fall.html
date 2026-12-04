@@ -217,6 +217,118 @@
     .dropA,.dropB,.ringA,.ringB{animation:none}
     .ringA,.ringB{opacity:0}
   }
+
+  /* ══ 沉浸式版式：动画占满视口宽度 ══ */
+  .scene-anim.full{
+    width:100vw;position:relative;left:50%;transform:translateX(-50%);
+    margin:18px 0 26px;border-radius:0;border-left:0;border-right:0;
+    height:clamp(280px,54vh,600px);
+    display:flex;align-items:center;justify-content:center;
+    background:#f6f5f0;overflow:hidden;
+  }
+  .scene-anim.full svg,.scene-anim.full video{width:100%;height:100%;display:block}
+  .scene-anim.full figcaption{
+    position:absolute;left:0;right:0;bottom:0;
+    background:linear-gradient(to top,rgba(252,252,252,.96),rgba(252,252,252,0));
+    padding:26px 20px 10px;font-size:12px;text-align:center;color:#6b6c72;
+  }
+  @media(max-width:700px){
+    .scene-anim.full{height:clamp(200px,38vh,360px)}
+    .scene-anim.full figcaption{font-size:11px;padding:20px 14px 8px}
+  }
+
+  /* 画像放大 */
+  .portrait{max-width:100%;width:220px}
+  .portrait-row .portrait{width:220px}
+  @media(max-width:700px){
+    .portrait{width:150px}
+    .portrait-row{flex-direction:column;align-items:flex-start}
+    .portrait-row .portrait{width:150px}
+  }
+
+  /* ══ AI 设置面板 ══ */
+  .ai-btn{
+    position:fixed;top:14px;right:14px;z-index:60;
+    display:flex;align-items:center;gap:7px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font:inherit;font-size:12.5px;cursor:pointer;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);color:var(--ink);
+  }
+  .ai-btn .dot2{width:7px;height:7px;border-radius:50%;background:#d0d0d4}
+  .ai-btn.on .dot2{background:#2a9d5c}
+  .ai-mask{
+    position:fixed;inset:0;background:rgba(20,22,26,.42);z-index:70;
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .ai-mask.on{display:flex}
+  .ai-card{
+    background:#fff;border-radius:16px;width:100%;max-width:440px;
+    padding:24px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.22);
+    max-height:88vh;overflow:auto;
+  }
+  .ai-card h3{margin:0 0 6px;font-size:17px;font-weight:600}
+  .ai-card .sub2{font-size:12.5px;color:var(--sub);line-height:1.7;margin-bottom:16px}
+  .ai-card label{display:block;font-size:12.5px;color:#3a3b40;margin-bottom:12px}
+  .ai-card label span{display:block;margin-bottom:5px}
+  .ai-card input,.ai-card select{
+    width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;
+    font:inherit;font-size:13px;background:#fff;
+  }
+  .ai-card .row2{display:flex;gap:9px;margin-top:4px}
+  .ai-card .row2 button{flex:1}
+  .ai-card .tip{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f2}
+  .ai-card .tip b{color:#3a3b40}
+
+  /* ══ PhET 实验区 ══ */
+  .phet{margin:22px 0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
+  .phet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap}
+  .phet-head .t2{font-size:14px;font-weight:500}
+  .phet-head .d2{font-size:12px;color:var(--sub);line-height:1.6;margin-top:3px}
+  .phet iframe{width:100%;height:520px;border:0;display:none;background:#f7f7f8}
+  .phet.on iframe{display:block}
+  .phet-foot{font-size:11px;color:var(--sub);padding:8px 16px 10px;border-top:1px solid #f2f2f3;display:none}
+  .phet.on .phet-foot{display:block}
+
+  /* ══ 新增场景的动效 ══ */
+  .fl1{animation:flA 4s ease-in-out infinite}
+  .fl2{animation:flA 4s ease-in-out infinite;animation-delay:.7s}
+  @keyframes flA{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .flame{transform-box:fill-box;transform-origin:bottom center;animation:flameA 1.8s ease-in-out infinite}
+  @keyframes flameA{0%,100%{transform:scale(1,1)}45%{transform:scale(.9,1.1)}70%{transform:scale(1.04,.95)}}
+  .glow,.lampglow{transform-box:fill-box;transform-origin:center;animation:glowA 3.4s ease-in-out infinite}
+  @keyframes glowA{0%,100%{opacity:.45}50%{opacity:.85}}
+  .quill{transform-box:fill-box;transform-origin:bottom left;animation:quillA 3.6s ease-in-out infinite}
+  @keyframes quillA{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+  .qmark{animation:qmA 3.2s ease-in-out infinite}
+  @keyframes qmA{0%,100%{opacity:.3}50%{opacity:.85}}
+  .shake{transform-box:fill-box;transform-origin:center;animation:shakeA 5s ease-in-out infinite}
+  @keyframes shakeA{0%,55%,100%{transform:rotate(0)}64%{transform:rotate(-9deg)}73%{transform:rotate(9deg)}82%{transform:rotate(-4deg)}}
+  .page.on .ti{animation:tiIn .55s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--dl,0s)}
+  @keyframes tiIn{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
+  .page.on .dp{transform-box:fill-box;transform-origin:center;animation:dpIn .5s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:var(--dl,0s)}
+  @keyframes dpIn{from{opacity:0;transform:scale(.15)}to{opacity:1;transform:scale(1)}}
+  .page.on .nd{transform-box:fill-box;transform-origin:center;animation:ndIn .5s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:var(--dl,0s)}
+  @keyframes ndIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+  .page.on .dlabel{animation:lbIn .8s ease both;animation-delay:1.4s}
+  @keyframes lbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){
+    .fl1,.fl2,.flame,.glow,.lampglow,.quill,.qmark,.shake{animation:none}
+    .page.on .ti,.page.on .dp,.page.on .nd,.page.on .dlabel{animation:none;opacity:1}
+  }
+
+  /* 折叠的原文补充 */
+  .src-more{margin:14px 0 6px;border:1px solid #e8e1d2;border-radius:var(--r-lg);background:#faf7f0;overflow:hidden}
+  .src-more summary{
+    padding:12px 16px;font-size:13px;color:#6b5f42;cursor:pointer;list-style:none;
+    display:flex;align-items:center;gap:8px;user-select:none;
+  }
+  .src-more summary::-webkit-details-marker{display:none}
+  .src-more summary::before{content:"＋";font-size:13px;color:#a89870;font-family:var(--mono)}
+  .src-more[open] summary::before{content:"－"}
+  .src-more > div{padding:0 18px 16px;font-size:13.5px;line-height:1.9;color:#3c3a33}
+  .src-more > div p{margin:0 0 10px}
+  .src-more > div p:last-child{margin-bottom:0}
+  .src-more .q{font-family:var(--mono);font-size:11.5px;color:#a89870;text-align:right}
 </style>
 </head>
 <body>
@@ -231,7 +343,7 @@
       <h1>你手里有两个球，<br>一个重，一个轻。</h1>
     </div>
 
-    <figure class="scene-anim">
+    <figure class="scene-anim full">
       <video class="anim-video" data-slot="s01" muted loop playsinline preload="none">
         <source src="assets/anim/s01.mp4" type="video/mp4">
       </video>
@@ -314,6 +426,22 @@
     <span class="tag">你的判断</span>
     <h2>你觉得谁会先落地？</h2>
     <p class="sm">随便选，选错不要紧——这一关里没有人会因为选错而被扣分。</p>
+    <figure class="scene-anim full">
+      <svg viewBox="0 0 680 300" role="img" aria-label="两个球悬在同一高度，等待松手">
+        <rect width="680" height="300" fill="#f6f5f0"/>
+        <line x1="0" y1="248" x2="680" y2="248" stroke="#dededf" stroke-width="2"/>
+        <line x1="200" y1="92" x2="480" y2="92" stroke="#d8d8db" stroke-width="1.2" stroke-dasharray="4 5"/>
+        <text x="492" y="96" font-size="13" fill="#a8a8ae">同一高度</text>
+        <line x1="300" y1="104" x2="300" y2="244" stroke="#e4e4e6" stroke-width="1.4" stroke-dasharray="3 6"/>
+        <line x1="380" y1="100" x2="380" y2="244" stroke="#e4e4e6" stroke-width="1.4" stroke-dasharray="3 6"/>
+        <g class="fl1"><circle cx="300" cy="92" r="17" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
+        <g class="fl2"><circle cx="380" cy="92" r="11" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
+        <text x="284" y="60" font-size="14" fill="#8b8b90">重</text>
+        <text x="368" y="60" font-size="14" fill="#8b8b90">轻</text>
+        <g class="qmark"><text x="596" y="180" font-size="56" fill="#d9d9dd" font-family="Georgia,serif">?</text></g>
+      </svg>
+      <figcaption>同时松手。你猜谁先落地——先别查，凭直觉。</figcaption>
+    </figure>
 
     <div class="seg" id="segGuess" style="margin:16px 0 6px">
       <button data-v="heavy">重的先落地</button>
@@ -340,6 +468,31 @@
     <div class="rail"></div>
     <span class="tag">同一年的档案</span>
     <h2>他也做过这个实验。<br>而且他得出了和你一样的结论。</h2>
+    <figure class="scene-anim full">
+      <svg viewBox="0 0 680 300" role="img" aria-label="烛光下的书桌，一只手上羽毛笔在纸上书写">
+        <rect width="680" height="300" fill="#f5f1e6"/>
+        <rect x="0" y="196" width="680" height="104" fill="#e8dcc2"/>
+        <line x1="0" y1="196" x2="680" y2="196" stroke="#d6c8a8" stroke-width="2"/>
+        <g class="glow"><ellipse cx="140" cy="150" rx="88" ry="70" fill="#f7ecd2" opacity=".55"/></g>
+        <rect x="130" y="132" width="18" height="64" rx="3" fill="#efe6cf" stroke="#d3c6a6" stroke-width="1.4"/>
+        <g class="flame">
+          <ellipse cx="139" cy="120" rx="7" ry="14" fill="#e0a13a"/>
+          <ellipse cx="139" cy="124" rx="3.5" ry="8" fill="#f6d690"/>
+        </g>
+        <g transform="rotate(-4 400 200)">
+          <rect x="310" y="150" width="220" height="86" rx="3" fill="#fbf7ea" stroke="#ddd0b0" stroke-width="1.4"/>
+          <g stroke="#b9ab8a" stroke-width="1.2">
+            <line x1="328" y1="172" x2="512" y2="172"/>
+            <line x1="328" y1="188" x2="498" y2="188"/>
+            <line x1="328" y1="204" x2="516" y2="204"/>
+            <line x1="328" y1="220" x2="470" y2="220"/>
+          </g>
+        </g>
+        <g class="quill"><path d="M470 168 L540 96" stroke="#8a7b55" stroke-width="2.2"/><path d="M540 96 l-14 6 l6 -14 z" fill="#c9b98f"/></g>
+        <rect x="250" y="212" width="26" height="20" rx="3" fill="#3a3f4a"/>
+      </svg>
+      <figcaption>烛光下，他把白天的观察写成一句话：「重的落得更快。」</figcaption>
+    </figure>
 
     <div class="dossier">
       <span class="no">GAL · 1591 · 01</span>
@@ -374,7 +527,20 @@
     <h2>桌上这些东西，<br>你打算怎么用？</h2>
     <p class="sm">选几件，然后写下你的做法。可以只用一件，也可以全用——没人告诉你标准答案是什么。</p>
 
-    <div class="tools" id="tools">
+
+    <figure class="scene-anim full">
+      <svg viewBox="0 0 680 300" role="img" aria-label="六件实验器材依次摆上桌面">
+        <rect width="680" height="300" fill="#f6f5f0"/>
+        <rect x="40" y="70" width="600" height="170" rx="6" fill="#e8dcc2" stroke="#d6c8a8" stroke-width="2"/>
+        <g class="ti" style="--dl:0s"><circle cx="110" cy="130" r="18" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/><circle cx="160" cy="138" r="11" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
+        <g class="ti" style="--dl:.18s"><rect x="205" y="150" width="150" height="14" rx="3" fill="#efe6cf" stroke="#c9b98f" stroke-width="1.4"/><line x1="215" y1="157" x2="345" y2="157" stroke="#d6c8a8" stroke-width="1.6"/></g>
+        <g class="ti" style="--dl:.36s"><rect x="385" y="108" width="54" height="62" rx="4" fill="#efe6cf" stroke="#c9b98f" stroke-width="1.6"/><line x1="439" y1="160" x2="466" y2="160" stroke="#c9b98f" stroke-width="2.4"/></g>
+        <g class="ti" style="--dl:.54s"><path d="M492 118 v54 M492 118 h54 M524 118 v14" stroke="#b9ab8a" stroke-width="2.2" fill="none"/><path d="M480 172 h24 M536 172 h24" stroke="#c9b98f" stroke-width="2"/></g>
+        <g class="ti" style="--dl:.72s"><rect x="88" y="196" width="140" height="12" rx="2" fill="#fbf7ea" stroke="#c9b98f" stroke-width="1.2"/><g stroke="#b9ab8a" stroke-width="1"><line x1="108" y1="196" x2="108" y2="208"/><line x1="148" y1="196" x2="148" y2="208"/><line x1="188" y1="196" x2="188" y2="208"/></g></g>
+        <g class="ti" style="--dl:.9s"><rect x="260" y="196" width="96" height="34" rx="8" fill="#f3d9c8" stroke="#c9a08a" stroke-width="1.6"/></g>
+      </svg>
+      <figcaption>桌上就这些。没有说明书，你打算怎么用？</figcaption>
+    </figure>    <div class="tools" id="tools">
       <div class="tool" data-id="balls"><div class="ic">●●</div><div class="nm">两个球</div><div class="ds">一重一轻，大小相同</div></div>
       <div class="tool" data-id="board"><div class="ic">▱</div><div class="nm">一块长木板</div><div class="ds">边缘有一道浅槽，6 米长</div></div>
       <div class="tool" data-id="water"><div class="ic">◔</div><div class="nm">水桶和细管</div><div class="ds">桶底焊一根细管，能接水</div></div>
@@ -403,7 +569,7 @@
     <span class="tag" id="resTag">结果</span>
     <h2 id="resTitle">结果</h2>
     <div id="resBody"></div>
-    <figure class="scene-anim" id="resAnim" style="display:none">
+    <figure class="scene-anim full" id="resAnim" style="display:none">
       <video class="anim-video" data-slot="s06" muted loop playsinline preload="none">
         <source src="assets/anim/s06.mp4" type="video/mp4">
       </video>
@@ -447,7 +613,7 @@
       <p class="note">这个细节的分量在于：他的“错误观察”不是笨，是<b>手工释放的系统误差</b>。而这正是他后来必须造一台机器、把下落“放慢”的原因——人手的精度，卡住了整个问题。</p>
     </div>
 
-    <figure class="scene-anim">
+    <figure class="scene-anim full">
       <video class="anim-video" data-slot="s07" muted loop playsinline preload="none">
         <source src="assets/anim/s07.mp4" type="video/mp4">
       </video>
@@ -487,6 +653,16 @@
     <h2>把重力冲淡</h2>
     <p class="sm">木板 6 米，边缘贴着打磨过的羊皮纸。球是黄铜的。倾角由你定——但倾角越小，球越慢，也越容易在中途停住。</p>
 
+    <details class="src-more">
+      <summary>他当年那台机器，到底长什么样？</summary>
+      <div>
+        <p>木板长 <b>12 库比</b>（1 库比约 45.7 厘米，全长约 5.5 米），宽半库比，厚三指。边缘刻一道一指多宽的槽，<b>打磨后贴上羊皮纸</b>，让表面尽量光滑。球是<b>光滑的黄铜球</b>——不是青铜，也不是铁。</p>
+        <p>计时不用钟，用<b>水</b>：桶底焊一根细管，下面放小杯接水，再用一杆极精密的天平称流出来的水有多重。他写：「<b>这些水量之差和比值，就给出时间之差和比值。</b>」</p>
+        <p>他让球滚下全程的四分之一，测出的时间「<b>刚好是全程的一半</b>」。而这样的实验，他写的是「<b>重复了整整一百次</b>」。</p>
+        <p class="q">—— 伽利略《两门新科学》第三日，1638</p>
+      </div>
+    </details>
+
     <div class="lab" style="margin-top:16px">
       <div class="stage"><canvas id="lab" width="700" height="330"></canvas></div>
       <div class="clock">
@@ -524,6 +700,18 @@
 
     <div class="warn" id="dataWarn"></div>
 
+
+    <div class="phet" id="phetBox">
+      <div class="phet-head">
+        <div>
+          <div class="t2">用今天的仪器，再试一次</div>
+          <div class="d2">这是 PhET 的「能量滑板场」——能拖、能调摩擦、能看速度。你自己动手，看斜坡上的速度怎么变。</div>
+        </div>
+        <button class="btn" id="phetBtn">加载模拟</button>
+      </div>
+      <iframe id="phetFrame" data-src="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_CN.html" title="PhET 能量滑板场模拟" loading="lazy"></iframe>
+      <div class="phet-foot">PhET Interactive Simulations, University of Colorado Boulder · CC BY 4.0</div>
+    </div>
     <div style="margin-top:18px">
       <button class="btn" id="toCheck" disabled>看这四行数据</button>
       <button class="mini" id="hintBtn" style="margin-left:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;cursor:pointer">给我一条提示</button>
@@ -537,6 +725,22 @@
     <div class="rail"></div>
     <span class="tag">你的结论</span>
     <h2>先别看公式。<br>看你自己的数字。</h2>
+    <figure class="scene-anim full">
+      <svg viewBox="0 0 680 300" role="img" aria-label="四个数据点落在一条抛物线上，说明距离与时间平方成正比">
+        <rect width="680" height="300" fill="#f6f5f0"/>
+        <line x1="100" y1="250" x2="600" y2="250" stroke="#c9c9cd" stroke-width="1.6"/>
+        <line x1="100" y1="250" x2="100" y2="54" stroke="#c9c9cd" stroke-width="1.6"/>
+        <text x="596" y="272" font-size="13" fill="#8b8b90">t²</text>
+        <text x="76" y="62" font-size="13" fill="#8b8b90">s</text>
+        <path d="M100 250 Q340 248 600 60" fill="none" stroke="#3056d3" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>
+        <g class="dp" style="--dl:0s"><circle cx="180" cy="246" r="7" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
+        <g class="dp" style="--dl:.35s"><circle cx="270" cy="228" r="7" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
+        <g class="dp" style="--dl:.7s"><circle cx="380" cy="194" r="7" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
+        <g class="dp" style="--dl:1.05s"><circle cx="520" cy="120" r="7" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
+        <g class="dlabel"><text x="200" y="82" font-size="15" fill="#3056d3">s ∝ t²</text></g>
+      </svg>
+      <figcaption>四个点落在一条抛物线上——距离不是跟时间成正比，是跟时间的平方。</figcaption>
+    </figure>
     <table class="dt" style="margin:14px 0">
       <thead><tr><th>距离 s</th><th style="text-align:right">时间 t</th><th style="text-align:right">t²</th><th style="text-align:right">s / t²</th></tr></thead>
       <tbody id="tbody2"></tbody>
@@ -561,6 +765,30 @@
     <div class="rail"></div>
     <span class="tag">你刚做完实验，就有人说这是编的</span>
     <h2>“伽利略的斜面实验，<br>大概是他虚构的。”</h2>
+    <figure class="scene-anim full">
+      <svg viewBox="0 0 680 300" role="img" aria-label="书房中台灯下的书桌，一叠手稿摊开">
+        <rect width="680" height="300" fill="#eef0f3"/>
+        <rect x="0" y="200" width="680" height="100" fill="#dfe3e8"/>
+        <g class="lampglow"><ellipse cx="180" cy="180" rx="110" ry="66" fill="#f5f2e4" opacity=".8"/></g>
+        <path d="M180 90 v52" stroke="#8b8b90" stroke-width="3"/>
+        <path d="M140 142 h80 l-14 18 h-52 z" fill="#6f7a6a" stroke="#59624f" stroke-width="1.6"/>
+        <g transform="rotate(-3 400 210)">
+          <rect x="290" y="168" width="180" height="74" rx="3" fill="#fbfced" stroke="#cfd3c8" stroke-width="1.4"/>
+          <g stroke="#aeb4a6" stroke-width="1.2">
+            <line x1="308" y1="188" x2="452" y2="188"/>
+            <line x1="308" y1="204" x2="440" y2="204"/>
+            <line x1="308" y1="220" x2="456" y2="220"/>
+          </g>
+        </g>
+        <g class="bstack">
+          <rect x="498" y="196" width="96" height="16" rx="2" fill="#b9c0b0" stroke="#96a08c" stroke-width="1.2"/>
+          <rect x="504" y="180" width="86" height="16" rx="2" fill="#cfd6c6" stroke="#a8b19e" stroke-width="1.2"/>
+          <rect x="510" y="164" width="76" height="16" rx="2" fill="#e3e8dc" stroke="#b6bfab" stroke-width="1.2"/>
+        </g>
+        <g class="shake"><circle cx="470" cy="140" r="15" fill="none" stroke="#a8b0bd" stroke-width="2"/><path d="M462 140 l6 6 l10 -12" stroke="#a8b0bd" stroke-width="2" fill="none"/></g>
+      </svg>
+      <figcaption>1960 年代的书房。他把手稿读了第三遍，然后摇了摇头。</figcaption>
+    </figure>
 
     <div class="dossier">
       <span class="no">KOY · 1960s · 01</span>
@@ -641,7 +869,7 @@
       <p class="note">书给的方法程序，正好是这条路径：<br><b>观察现象 → 提出假设 → 数学与逻辑推理 → 实验检验 → 形成理论</b>。<br>注意“实验检验”排在第四位。他先想清楚，再去做。</p>
     </div>
 
-    <figure class="scene-anim">
+    <figure class="scene-anim full">
       <video class="anim-video" data-slot="s14" muted loop playsinline preload="none">
         <source src="assets/anim/s14.mp4" type="video/mp4">
       </video>
@@ -672,6 +900,20 @@
     <div class="rail"></div>
     <span class="tag">你的实验报告</span>
     <h2>这一关，你走了一遍他的路</h2>
+    <figure class="scene-anim full">
+      <svg viewBox="0 0 680 300" role="img" aria-label="走过的五个时代在时间轴上依次点亮">
+        <rect width="680" height="300" fill="#f6f5f0"/>
+        <line x1="60" y1="150" x2="620" y2="150" stroke="#dcdcdf" stroke-width="2"/>
+        <g class="nd" style="--dl:0s"><circle cx="90" cy="150" r="11" fill="#cfa565" stroke="#8a6529" stroke-width="2"/><text x="72" y="196" font-size="13" fill="#8b8b90">1591</text></g>
+        <g class="nd" style="--dl:.45s"><circle cx="215" cy="150" r="11" fill="#cfa565" stroke="#8a6529" stroke-width="2"/><text x="197" y="196" font-size="13" fill="#8b8b90">1638</text></g>
+        <g class="nd" style="--dl:.9s"><circle cx="345" cy="150" r="11" fill="#cfa565" stroke="#8a6529" stroke-width="2"/><text x="327" y="196" font-size="13" fill="#8b8b90">1983</text></g>
+        <g class="nd" style="--dl:1.35s"><circle cx="475" cy="150" r="11" fill="#cfa565" stroke="#8a6529" stroke-width="2"/><text x="452" y="196" font-size="13" fill="#8b8b90">1960s</text></g>
+        <g class="nd" style="--dl:1.8s"><circle cx="600" cy="150" r="11" fill="#3056d3" stroke="#26418f" stroke-width="2"/><text x="584" y="196" font-size="13" fill="#3056d3">今天</text></g>
+        <text x="60" y="96" font-size="14" fill="#8b8b90">你走的路</text>
+        <path d="M90 108 Q345 60 600 108" fill="none" stroke="#e0d6bd" stroke-width="2" stroke-dasharray="4 5"/>
+      </svg>
+      <figcaption>1591 年的他，1638 年的实验，1983 年的复现，1960 年代的质疑——你刚才都走了一遍。</figcaption>
+    </figure>
     <p class="lede">下面这份报告里，有你的预测、你的实验设计、你测的数据、你的判断。<b>它记录的不是“正确答案”，是你走过的路径。</b></p>
 
     <pre id="reportOut" style="white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.85;background:#f7f7f8;border-radius:var(--r-lg);padding:18px;margin-top:18px;max-height:340px;overflow:auto"></pre>
@@ -696,6 +938,24 @@
   <button class="mini" id="next">下一页 →</button>
 </div>
 
+</div>
+
+
+<button class="ai-btn" id="aiBtn" title="接入 AI 引导"><span class="dot2"></span><span id="aiTxt">AI 未开启</span></button>
+
+<div class="ai-mask" id="aiMask">
+  <div class="ai-card">
+    <h3>接入 AI 引导</h3>
+    <p class="sub2">填了之后，「同行」的追问由真 AI 生成，每次都不一样。不填也能玩完，走离线引导。</p>
+    <label><span>接口地址</span><input id="aiEp" placeholder="https://api.moonshot.cn/v1/chat/completions"></label>
+    <label><span>API Key</span><input id="aiKey" type="password" placeholder="sk-..."></label>
+    <label><span>模型名</span><input id="aiModel" placeholder="moonshot-v1-8k"></label>
+    <div class="row2">
+      <button class="btn" id="aiSave">保存并启用</button>
+      <button class="btn ghost" id="aiClose" style="border:1px solid var(--line);background:#fff">稍后再说</button>
+    </div>
+    <p class="tip"><b>Key 只存在你这台设备的浏览器里</b>，不上传、不写进代码。同学打开时各配各的。<br>已实测可直连：Kimi（api.moonshot.cn）、硅基流动、DeepSeek。智谱不支持浏览器直连。</p>
+  </div>
 </div>
 
 <script src="assets/lib/matter.min.js"></script>
@@ -1193,6 +1453,47 @@
     });
     v.load();
   });
+})();
+</script>
+
+<script>
+(function () {
+  var $ = function (q) { return document.querySelector(q); };
+  if (!window.GW || !GW.AI) return;
+  GW.AI.load();
+  var btn = $('#aiBtn'), mask = $('#aiMask');
+
+  function refresh() {
+    var on = GW.AI.hasKey();
+    if (btn) btn.classList.toggle('on', on);
+    var t = $('#aiTxt');
+    if (t) t.textContent = on ? 'AI 已开启' : 'AI 未开启';
+  }
+  refresh();
+
+  if (btn) btn.onclick = function () {
+    var c = GW.AI.cfg || {};
+    $('#aiEp').value = c.endpoint || 'https://api.moonshot.cn/v1/chat/completions';
+    $('#aiKey').value = c.key || '';
+    $('#aiModel').value = c.model || 'moonshot-v1-8k';
+    mask.classList.add('on');
+  };
+  if ($('#aiClose')) $('#aiClose').onclick = function () { mask.classList.remove('on'); };
+  if (mask) mask.onclick = function (e) { if (e.target === mask) mask.classList.remove('on'); };
+  if ($('#aiSave')) $('#aiSave').onclick = function () {
+    var ep = $('#aiEp').value.trim(), k = $('#aiKey').value.trim(), m = $('#aiModel').value.trim();
+    if (!ep || !k) { alert('接口地址和 API Key 都要填'); return; }
+    GW.AI.save({ endpoint: ep, key: k, model: m || 'moonshot-v1-8k' });
+    refresh();
+    mask.classList.remove('on');
+  };
+
+  var pb = $('#phetBtn'), pf = $('#phetFrame');
+  if (pb && pf) pb.onclick = function () {
+    if (!pf.src) pf.src = pf.dataset.src;
+    $('#phetBox').classList.add('on');
+    pb.style.display = 'none';
+  };
 })();
 </script>
 </body>
