@@ -1,5 +1,9 @@
 import { createRoot } from 'react-dom/client'
 import '@/styles/global.css'
-import { Friction } from '@/pages/Friction'
+import FrictionDeck from '@/pages/friction'
+import { purgeLegacyCredentials } from '@/shared/legacy'
 
-createRoot(document.getElementById('root')!).render(<Friction />)
+// 进任何一页都清旧凭据，但一个进度键都不碰
+purgeLegacyCredentials()
+
+createRoot(document.getElementById('root')!).render(<FrictionDeck />)

@@ -1,0 +1,81 @@
+/* 从 legacy/game-friction.html 的 <style> 迁入。
+ * 改动：1) 所有选择器包进 .fr-deck 作用域，不污染全局；
+ *      2) 变量沿用新工程的 --gw-* 命名，做了一层映射；
+ *      3) anime.js 的淡入换成 CSS keyframes（少一个 CDN 依赖）。
+ */
+.fr-deck {
+  --bg: var(--gw-bg);
+  --ink: var(--gw-ink);
+  --sub: var(--gw-sub);
+  --line: var(--gw-line);
+  --accent: var(--gw-accent);
+  --accent-weak: var(--gw-accent-weak);
+  --panel: #ffffff;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+.fr-deck .wrap{max-width:780px;margin:0 auto;padding:0 24px 96px}
+.fr-deck header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.fr-deck .back{font-size:13px;color:var(--sub);text-decoration:none}
+.fr-deck .back:hover{color:var(--accent)}
+.fr-deck .lv{font-size:13px;letter-spacing:2px;color:var(--sub)}
+.fr-deck h1{font-size:30px;font-weight:300;letter-spacing:1px;margin:0}
+.fr-deck h1 b{font-weight:600}
+.fr-deck .hero-sub{color:var(--sub);font-size:14px;margin-top:6px}
+.fr-deck .steps{display:flex;align-items:center;gap:0;margin:30px 0 34px}
+.fr-deck .stp{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.fr-deck .stp .n{width:22px;height:22px;border:1px solid var(--line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;background:#fff}
+.fr-deck .stp.on{color:var(--ink)} .fr-deck .stp.on .n{border-color:var(--accent);color:var(--accent)}
+.fr-deck .stp.done .n{background:var(--ink);border-color:var(--ink);color:#fff}
+.fr-deck .ln{flex:1;height:1px;background:var(--line);margin:0 10px;min-width:14px}
+.fr-deck .stage{display:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 34px 30px}
+.fr-deck .stage.show{display:block;animation:frIn .48s ease-out both}
+@keyframes frIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fr-deck .tag{font-size:12px;letter-spacing:3px;color:var(--accent);margin-bottom:10px}
+.fr-deck h2{font-size:21px;font-weight:500;margin:0 0 14px}
+.fr-deck p{font-size:15px;margin:0 0 10px}
+.fr-deck .muted{color:var(--sub);font-size:13px}
+.fr-deck .btn{display:inline-block;background:var(--ink);color:#fff;border:none;font-size:14px;padding:11px 24px;border-radius:9px;cursor:pointer;font-family:inherit;margin-top:14px}
+.fr-deck .btn:hover{opacity:.85}
+.fr-deck .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.fr-deck .btn.ghost:hover{border-color:var(--ink);opacity:1}
+.fr-deck .center{text-align:center}
+.fr-deck canvas{display:block;width:100%;border-radius:12px}
+.fr-deck .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.fr-deck .chip{font-size:13px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 15px;cursor:pointer;color:var(--ink);font-family:inherit}
+.fr-deck .chip:hover{border-color:var(--accent);color:var(--accent)}
+.fr-deck textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-size:15px;font-family:inherit;resize:vertical;min-height:84px;background:#fff}
+.fr-deck textarea:focus{outline:none;border-color:var(--accent)}
+.fr-deck .reply{border-left:2px solid var(--accent);padding:10px 16px;border-radius:0 8px 8px 0;font-size:14px;margin-top:14px;display:none;background:var(--accent-weak)}
+.fr-deck .reply.show{display:block}
+.fr-deck .labbar{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.fr-deck .meter{flex:1;min-width:180px}
+.fr-deck .meter .track{height:2px;background:var(--line);margin-top:8px}
+.fr-deck .meter .fill{height:100%;width:0;background:var(--accent);transition:width .12s}
+.fr-deck .mini{font-size:12px;color:var(--sub);padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-family:inherit}
+.fr-deck .mini:hover{border-color:var(--ink)}
+.fr-deck .notebook{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.fr-deck .notebook h3{font-size:15px;font-weight:500;margin:0 0 8px}
+.fr-deck .theatre{position:relative}
+.fr-deck #thc{background:#f6f6f7}
+.fr-deck .thbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.fr-deck .dots{display:flex;gap:6px}
+.fr-deck .dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.fr-deck .dots i.on{background:var(--accent)}
+.fr-deck .subtitle{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:14px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);padding:0 30px;pointer-events:none;transition:opacity .4s}
+.fr-deck .end-links{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.fr-deck footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fr-deck footer a{color:var(--sub)}
+.fr-deck .pagenav{position:fixed;left:0;right:0;bottom:0;background:rgba(252,252,252,.92);backdrop-filter:blur(6px);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 24px;z-index:9}
+.fr-deck .pagenav button{font-family:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 20px;cursor:pointer;color:var(--ink)}
+.fr-deck .pagenav button:hover{border-color:var(--ink)}
+.fr-deck .pagenav button:disabled{opacity:.35;cursor:not-allowed}
+.fr-deck #pnum{font-size:12px;color:var(--sub);letter-spacing:2px}
+.fr-deck .hintbox{border:1px dashed var(--line);border-radius:10px;padding:10px 16px;font-size:13px;color:var(--sub);margin-top:12px;display:none}
+.fr-deck .hintbox.show{display:block}
+.fr-deck .hintbox b{color:var(--ink);font-weight:500}
+.fr-deck #reportOut{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;font-size:13px;white-space:pre-wrap;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.8;max-height:360px;overflow:auto;display:none}
+.fr-deck #reportOut.show{display:block}

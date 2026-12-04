@@ -17,7 +17,6 @@ const ENTRIES: Entry[] = [
     title: '摩擦起电',
     desc: '琥珀与毛皮，两千年前的第一笔静电记录。',
     href: './friction/',
-    note: '第二批迁移',
   },
   {
     code: '电 04',
