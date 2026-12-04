@@ -399,6 +399,21 @@
   .refs .url{font-family:var(--mono);font-size:11.5px;color:#5a6070;word-break:break-all}
   .refs-n{font-size:11.5px;line-height:1.8;color:var(--sub);margin:0 0 4px}
   .refs-n:last-child{margin:16px 0 0;padding-top:12px;border-top:1px solid #eeeeef}
+
+  /* ══ 人物志 ══ */
+  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 8px}
+  .pg{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
+  .pg img{display:block;width:100%;aspect-ratio:1 / 1;object-fit:cover;object-position:center top;background:#fbfbf9}
+  .pg-b{padding:11px 13px 14px}
+  .pg-n{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--ink)}
+  .pg-d{font-family:var(--mono);font-size:10.5px;color:var(--sub);margin:4px 0 7px}
+  .pg-r{font-size:12px;line-height:1.72;color:#4a4c52}
+  .who-note{font-size:11.5px;line-height:1.8;color:var(--sub);margin:10px 0 24px}
+  @media(max-width:760px){
+    .who-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .pg-b{padding:9px 10px 12px}
+    .pg-n{font-size:12.5px}
+  }
 </style>
 </head>
 <body>
@@ -1028,9 +1043,71 @@
     </div>
 
     <div class="bridge" style="margin-top:26px">
-      <b>下一关</b>
-      <span>斜面一放平，球居然不停。他本来只想测落体，却撞见了另一件事——<b>运动原来不需要人推</b>。</span>
+      <b>还剩一页</b>
+      <span>这一关到这儿结束。下一页是这条路上出现过的六个人，和全部参考文献。</span>
     </div>
+
+    <div class="pager"></div>
+
+  </section>  <!-- ══  13 · 人物志与参考文献 ══ -->
+  <section class="page long" data-era="—">
+    <div class="rail"></div>
+    <span class="tag">附 · 人物志与参考</span>
+    <h2>这一关里出现的六个人</h2>
+    <p class="lede">前面每一屏都有他们的名字。放在一起看，才发现这条路上不只有伽利略一个人：有人提出问题，有人替他辩护，有人怀疑他，也有人四百年后重做他的实验。</p>
+
+    <div class="who-grid">
+      <article class="pg">
+        <img src="assets/img/portraits/aristotle.jpg" alt="亚里士多德，扁平矢量风格插画" loading="lazy">
+        <div class="pg-b">
+          <div class="pg-n">亚里士多德</div>
+          <div class="pg-d">前 384 — 前 322</div>
+          <div class="pg-r">「重的东西落得更快」。1591 年那个问题，就是从这句话开始的。</div>
+        </div>
+      </article>
+      <article class="pg">
+        <img src="assets/img/portraits/galileo-flat-b.jpg" alt="伽利略，扁平矢量风格插画" loading="lazy">
+        <div class="pg-b">
+          <div class="pg-n">伽利略·伽利莱</div>
+          <div class="pg-d">1564 — 1642</div>
+          <div class="pg-r">主角。起先也信「重的快」，后来把重力冲淡、把时间称出来。</div>
+        </div>
+      </article>
+      <article class="pg">
+        <img src="assets/img/portraits/viviani.jpg" alt="维维亚尼，扁平矢量风格插画" loading="lazy">
+        <div class="pg-b">
+          <div class="pg-n">温琴佐·维维亚尼</div>
+          <div class="pg-d">1622 — 1703</div>
+          <div class="pg-r">他的学生与传记作者。比萨斜塔那个故事，最早写在他 1654 年的传里。</div>
+        </div>
+      </article>
+      <article class="pg">
+        <img src="assets/img/portraits/koyre.jpg" alt="库依雷，扁平矢量风格插画" loading="lazy">
+        <div class="pg-b">
+          <div class="pg-n">亚历山大·库依雷</div>
+          <div class="pg-d">1892 — 1964</div>
+          <div class="pg-r">1960 年代提出：伽利略的斜面实验，大概是后人编出来的。</div>
+        </div>
+      </article>
+      <article class="pg">
+        <img src="assets/img/portraits/settle.jpg" alt="塞特尔，扁平矢量风格插画" loading="lazy">
+        <div class="pg-b">
+          <div class="pg-n">托马斯·塞特尔</div>
+          <div class="pg-d">20 世纪实验物理研究者</div>
+          <div class="pg-r">1983 年用高速摄影重做「两手同时释放」，拍到了「轻物先走」。</div>
+        </div>
+      </article>
+      <article class="pg">
+        <img src="assets/img/portraits/miklich.jpg" alt="米克利希，扁平矢量风格插画" loading="lazy">
+        <div class="pg-b">
+          <div class="pg-n">R. 米克利希</div>
+          <div class="pg-d">与塞特尔同一项研究</div>
+          <div class="pg-r">两人一起查明原因：握重球的那只手更紧，松开的瞬间更慢。</div>
+        </div>
+      </article>
+    </div>
+
+    <p class="who-note">画像为 AI 依史料描述绘制的<b>示意形象，不是写实肖像</b>：伽利略与维维亚尼有同时代画像传世，库依雷有照片，塞特尔与米克利希没有公开肖像，此处只取时代与身份特征。需要写实肖像时，请用下面列出的图像来源。</p>
 
     <div class="refs">
       <h3>参考文献与素材来源</h3>
@@ -1061,6 +1138,11 @@
       </ol>
 
       <p class="refs-n">关于页码：本书各印次页码不同，故此处只标节次、不标页。若要引用，建议以你手上的版本核对后再补页码——这也是本页特意不写「第 XX 页」的原因。</p>
+    </div>
+
+    <div class="bridge" style="margin-top:30px">
+      <b>下一关</b>
+      <span>斜面一放平，球居然不停。他本来只想测落体，却撞见了另一件事——<b>运动原来不需要人推</b>。</span>
     </div>
     <div class="pager"></div>
   </section>
