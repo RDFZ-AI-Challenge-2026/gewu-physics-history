@@ -2,6 +2,49 @@
 
 > 像富兰克林、法拉第一样思考：在一个个自然现象前提问、实验、验证，然后看看历史上的物理学家当年是怎么做的。
 
+## 本地运行（工程说明）
+
+需要 Node 20.19+ 或 22.12+，包管理用 pnpm 9（`corepack enable` 后可直接用 `pnpm`）。
+
+```bash
+pnpm install --frozen-lockfile   # 安装依赖
+pnpm dev                         # 开发服务器 http://localhost:5173
+pnpm build                       # 一次构建：前端 + 后台
+pnpm start                       # 启动后台 node dist/server/index.mjs
+```
+
+**构建产物**
+
+| 目录 | 内容 | 用途 |
+|---|---|---|
+| `dist/web/` | `index.html`、`friction/`、`coulomb/`、`legacy/` | 纯静态，丢给任何静态服务器或平台即可 |
+| `dist/server/index.mjs` | 单文件后台，无 node_modules 依赖 | 复制到任意装了 Node 20+ 的机器直接 `node` 运行 |
+
+**后台环境变量**：见 `.env.example`。真 Key 只写在 `.env`（已被 git 忽略），代码与仓库里不出现任何凭据。
+`GET /healthz` 不需要登录，用于平台探测；`POST /api/chat` 把「时代 + 用户原话」转给模型。
+
+**部署到子路径**：`pnpm build` 默认用相对路径（`base: './'`），产物放在任意子目录都能直接打开；
+若平台要求根路径，用 `VITE_BASE=/ pnpm build`。接口默认走同域 `/api`，后端不在同域根时，
+在入口 html 里设置 `window.__GEWU_CONFIG__ = { apiBase: '/实际前缀/api' }`。
+
+**目录**
+
+```
+index.html  friction/  coulomb/   三个真入口（多页构建，不依赖服务器 rewrite）
+src/pages/                        页面组件
+src/shared/                       配置、接口客户端、旧数据清理
+server/src/                       零依赖后台（healthz + 模型转发）
+scripts/                          后台打包、legacy 拷贝
+legacy/                           旧版单文件页面 + 素材，迁移期间原样保留
+```
+
+## 改造进度
+
+- [x] 第一批：pnpm + Vite + React + TS + Tailwind 骨架，三入口，后台与健康检查
+- [ ] 第二批：摩擦起电页迁移（内容、动效、离线反馈、进度标记）
+- [ ] 第三批：库仑定律页迁移（30 屏状态拆分，点评改走后端，删除设置面板与旧 Key）
+- [ ] 第四批：力学第 2 关处置 + 子路径部署验证 + README 收尾
+
 ## 一句话介绍
 
 为一个初中到高中早期的学生，提供一个通过"亲手重走物理学史"来学习物理知识与研究方法的互动网页游戏。

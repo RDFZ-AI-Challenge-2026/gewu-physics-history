@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── 设计令牌 ─────────────────────────────
+ * 取值来自旧版 shared/theme.css，改这里就等于改全站。
+ */
+:root {
+  --gw-bg: #fcfcfc;
+  --gw-ink: #17181c;
+  --gw-sub: #8b8b90;
+  --gw-line: #e7e7e9;
+  --gw-accent: #3056d3;
+  --gw-accent-weak: #eef1fd;
+  --gw-warn: #ba7517;
+  --gw-ok: #3b6d11;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--gw-bg);
+  color: var(--gw-ink);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  /* 中文严格禁则：句号、逗号、右引号、右括号不许落在行首 */
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* 段落里的强调不要被拆成独立块——旧版 .tension b / .idea b 踩过这个坑 */
+b,
+strong {
+  font-weight: 600;
+}
+
+@layer components {
+  .gw-wrap {
+    @apply mx-auto w-full max-w-reader px-6;
+  }
+  .gw-card {
+    @apply rounded-xl border border-line bg-white p-5;
+  }
+  .gw-btn {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2
+           text-sm text-ink transition hover:border-accent hover:text-accent;
+  }
+  .gw-btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm text-white
+           transition hover:opacity-90;
+  }
+}
