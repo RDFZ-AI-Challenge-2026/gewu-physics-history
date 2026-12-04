@@ -414,6 +414,26 @@
     .pg-b{padding:9px 10px 12px}
     .pg-n{font-size:12.5px}
   }
+
+  /* ══ 正文里的人物像 ══ */
+  .fig-in{
+    display:flex;align-items:center;gap:14px;
+    margin:18px 0 6px;padding:0;
+  }
+  .fig-in img{
+    width:104px;height:104px;flex:none;object-fit:cover;object-position:center top;
+    border-radius:12px;border:1px solid var(--line);background:#fbfbf9;
+  }
+  .fig-in figcaption b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.4}
+  .fig-in figcaption span{display:block;font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.6;font-family:var(--mono)}
+  .fig-row{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+  .fig-row .fig-in{margin:0;flex:1 1 220px;min-width:200px}
+  .fig-row .fig-in img{width:88px;height:88px}
+  @media(max-width:700px){
+    .fig-in img{width:84px;height:84px}
+    .fig-in figcaption b{font-size:13px}
+    .fig-in figcaption span{font-size:11px}
+  }
 </style>
 </head>
 <body>
@@ -579,6 +599,11 @@
       <span class="no">GAL · 1591 · 01</span>
       <div class="stamp">手稿摘录 · 未刊</div>
       <h3>《论运动》(De Motu)</h3>
+    <figure class="fig-in">
+      <img src="assets/img/portraits/aristotle.jpg" alt="亚里士多德，示意画像" loading="lazy" decoding="async">
+      <figcaption><b>亚里士多德</b><span>前 384 — 前 322 · 他的结论统治了近两千年</span></figcaption>
+    </figure>
+
       <p>伽利略在比萨确实做了落体实验——不是为了推翻亚里士多德，是为了<b>补他的漏洞</b>。他当时写下的结论是：</p>
       <div class="quote">
         “在物体材料不同的情况下，只要它们大小相同，则它们运动的速率之比，与它们的重量之比是相同的。”
@@ -590,6 +615,12 @@
         <span class="attr">—— 同上</span>
       </div>
       <p class="note">这份手稿直到 1842 年才被整理发表。伽利略的学生维维亚尼写传记时（1657 年），并不知道有它。</p>
+
+    <figure class="fig-in">
+      <img src="assets/img/portraits/viviani.jpg" alt="维维亚尼，示意画像" loading="lazy" decoding="async">
+      <figcaption><b>温琴佐·维维亚尼</b><span>1622 — 1703 · 学生、传记作者。比萨斜塔的故事出自他笔下</span></figcaption>
+    </figure>
+
     </div>
 
     <div class="bridge">
@@ -935,6 +966,11 @@
       <span class="no">KOY · 1960s · 01</span>
       <div class="stamp">史学论争</div>
       <h3>库依雷的挑战</h3>
+    <figure class="fig-in">
+      <img src="assets/img/portraits/koyre.jpg" alt="库依雷，示意画像" loading="lazy" decoding="async">
+      <figcaption><b>亚历山大·库依雷</b><span>1892 — 1964 · 科学史家，1960 年代提出质疑</span></figcaption>
+    </figure>
+
       <p>二十世纪中叶，科学史家亚历山大·库依雷（Alexandre Koyré）提出一个让很多人不舒服的看法：</p>
       <div class="quote">
         “伽利略的斜面实验，和他在书上描述的其他许多实验一样，都是虚构的。他的运动定律源于逻辑推理和理想实验。”
@@ -971,6 +1007,17 @@
       <span class="no">SET · 1983 · 01</span>
       <div class="stamp">实验复现 · 高速摄影</div>
       <h3>塞特尔与米克利希的重做</h3>
+    <div class="fig-row">
+    <figure class="fig-in">
+        <img src="assets/img/portraits/settle.jpg" alt="塞特尔，示意画像" loading="lazy" decoding="async">
+        <figcaption><b>托马斯·塞特尔</b><span>1983 年的重做者之一</span></figcaption>
+      </figure>
+    <figure class="fig-in">
+        <img src="assets/img/portraits/miklich.jpg" alt="米克利希，示意画像" loading="lazy" decoding="async">
+        <figcaption><b>R. 米克利希</b><span>同一项研究的合作者</span></figcaption>
+      </figure>
+    </div>
+
       <p>1983 年，两位研究者（T. B. Settle 与 R. Miklich）用高速摄影重做了“两手各握一球同时释放”。他们真的拍到了“轻物先走”。</p>
       <p>原因非常朴素：<b>人用两只手释放，握重球的那只手会握得更紧，松开的瞬间慢了那么一点。</b></p>
       <p>伽利略当年，大概也是这样松手的。</p>
