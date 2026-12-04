@@ -219,36 +219,28 @@
   }
 
   /* ══ 沉浸式版式：动画占满视口宽度 ══ */
-  /* ══ 全屏沉浸：动画作背景，文字浮在上面 ══ */
+  /* ══ 画面与文字各占一块，互不重叠 ══ */
   .wrap{max-width:none;padding:0;margin:0}
   .page{
     position:relative;display:none;box-sizing:border-box;
-    min-height:100vh;padding:48vh 0 104px;
+    padding:26px 0 104px;
   }
   .page.on{display:block}
-  .page > *:not(.scene-anim){margin-left:24px;margin-right:24px;position:relative;z-index:2}
-  .page > .rail{position:absolute;top:20px;left:24px;right:24px;margin:0;z-index:3}
-  /* 画面与文字分区：上方 40% 完全留给画面，中段渐变过渡，下方才是文字 */
-  .page::after{
-    content:"";position:absolute;left:0;right:0;top:38vh;bottom:0;
-    z-index:1;pointer-events:none;
-    background:linear-gradient(to bottom,
-      rgba(252,252,252,0) 0%,
-      rgba(252,252,252,.86) 20%,
-      rgba(252,252,252,.975) 42%,
-      #fcfcfc 62%);
-  }
+  .page > *:not(.scene-anim){margin-left:24px;margin-right:24px}
+  .page > .rail{position:relative;margin:0 24px 20px}
   .scene-anim.full{
-    position:absolute;top:0;left:0;right:0;margin:0;border:0;border-radius:0;
-    width:auto;height:100vh;z-index:0;overflow:hidden;background:#f6f5f0;
+    position:relative;display:block;width:100%;
+    height:clamp(240px,42vh,500px);
+    margin:0 0 26px;border:0;border-radius:0;
+    background:#f6f5f0;overflow:hidden;
   }
-  .scene-anim.full svg,.scene-anim.full video{width:100%;height:100%;display:block;object-fit:cover;object-position:center 32%}
+  .scene-anim.full svg,.scene-anim.full video{width:100%;height:100%;display:block;object-fit:cover;object-position:center 45%}
   .scene-anim.full figcaption{display:none}
   @media(max-width:700px){
-    .page{padding:62px 0 96px}
+    .page{padding:18px 0 96px}
     .page > *:not(.scene-anim){margin-left:18px;margin-right:18px}
+    .scene-anim.full{height:clamp(180px,32vh,300px)}
   }
-
   /* 画像放大 */
   .portrait{max-width:100%;width:220px}
   .portrait-row .portrait{width:220px}
@@ -342,13 +334,6 @@
   .src-more > div p:last-child{margin-bottom:0}
   .src-more .q{font-family:var(--mono);font-size:11.5px;color:#a89870;text-align:right}
 
-  /* 长内容页：允许自然滚动，不再底部对齐 */
-  .page.long{justify-content:flex-start;padding-top:88px}
-  .page.long::after{display:none}
-  /* 长内容页：画面淡成底纹，保证正文可读 */
-  .page.long .scene-anim.full::after{
-    content:"";position:absolute;inset:0;background:rgba(252,252,252,.8);
-  }
 
   /* ══ 可操作模拟 ══ */
   .sim{margin:0 0 20px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
@@ -365,6 +350,21 @@
   .sim.on .sim-body iframe{display:block}
   .sim-foot{font-size:11px;color:var(--sub);padding:8px 16px 10px;line-height:1.6;display:none}
   .sim.on .sim-foot{display:block}
+
+  /* 模拟的操作指导 */
+  .sim-steps{margin:0 16px 14px;padding:0;list-style:none}
+  .sim-steps li{
+    position:relative;padding-left:28px;font-size:12.5px;line-height:1.75;
+    color:#4a4c52;margin-bottom:8px;
+  }
+  .sim-steps li:last-child{margin-bottom:0}
+  .sim-steps li::before{
+    content:attr(data-n);position:absolute;left:0;top:0;
+    width:18px;height:18px;border-radius:50%;background:#eef1fa;color:#3056d3;
+    font-size:10.5px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);line-height:1;
+  }
+  .sim-steps li b{color:#2b2d33;font-weight:600}
 </style>
 </head>
 <body>
@@ -701,19 +701,21 @@
 
     <div class="sim" id="simBox">
       <div class="sim-head">
-        <div class="t2">直接操作一套实验器材</div>
-        <div class="d2">下面两个是真实的物理模拟，不是动画。选一个加载，然后自己拖、自己调——看角度、摩擦、速度怎么互相牵扯。</div>
+        <div class="t2">换一套仪器再做一次</div>
+        <div class="d2">这两个是真实的物理模拟，不是动画——你可以真的拖、真的调。加载后照着下面三步做，不用全做完，能做一步就有收获。</div>
       </div>
       <div class="sim-tabs">
-        <button class="sim-tab on" data-src="https://ophysics.com/f2.html" data-name="斜面 · oPhysics">斜面 · oPhysics</button>
-        <button class="sim-tab" data-src="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_CN.html" data-name="滑板场 · PhET">滑板场 · PhET 中文</button>
+        <button class="sim-tab on" data-key="op" data-src="https://ophysics.com/f2.html">斜面 · oPhysics</button>
+        <button class="sim-tab" data-key="phet" data-src="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_CN.html">滑板场 · PhET 中文</button>
       </div>
+      <ol class="sim-steps" id="simSteps"></ol>
       <div class="sim-body">
         <button class="btn" id="simLoad">加载这个模拟</button>
         <iframe id="simFrame" title="可操作的物理模拟" loading="lazy"></iframe>
       </div>
-      <div class="sim-foot" id="simFoot">点「加载这个模拟」，等 3–5 秒。oPhysics 为英文界面、PhET 为中文界面。两者均为开放授权，可自由用于教学。</div>
+      <div class="sim-foot">加载需要 3–5 秒。oPhysics 是英文界面；PhET 是中文界面，由科罗拉多大学开发。</div>
     </div>
+
     <div class="lab" style="margin-top:16px">
       <div class="stage"><canvas id="lab" width="700" height="330"></canvas></div>
       <div class="clock">
@@ -1529,13 +1531,36 @@
     mask.classList.remove('on');
   };
 
-  var simBox = $('#simBox'), simFrame = $('#simFrame'), simLoad = $('#simLoad');
+  var STEPS = {
+    op: [
+      '把 <b>angle（角度）</b>滑块从 5° 拖到 45°，盯住球滚下来的快慢——角度和时间的差别，比你想的大得多。',
+      '把 <b>friction（摩擦）</b>拉到最大，再放一次。球还到得了底吗？——这就是你刚才调倾角太小时遇到的那件事。',
+      '打开<b>力的箭头显示</b>，看重力怎么被拆成两块：一块压着斜面，一块拉着球往下。被拉着的那块，才是让它加速的原因。'
+    ],
+    phet: [
+      '把小人拖到轨道<b>左边高处</b>松手，看它滑到对面能升多高——两边的最高点几乎一样。',
+      '点左上角<b>「能量」</b>，打开柱状图。看着动能和势能在滑动过程中此消彼长，但总和不动。',
+      '把<b>摩擦</b>滑块往右拉，再放一次。柱状图里的总能量在一点点减少——少掉的那些，变成了看不见的热。'
+    ]
+  };
+  var simBox = $('#simBox'), simFrame = $('#simFrame'), simLoad = $('#simLoad'), simSteps = $('#simSteps');
   var curSrc = '';
+
+  function renderSteps(key) {
+    if (!simSteps) return;
+    var list = STEPS[key] || [];
+    simSteps.innerHTML = list.map(function (t, i) {
+      return '<li data-n="' + (i + 1) + '">' + t + '</li>';
+    }).join('');
+  }
+  renderSteps('op');
+
   Array.prototype.forEach.call(document.querySelectorAll('.sim-tab'), function (t) {
     t.onclick = function () {
       Array.prototype.forEach.call(document.querySelectorAll('.sim-tab'), function (x) { x.classList.remove('on'); });
       t.classList.add('on');
       curSrc = t.dataset.src;
+      renderSteps(t.dataset.key);
       if (simFrame.getAttribute('src')) { simFrame.src = curSrc; }
       simBox.classList.remove('on');
     };
