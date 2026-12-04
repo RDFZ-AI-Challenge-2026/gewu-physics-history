@@ -95,7 +95,9 @@
       }).catch(function (e) {
         var msg = String(e && e.message || e);
         if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) {
-          msg = '跨域被拦或网络不通';
+          msg = /bigmodel\.cn/.test(self.cfg.endpoint)
+            ? '智谱不允许网页直连，请在设置里换成 Kimi / 硅基流动'
+            : '跨域被拦或网络不通';
         }
         return { text: fb || self.offline(era, userText), offline: true, err: msg };
       });

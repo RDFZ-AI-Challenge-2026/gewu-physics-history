@@ -434,6 +434,51 @@
     .fig-in figcaption b{font-size:13px}
     .fig-in figcaption span{font-size:11px}
   }
+
+  /* ══ 首页人物卡（带名） ══ */
+  .portrait-fig{margin:0;flex:none;width:220px;text-align:center}
+  .portrait-fig img{width:220px;display:block;border-radius:14px;border:1px solid var(--line);background:#fbfbf9}
+  .portrait-fig figcaption{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:8px;line-height:1.5}
+  .portrait-fig figcaption span{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--sub);margin-top:2px}
+  @media(max-width:700px){
+    .portrait-fig,.portrait-fig img{width:150px}
+  }
+
+  /* ══ 模拟打不开的兜底 ══ */
+  .sim-fail{display:none;font-size:12.5px;line-height:1.8;color:#6b4a2b;background:#fdf7ef;border-top:1px solid #f0e4d2;padding:12px 16px}
+  .sim-fail.on{display:block}
+  .sim-fail a{color:#a8662a}
+
+  /* ══ AI 设置：服务商快选 + 测试结果 ══ */
+  .prov-row{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+  .prov-row button{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:6px 13px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink);
+  }
+  .prov-row button:hover{border-color:#c9cdd6;background:#fafbfd}
+  .ai-test{font-size:12px;line-height:1.7;margin-top:10px;display:none}
+  .ai-test.on{display:block}
+  .ai-test.ok{color:#2a7a4b}
+  .ai-test.bad{color:#b9482c}
+
+  /* ══ 本关路线 ══ */
+  .outline{margin:26px 0 6px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;padding:16px 18px 12px}
+  .outline-t{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px}
+  .outline ol{margin:0;padding-left:0;list-style:none;counter-reset:o}
+  .outline li{
+    position:relative;padding:7px 0 7px 30px;font-size:13px;line-height:1.6;color:#3f4147;
+    border-top:1px solid #f4f4f5;
+  }
+  .outline li:first-child{border-top:0}
+  .outline li::before{
+    counter-increment:o;content:counter(o);
+    position:absolute;left:0;top:8px;width:19px;height:19px;border-radius:50%;
+    background:#eef1fa;color:#3056d3;font-family:var(--mono);font-size:10.5px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .outline li b{color:var(--ink);font-weight:600;margin-right:8px}
+  .outline li span{color:var(--sub);font-size:12.5px}
+  .outline-n{margin:11px 0 0;padding-top:10px;border-top:1px solid #f4f4f5;font-size:12px;color:var(--sub);line-height:1.7}
 </style>
 </head>
 <body>
@@ -516,11 +561,26 @@
     <p class="lede">现在，把两个球举到同一高度，同时松手。</p>
 
     <div class="portrait-row" style="margin-top:22px">
-      <img class="portrait" src="assets/img/portraits/galileo-flat-b.jpg" alt="伽利略，扁平矢量风格插画">
+      <figure class="portrait-fig">
+        <img class="portrait" src="assets/img/portraits/galileo-flat-b.jpg" alt="伽利略·伽利莱，示意画像">
+        <figcaption>伽利略·伽利莱<span>1564 — 1642 · 比萨</span></figcaption>
+      </figure>
       <div class="txt">
-        <p class="sm" style="margin-top:0">两千年来，这个问题的答案写在各大学的教科书上：<b>重的落得快</b>。因为重的东西“更急于”回到它该在的地方。</p>
-        <p class="sm">但教科书是两千年前的一个人写的，他自己没做过这个实验。</p>
+        <p class="sm" style="margin-top:0">两千年来，这个问题的答案写在各大学的教科书上：<b>重的落得快</b>。<b>亚里士多德</b>在《论天》里就是这么写的——重的东西“更急于”回到它该在的地方。</p>
+        <p class="sm">但写下这句话的人，自己没有做过这个实验。（他为什么这么想，上一关「希腊人的世界」讲过。）</p>
       </div>
+    </div>
+
+    <div class="outline">
+      <div class="outline-t">这一关要走五步</div>
+      <ol>
+        <li><b>他也这么想</b><span>1591 年的手稿：伽利略也认为重的落得快</span></li>
+        <li><b>轮到你去测</b><span>桌上有六件器材，你自己设计怎么验</span></li>
+        <li><b>数字说话</b><span>测不出来，就把重力冲淡：斜面上量 s 与 t</span></li>
+        <li><b>他怎么计时的</b><span>手稿、先设错的那一步、库依雷的质疑</span></li>
+        <li><b>四百年后重做</b><span>1983 年高速摄影，回答了最初那个"轻物先走"</span></li>
+      </ol>
+      <p class="outline-n">五步走完，你会得到一份只属于你的实验报告：预测、方案、数据、判断，全在里面。</p>
     </div>
     <div class="pager"><span class="hint" style="font-size:12px;color:var(--sub)">往下翻 →</span></div>
   </section>  <!-- ══  2 · 你的预测 ══ -->
@@ -567,8 +627,9 @@
   </section>  <!-- ══  3 · 档案 1591 ══ -->
   <section class="page long" data-era="1591">
     <div class="rail"></div>
-    <span class="tag">同一年的档案</span>
-    <h2>他也做过这个实验。<br>而且他得出了和你一样的结论。</h2>
+    <span class="tag">一 · 他也这么想</span>
+    <h2 id="p3title">他也做过这个实验。<br>结论未必和你一样。</h2>
+    <p class="lede" id="p3lead">1591 年，二十六岁的伽利略在比萨写下：速率之比等于重量之比。</p>
     <figure class="scene-anim full">
       <svg viewBox="0 0 680 300" role="img" aria-label="烛光下的书桌，一只手上羽毛笔在纸上书写">
         <rect width="680" height="300" fill="#f5f1e6"/>
@@ -623,18 +684,25 @@
 
     </div>
 
-    <div class="bridge">
-      <b>所以</b>
-      <span>刚才你写下的那个判断，不是“外行话”。<b>它和 1591 年的伽利略一模一样</b>——包括他看见的那个反常现象：轻的东西好像还快一点。</span>
+    <h3 class="ai-lead">他读了你的判断，说</h3>
+    <div id="ai8" class="ai-said" style="display:none;margin-top:10px">
+      <div id="ai8t"></div>
+      <div id="ai8s" class="sm" style="margin-top:10px"></div>
     </div>
 
-    <p class="lede">那接下来只有一个问题：<b>这个观察本身，可靠吗？</b></p>
+    <div class="bridge" id="p3bridge">
+      <b>所以</b>
+      <span>你写的那个判断，不是“外行话”——1591 年的他，几乎同意你。</span>
+    </div>
+
+    <p class="lede">那接下来只有一个问题：<b>这个观察本身，可靠吗？</b>光靠读手稿，谁也说服不了谁。</p>
     <div class="pager"></div>
   </section>  <!-- ══  4 · 你的实验设计 ══ -->
   <section class="page" data-era="1591">
     <div class="rail"></div>
-    <span class="tag">你的实验</span>
+    <span class="tag">二 · 轮到你去测</span>
     <h2>桌上这些东西，<br>你打算怎么用？</h2>
+    <p class="sm" id="p4recap">这一屏只做一件事：验证你刚才那句话。</p>
     <p class="sm">选几件，然后写下你的做法。可以只用一件，也可以全用——没人告诉你标准答案是什么。</p>
 
 
@@ -711,7 +779,7 @@
   </section>  <!-- ══  6 · 实验台（matter.js）══ -->
   <section class="page long" data-era="1638">
     <div class="rail"></div>
-    <span class="tag">1638 · 帕多瓦 · 你的实验台</span>
+    <span class="tag">三 · 把重力冲淡 · 1638 帕多瓦</span>
     <h2>把重力冲淡</h2>
     <p class="sm">木板 6 米，边缘贴着打磨过的羊皮纸。球是黄铜的。倾角由你定——但倾角越小，球越慢，也越容易在中途停住。</p>
 
@@ -786,13 +854,14 @@
         <div class="d2">这两个是真实的物理模拟，不是动画，可以真的拖、真的调。但它们的数据进不了你的报告，所以只当“对账”和“换视角”用——<b>要交的数字仍然来自上面的实验 A</b>。</div>
       </div>
       <div class="sim-tabs">
-        <button class="sim-tab on" data-key="op" data-src="https://ophysics.com/f2.html">斜面 · oPhysics</button>
-        <button class="sim-tab" data-key="phet" data-src="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_CN.html">滑板场 · PhET 中文</button>
+        <button class="sim-tab on" data-key="phet" data-src="https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_CN.html">滑板场 · PhET 中文</button>
+        <button class="sim-tab" data-key="op" data-src="https://ophysics.com/f2.html">斜面 · oPhysics（国外站，可能慢）</button>
       </div>
       <ol class="sim-steps" id="simSteps"></ol>
       <div class="sim-body">
         <button class="btn" id="simLoad">加载这个模拟</button>
         <iframe id="simFrame" title="可操作的物理模拟" loading="lazy"></iframe>
+        <div class="sim-fail" id="simFail"></div>
       </div>
       <div class="sim-foot">加载需要 3–5 秒。oPhysics 是英文界面；PhET 是中文界面，由科罗拉多大学开发。</div>
     </div>
@@ -812,23 +881,13 @@
   </section>  <!-- ══  7 · 你的判断 ══ -->
   <section class="page" data-era="1638">
     <div class="rail"></div>
-    <span class="tag">你的结论</span>
+    <span class="tag">三 · 数字说话</span>
     <h2>先别看公式。<br>看你自己的数字。</h2>
     <figure class="scene-anim full">
-      <svg viewBox="0 0 680 300" role="img" aria-label="四个数据点落在一条抛物线上，说明距离与时间平方成正比">
-        <rect width="680" height="300" fill="#f6f5f0"/>
-        <line x1="100" y1="250" x2="600" y2="250" stroke="#c9c9cd" stroke-width="1.6"/>
-        <line x1="100" y1="250" x2="100" y2="54" stroke="#c9c9cd" stroke-width="1.6"/>
-        <text x="596" y="272" font-size="13" fill="#8b8b90">t²</text>
-        <text x="76" y="62" font-size="13" fill="#8b8b90">s</text>
-        <path d="M100 250 Q340 248 600 60" fill="none" stroke="#3056d3" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>
-        <g class="dp" style="--dl:0s"><circle cx="180" cy="246" r="7" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
-        <g class="dp" style="--dl:.35s"><circle cx="270" cy="228" r="7" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
-        <g class="dp" style="--dl:.7s"><circle cx="380" cy="194" r="7" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
-        <g class="dp" style="--dl:1.05s"><circle cx="520" cy="120" r="7" fill="#cfa565" stroke="#8a6529" stroke-width="1.6"/></g>
-        <g class="dlabel"><text x="200" y="82" font-size="15" fill="#3056d3">s ∝ t²</text></g>
+      <svg id="chart7" viewBox="0 0 680 300" role="img" aria-label="用你自己的实验数据画出的 s 与 t² 关系图">
+        <text x="340" y="152" text-anchor="middle" font-size="13" fill="#9a9ba1">等你测完，这张图会用你的数据画出来</text>
       </svg>
-      <figcaption>四个点落在一条抛物线上——距离不是跟时间成正比，是跟时间的平方。</figcaption>
+      <figcaption id="chart7cap">横轴是 t²，纵轴是 s——等你测完，这张图会用你自己的数字画。</figcaption>
     </figure>
     <table class="dt" style="margin:14px 0">
       <thead><tr><th>距离 s</th><th style="text-align:right">时间 t</th><th style="text-align:right">t²</th><th style="text-align:right">s / t²</th></tr></thead>
@@ -861,7 +920,7 @@
   </section>  <!-- ══  8 · 档案 · 手稿 ══ -->
   <section class="page long" data-era="1638">
     <div class="rail"></div>
-    <span class="tag">答案在一张手稿上</span>
+    <span class="tag">四 · 他怎么计时的</span>
     <h2>他确实做过。<br>但他不是用水钟计时的。</h2>
 
     <div class="dossier">
@@ -894,7 +953,7 @@
   </section>  <!-- ══  9 · 档案 · 他的错 ══ -->
   <section class="page long" data-era="1638">
     <div class="rail"></div>
-    <span class="tag">他还先设错了一次</span>
+    <span class="tag">四 · 他还先设错了一次</span>
     <h2>他一开始以为，<br>速度和距离成正比。</h2>
 
     <div class="dossier">
@@ -935,7 +994,7 @@
   </section>  <!-- ══  10 · 档案 · 库依雷的质疑 ══ -->
   <section class="page long" data-era="1960s">
     <div class="rail"></div>
-    <span class="tag">三百多年后，有人提出怀疑</span>
+    <span class="tag">五 · 这是编出来的吗</span>
     <h2>“伽利略的斜面实验，<br>大概是他虚构的。”</h2>
     <figure class="scene-anim full">
       <svg viewBox="0 0 680 300" role="img" aria-label="书房中台灯下的书桌，一叠手稿摊开">
@@ -1000,7 +1059,7 @@
   </section>  <!-- ══  11 · 档案 1983 ══ -->
   <section class="page long" data-era="1983">
     <div class="rail"></div>
-    <span class="tag">又过了二十多年，有人把最初那个实验重做了一遍</span>
+    <span class="tag">五 · 四百年后，有人重做了一遍</span>
     <h2>那个“轻物先走”，<br>其实是手的问题。</h2>
 
     <div class="dossier">
@@ -1058,7 +1117,7 @@
   </section>  <!-- ══  12 · 报告 ══ -->
   <section class="page long" data-era="—">
     <div class="rail"></div>
-    <span class="tag">你的实验报告</span>
+    <span class="tag">收尾 · 你的报告</span>
     <h2>这一关，你走了一遍他的路</h2>
     <figure class="scene-anim full">
       <svg viewBox="0 0 680 300" role="img" aria-label="走过的五个时代在时间轴上依次点亮">
@@ -1211,14 +1270,20 @@
   <div class="ai-card">
     <h3>接入 AI 引导</h3>
     <p class="sub2">填了之后，「同行」的追问由真 AI 生成，每次都不一样。不填也能玩完，走离线引导。</p>
+    <div class="prov-row" id="provRow">
+      <button type="button" data-ep="https://api.moonshot.cn/v1/chat/completions" data-md="moonshot-v1-8k">Kimi</button>
+      <button type="button" data-ep="https://api.siliconflow.cn/v1/chat/completions" data-md="Qwen/Qwen2.5-7B-Instruct">硅基流动</button>
+      <button type="button" data-ep="https://api.deepseek.com/chat/completions" data-md="deepseek-chat">DeepSeek</button>
+    </div>
     <label><span>接口地址</span><input id="aiEp" placeholder="https://api.moonshot.cn/v1/chat/completions"></label>
     <label><span>API Key</span><input id="aiKey" type="password" placeholder="sk-..."></label>
     <label><span>模型名</span><input id="aiModel" placeholder="moonshot-v1-8k"></label>
     <div class="row2">
       <button class="btn" id="aiSave">保存并启用</button>
-      <button class="btn ghost" id="aiClose" style="border:1px solid var(--line);background:#fff">稍后再说</button>
+      <button class="btn ghost" id="aiTest" style="border:1px solid var(--line);background:#fff">测试连接</button>
     </div>
-    <p class="tip"><b>Key 只存在你这台设备的浏览器里</b>，不上传、不写进代码。同学打开时各配各的。<br>已实测可直连：Kimi（api.moonshot.cn）、硅基流动、DeepSeek。智谱不支持浏览器直连。</p>
+    <div id="aiTestOut" class="ai-test"></div>
+    <p class="tip"><b>Key 只存在你这台设备的浏览器里</b>，不上传、不写进代码。同学打开时各配各的。<br>浏览器能直连的：<b>Kimi / 硅基流动 / DeepSeek</b>。<b>智谱不支持网页直连</b>——如果你之前配过智谱，请点上面的按钮换一家，否则会一直提示「跨域被拦」。</p>
   </div>
 </div>
 
@@ -1274,14 +1339,17 @@
   var deck = new GW.Deck({
     onEnter: function (n, page) {
       paintRail(page);
+      if (n === 3) { fillP3(); ai8(); }
+      if (n === 4 && claimText) $('#p4recap').innerHTML = '这一屏只做一件事：验证你刚才那句话——<b>' + claimText + '</b>。';
+      if (n === 5) ensureResult();
       if (n === 6) initLab();
-      if (n === 7) { fillTable2(); aiDataComment(); }
+      if (n === 7) { fillTable2(); drawChart7(); aiDataComment(); }
       if (n === 12) { makeReport(); aiWrapUp(); }
     }
   });
 
   /* ─── P2 预测 ─── */
-  var guess = '';
+  var guess = '', claimText = '', reasonText = '';
   GW.$$('#segGuess button').forEach(function (b) {
     b.onclick = function () {
       GW.$$('#segGuess button').forEach(function (x) { x.classList.remove('on'); });
@@ -1297,6 +1365,7 @@
     if (!guess) { $('#segGuess').style.outline = '2px solid #e6c2c2'; return; }
     if (!r) { $('#reason').focus(); return; }
     var map = { heavy: '重的先落地', light: '轻的先落地', same: '同时落地' };
+    claimText = map[guess]; reasonText = r;
     GW.Report.set('我的预测', map[guess] + '。理由：' + r);
 
     if (asked1) { deck.go(3); return; }
@@ -1682,6 +1751,97 @@
     };
   }
 
+  /* P7 图表：用用户自己的 measured 画 s–t² 直线 */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function drawChart7() {
+    var svg = document.getElementById('chart7');
+    if (!svg) return;
+    var ks = Object.keys(measured).map(parseFloat).sort(function (a, b) { return a - b; });
+    var cap = document.getElementById('chart7cap');
+    if (!ks.length) {
+      if (cap) cap.textContent = '横轴是 t²，纵轴是 s——你还没有测数据。';
+      return;
+    }
+    var pts = ks.map(function (k) {
+      var d = measured[k];
+      return { s: d.s, t2: d.t * d.t };
+    }).sort(function (a, b) { return a.t2 - b.t2; });
+
+    var W = 680, H = 300, L = 96, R = 52, T = 38, B = 62;
+    var iw = W - L - R, ih = H - T - B;
+    var maxX = Math.max.apply(null, pts.map(function (p) { return p.t2; })) * 1.16;
+    var maxY = Math.max.apply(null, pts.map(function (p) { return p.s; })) * 1.16;
+    var k = pts.reduce(function (a, p) { return a + p.s / p.t2; }, 0) / pts.length;
+
+    var X = function (v) { return L + (v / maxX) * iw; };
+    var Y = function (v) { return H - B - (v / maxY) * ih; };
+
+    svg.innerHTML = '';
+    svg.appendChild(sv('rect', { x: 0, y: 0, width: W, height: H, fill: '#f6f5f0' }));
+
+    // 网格
+    for (var g = 1; g <= 3; g++) {
+      var gy = H - B - (ih * g / 4);
+      svg.appendChild(sv('line', { x1: L, y1: gy, x2: W - R, y2: gy, stroke: '#e6e5e0', 'stroke-width': 1 }));
+    }
+    // 轴
+    svg.appendChild(sv('line', { x1: L, y1: H - B, x2: W - R, y2: H - B, stroke: '#c2c2c6', 'stroke-width': 1.6 }));
+    svg.appendChild(sv('line', { x1: L, y1: H - B, x2: L, y2: T, stroke: '#c2c2c6', 'stroke-width': 1.6 }));
+
+    // 轴刻度
+    [[0, '0'], [maxX / 2, (maxX / 2).toFixed(0)], [maxX, maxX.toFixed(0)]].forEach(function (t) {
+      var e = sv('text', { x: X(t[0]), y: H - B + 20, 'text-anchor': 'middle', 'font-size': 11, fill: '#9a9ba1' });
+      e.textContent = t[1]; svg.appendChild(e);
+    });
+    [[0, '0'], [maxY / 2, (maxY / 2).toFixed(1)], [maxY, maxY.toFixed(1)]].forEach(function (t) {
+      var e = sv('text', { x: L - 12, y: Y(t[0]) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#9a9ba1' });
+      e.textContent = t[1]; svg.appendChild(e);
+    });
+
+    // 轴名
+    var lx = sv('text', { x: W - R, y: H - B + 40, 'text-anchor': 'end', 'font-size': 12.5, fill: '#6f7076' });
+    lx.textContent = 't² （秒²）'; svg.appendChild(lx);
+    var ly = sv('text', { x: L - 6, y: T - 12, 'text-anchor': 'start', 'font-size': 12.5, fill: '#6f7076' });
+    ly.textContent = 's （米）'; svg.appendChild(ly);
+
+    // 拟合直线（过原点，斜率 = 平均 s/t²）
+    var xEnd = Math.min(maxX, maxY / k);
+    svg.appendChild(sv('line', {
+      x1: X(0), y1: Y(0), x2: X(xEnd), y2: Y(k * xEnd),
+      stroke: '#3056d3', 'stroke-width': 2, 'stroke-dasharray': '6 6', opacity: .55
+    }));
+
+    // 数据点
+    pts.forEach(function (p, i) {
+      var gg = sv('g', { 'class': 'dp' });
+      gg.setAttribute('style', '--dl:' + (i * 0.22) + 's');
+      gg.appendChild(sv('circle', { cx: X(p.t2), cy: Y(p.s), r: 7, fill: '#cfa565', stroke: '#8a6529', 'stroke-width': 1.6 }));
+      var tx = sv('text', { x: X(p.t2) + 12, y: Y(p.s) + 4, 'font-size': 11, fill: '#8a6529' });
+      tx.textContent = p.s.toFixed(1) + ' m';
+      gg.appendChild(tx);
+      svg.appendChild(gg);
+    });
+
+    // 斜率标注
+    var note = sv('text', { x: L + 16, y: T + 6, 'font-size': 13, fill: '#3056d3' });
+    note.textContent = '斜率 ≈ ' + k.toFixed(2) + '　（就是每一行的 s / t²）';
+    svg.appendChild(note);
+
+    if (cap) {
+      var spread = (Math.max.apply(null, pts.map(function (p) { return p.s / p.t2; })) -
+        Math.min.apply(null, pts.map(function (p) { return p.s / p.t2; }))) /
+        (pts.reduce(function (a, p) { return a + p.s / p.t2; }, 0) / pts.length);
+      cap.textContent = '这是你自己测的 ' + pts.length + ' 组数据：横轴 t²，纵轴 s。' +
+        (spread < 0.08 ? '几个点几乎落在同一条过原点的直线上——s 与 t² 成正比。' : '点还没有完全排成一条直线，但趋势已经出来了。') +
+        '斜率 ≈ ' + k.toFixed(2) + '，这就是表里最后一列那个数。';
+    }
+  }
+
   function fillTable2() {
     var tb = $('#tbody2'); if (!tb) return;
     var ks = Object.keys(measured).map(parseFloat).sort(function (a, b) { return b - a; });
@@ -1691,6 +1851,65 @@
       return '<tr><td>' + d.s.toFixed(2) + ' m</td><td class="num">' + d.t.toFixed(1) +
         '</td><td class="num">' + (d.t * d.t).toFixed(1) + '</td><td class="num">' + (d.s / (d.t * d.t)).toFixed(2) + '</td></tr>';
     }).join('');
+  }
+
+  /* P5 结果页：没做过方案就直接翻过来时的兜底 */
+  function ensureResult() {
+    var body = $('#resBody');
+    if (!body) return;
+    if (body.innerHTML.trim()) return;
+    $('#resTag').textContent = '还没结果';
+    $('#resTitle').innerHTML = '这一页要放你实验的结果，<br>可你还没做。';
+    body.innerHTML =
+      '<p class="lede">上面这一步不是读的材料，是要你动手的：从桌上挑器材、写下打算怎么做，然后按「按这个做」。</p>' +
+      '<p class="lede">没有那一步，就没有可以看的结果——这也是这一关想让你体会的事：<b>说法再漂亮，没有做法，就什么也没有。</b></p>' +
+      '<div style="margin-top:20px"><button class="btn" id="toTools">回到器材桌 →</button></div>';
+    var b = $('#toTools');
+    if (b) b.onclick = function () { deck.go(4); };
+    $('#resAnim').style.display = 'none';
+  }
+
+  /* P3 档案：按用户自己的判断改标题与衔接 */
+  function fillP3() {
+    var t = $('#p3title'), l = $('#p3lead'), bs = $('#p3bridge span');
+    if (!t || !l || !bs) return;
+    var D = {
+      heavy: ['他也做过这个实验，<br>而且得出了和你一样的结论。',
+        '1591 年，二十六岁的伽利略在比萨写下：「速率之比，等于重量之比。」——和你刚才的判断，是同一句话。',
+        '你写的判断不是「外行话」：1591 年的他，一字不差地同意你。'],
+      light: ['他当年也写过「轻物先走」，<br>但他没敢把它当结论。',
+        '伽利略 1591 年的手稿里确实记着：「运动开始时，轻物会走在重物的前面。」——但他把这句当成观测误差，仍然坚持「重的落得快」。',
+        '你和他看见的是同一个反常现象。区别是：他选择不相信自己的眼睛。'],
+      same: ['这一点上，<br>你比 1591 年的他走得远。',
+        '他 1591 年的结论是「重的落得快」。要等到 1638 年《两门新科学》，他才敢写下「所有物体以相同的加速度下落」——你提前了四十七年。',
+        '但别急着得意：他是先错了一次，才走到这里的。'],
+      '': ['他也做过这个实验。<br>结论未必和你一样。',
+        '1591 年，伽利略写下「速率之比，等于重量之比」。他后来改了主意，但那用了四十七年。',
+        '不管你怎么答，他都留下了一样可以查证的东西——一份手稿。']
+    };
+    var d = D[guess] || D[''];
+    t.innerHTML = d[0];
+    l.textContent = d[1];
+    bs.innerHTML = d[2];
+  }
+
+  var ai8Done = '';
+  function ai8() {
+    if (!guess) return;
+    var sig = guess + '|' + reasonText;
+    if (ai8Done === sig) return;
+    ai8Done = sig;
+    var fb = {
+      heavy: '你和他写的几乎是同一句话。那我想问：他这么写，是因为他看见了吗？',
+      light: '你说轻的先走，他说重的更快——同一张桌子，两个结论。谁的眼睛在骗人？',
+      same: '你说同时落地。这句话要再过四十七年才有人敢写下来。中间卡住的，到底是什么？'
+    }[guess] || '那你说说，这句话要成立，需要满足什么条件？';
+    aiSay(8, {
+      era: 'm2',
+      text: '我判断' + claimText + '，理由是：' + (reasonText || '说不清') + '。听说伽利略 1591 年写的是「速率之比等于重量之比」。',
+      fallback: fb,
+      key: 'AI 对我判断的回应（1591 档案）'
+    });
   }
 
   /* P7 数据回应：AI 看你采到的数字 */
@@ -1826,12 +2045,67 @@
   }
   refresh();
 
+  function testOut(msg, ok) {
+    var o = $('#aiTestOut');
+    if (!o) return;
+    o.className = 'ai-test on ' + (ok ? 'ok' : 'bad');
+    o.innerHTML = msg;
+  }
+
   if (btn) btn.onclick = function () {
     var c = GW.AI.cfg || {};
     $('#aiEp').value = c.endpoint || 'https://api.moonshot.cn/v1/chat/completions';
     $('#aiKey').value = c.key || '';
     $('#aiModel').value = c.model || 'moonshot-v1-8k';
+    var o = $('#aiTestOut'); if (o) { o.className = 'ai-test'; o.innerHTML = ''; }
     mask.classList.add('on');
+    if (c.endpoint && /bigmodel\.cn/.test(c.endpoint)) {
+      testOut('你上次保存的是<b>智谱</b>的地址，它不允许网页直接调用，所以会一直退回离线引导。点上面的「Kimi」或「硅基流动」换一家，再填对应的 Key。', false);
+    }
+  };
+
+  /* 服务商快选 */
+  Array.prototype.forEach.call(document.querySelectorAll('#provRow button'), function (b) {
+    b.onclick = function () {
+      $('#aiEp').value = b.dataset.ep;
+      $('#aiModel').value = b.dataset.md;
+      $('#aiKey').value = '';
+      $('#aiKey').focus();
+      testOut('已填入「' + b.textContent + '」的地址和模型名。现在去控制台建一个 Key 粘贴到上面。', true);
+    };
+  });
+
+  /* 测试连接：只发一句最短的话，看能不能通 */
+  if ($('#aiTest')) $('#aiTest').onclick = function () {
+    var ep = $('#aiEp').value.trim(), k = $('#aiKey').value.trim(), m = $('#aiModel').value.trim();
+    if (!ep || !k) { testOut('地址和 Key 都填了才能测。', false); return; }
+    testOut('正在请求……', true);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+    fetch(ep, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + k },
+      body: JSON.stringify({
+        model: m || 'moonshot-v1-8k',
+        messages: [{ role: 'user', content: '只回两个字：收到' }],
+        max_tokens: 8
+      }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (r.status === 401 || r.status === 403) { testOut('Key 被拒（HTTP ' + r.status + '）。检查 Key 是否复制完整、是否已实名或开通。', false); return; }
+      if (!r.ok) { testOut('接口返回 HTTP ' + r.status + '。可能是模型名不对，或额度不足。', false); return; }
+      return r.json().then(function (j) {
+        var t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+        testOut('通了。模型回：「' + (t || '（空）') + '」。现在可以点「保存并启用」。', true);
+      });
+    }).catch(function (e) {
+      clearTimeout(timer);
+      var msg = String(e && e.message || e);
+      if (/abort/i.test(msg)) { testOut('15 秒没有响应，可能是网络太慢或站点被墙。换一家试试。', false); return; }
+      if (/bigmodel/.test(ep)) { testOut('智谱不允许网页直连（跨域被拦）。换成 Kimi / 硅基流动 / DeepSeek。', false); return; }
+      testOut('请求失败：<b>' + msg + '</b>。常见原因是这家接口不允许网页直连（跨域）。换一家通常就好了。', false);
+    });
   };
   if ($('#aiClose')) $('#aiClose').onclick = function () { mask.classList.remove('on'); };
   if (mask) mask.onclick = function (e) { if (e.target === mask) mask.classList.remove('on'); };
@@ -1865,7 +2139,7 @@
       return '<li data-n="' + (i + 1) + '">' + t + '</li>';
     }).join('');
   }
-  renderSteps('op');
+  renderSteps('phet');
 
   Array.prototype.forEach.call(document.querySelectorAll('.sim-tab'), function (t) {
     t.onclick = function () {
@@ -1877,12 +2151,30 @@
       simBox.classList.remove('on');
     };
   });
+  var simTimer = 0, simOk = false;
+  if (simFrame) simFrame.addEventListener('load', function () {
+    if (simFrame.getAttribute('src')) { simOk = true; clearTimeout(simTimer); }
+  });
   if (simLoad) simLoad.onclick = function () {
     var t = document.querySelector('.sim-tab.on');
     curSrc = curSrc || (t && t.dataset.src);
     if (!curSrc) return;
+    simOk = false;
     simFrame.src = curSrc;
     simBox.classList.add('on');
+    var fail = document.getElementById('simFail');
+    if (fail) fail.classList.remove('on');
+    clearTimeout(simTimer);
+    simTimer = setTimeout(function () {
+      if (simOk) return;
+      var f = document.getElementById('simFail');
+      if (!f) return;
+      f.innerHTML = '这个模拟没能在 15 秒内加载出来，通常是网络原因（oPhysics 在国外服务器上）。' +
+        '<br>可以：① 换上面的 <b>PhET 中文</b>（科罗拉多大学，国内一般能开）；② ' +
+        '<a href="' + curSrc + '" target="_blank" rel="noopener">在新窗口直接打开</a>；③ 跳过它——' +
+        '<b>这一屏要交的数据只来自上面的实验 A</b>，模拟只是对账用。';
+      f.classList.add('on');
+    }, 15000);
   };
 })();
 </script>
