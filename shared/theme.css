@@ -33,6 +33,13 @@ html, body {
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  /* 中文断行：严格禁则。句号、逗号、冒号、右引号、右括号等不许落到行首，
+     需要时会把它和前一个字一起推到下一行，避免标点占到第一格。 */
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  /* 段末不留孤字（"的""了"单独占一行），支持的浏览器生效，不支持则忽略。 */
+  text-wrap: pretty;
 }
 
 .wrap {
