@@ -11,6 +11,7 @@ pnpm install --frozen-lockfile   # 安装依赖
 pnpm dev                         # 开发服务器 http://localhost:5173
 pnpm build                       # 一次构建：前端 + 后台
 pnpm start                       # 启动后台 node dist/server/index.mjs
+pnpm verify:package              # 验收：拷到临时目录、查链接、启动探活
 ```
 
 **构建产物**
@@ -19,6 +20,10 @@ pnpm start                       # 启动后台 node dist/server/index.mjs
 |---|---|---|
 | `dist/web/` | `index.html`、`friction/`、`coulomb/`、`legacy/` | 纯静态，丢给任何静态服务器或平台即可 |
 | `dist/server/index.mjs` | 单文件后台，无 node_modules 依赖 | 复制到任意装了 Node 20+ 的机器直接 `node` 运行 |
+
+**打包验收**：`pnpm verify:package` 会把 `dist/web` 和 `dist/server` 拷到系统临时目录的
+`public/`、`server/`，逐个检查符号链接是否都解析在产物内部，再在临时目录用 `node` 启动后台、
+请求 `/healthz` 和首页。本项目没有 workspace 链接和原生模块，正常情况下应输出“0 个链接、200”。
 
 **后台环境变量**：见 `.env.example`。真 Key 只写在 `.env`（已被 git 忽略），代码与仓库里不出现任何凭据。
 `GET /healthz` 不需要登录，用于平台探测；`POST /api/chat` 把「时代 + 用户原话」转给模型。
