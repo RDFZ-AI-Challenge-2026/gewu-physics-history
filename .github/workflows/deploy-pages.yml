@@ -24,9 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 不要在 action 里再写 version：package.json 的 packageManager 已经指定 pnpm@9.15.0，
+      # 两处都写会报 "Multiple versions of pnpm specified" 并直接失败。
       - uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - uses: actions/setup-node@v4
         with:
