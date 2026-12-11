@@ -20,6 +20,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: r('./index.html'),
+        chapters: r('./chapters/index.html'),
         friction: r('./friction/index.html'),
         coulomb: r('./coulomb/index.html'),
       },

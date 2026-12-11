@@ -40,7 +40,7 @@ push 到 `main` 后自动执行 `pnpm install --frozen-lockfile && pnpm build`�
 **目录**
 
 ```
-index.html  friction/  coulomb/   三个真入口（多页构建，不依赖服务器 rewrite）
+index.html  chapters/  friction/  coulomb/   四个入口（多页构建，不依赖服务器 rewrite）
 src/pages/                        页面组件
 src/shared/                       配置、接口客户端、旧数据清理
 server/src/                       零依赖后台（healthz + 模型转发）
@@ -50,7 +50,7 @@ legacy/                           旧版单文件页面 + 素材，迁移期间�
 
 ## 改造进度
 
-- [x] 第一批：pnpm + Vite + React + TS + Tailwind 骨架，三入口，后台与健康检查
+- [x] 第一批：pnpm + Vite + React + TS + Tailwind 骨架，多入口，后台与健康检查
 - [x] 第二批：摩擦起电页迁移（内容、动效、离线反馈、进度标记）
 - [x] 第三批：库仑定律页迁移（30 屏状态拆分，点评改走后端，删除设置面板与旧 Key）
 - [ ] 第四批：力学第 2 关处置 + 子路径部署验证 + README 收尾
