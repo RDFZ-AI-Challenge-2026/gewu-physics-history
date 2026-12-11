@@ -4,8 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>格物 GeWu · 重走物理学史</title>
-    <!-- 后端不在同域根路径时，取消下一行注释并改成实际地址 -->
-    <!-- <script>window.__GEWU_CONFIG__ = { apiBase: '/gewu/api' }</script> -->
+    <script>
+      var lessonBase = document.createElement('base');
+      var lessonPath = location.pathname;
+      lessonBase.href = lessonPath.endsWith('/index.html')
+        ? lessonPath.slice(0, -10)
+        : lessonPath.replace(/\/?$/, '/');
+      document.head.appendChild(lessonBase);
+    </script>
   </head>
   <body>
     <div id="root"></div>

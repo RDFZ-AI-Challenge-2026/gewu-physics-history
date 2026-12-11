@@ -7,7 +7,7 @@
   "description": "格物 GeWu · 重走物理学史 —— 高中 AI for Science 互动课件",
   "scripts": {
     "dev": "vite",
-    "build": "pnpm run build:web && pnpm run build:legacy && pnpm run build:server",
+    "build": "vite build && node scripts/copy-legacy.mjs && node scripts/build-server.mjs",
     "build:web": "vite build",
     "build:legacy": "node scripts/copy-legacy.mjs",
     "build:server": "node scripts/build-server.mjs",
