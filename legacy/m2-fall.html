@@ -1408,39 +1408,6 @@
 </div>
 
 
-<button class="ai-btn" id="aiBtn" title="接入 AI 引导"><span class="dot2"></span><span id="aiTxt">AI 未开启 · 点此接入</span></button>
-
-<div class="ai-mask" id="aiMask">
-  <div class="ai-card">
-    <button class="ai-x" id="aiClose" aria-label="关闭">×</button>
-    <h3>接入 AI 引导</h3>
-    <p class="sub2">填了之后，「同行」的追问由真 AI 生成，每次都不一样。不填也能玩完，走离线引导。</p>
-    <div class="prov-row" id="provRow">
-      <button type="button" data-ep="https://api.siliconflow.cn/v1/chat/completions" data-md="Qwen/Qwen2.5-7B-Instruct" data-con="https://cloud.siliconflow.cn/account/ak">硅基流动 · 推荐</button>
-      <button type="button" data-ep="https://api.deepseek.com/chat/completions" data-md="deepseek-chat" data-con="https://platform.deepseek.com/api_keys">DeepSeek</button>
-      <button type="button" data-ep="https://api.moonshot.cn/v1/chat/completions" data-md="moonshot-v1-8k" data-con="https://platform.moonshot.cn/console/api-keys">Kimi</button>
-    </div>
-    <label><span>接口地址</span><input id="aiEp" placeholder="https://api.siliconflow.cn/v1/chat/completions"></label>
-    <label><span>API Key</span><input id="aiKey" type="password" placeholder="sk-..."></label>
-    <label><span>模型名</span><input id="aiModel" placeholder="Qwen/Qwen2.5-7B-Instruct"></label>
-    <div class="row2">
-      <button class="btn" id="aiSave">保存并启用</button>
-      <button class="btn ghost" id="aiTest" style="border:1px solid var(--line);background:#fff">测试连接</button>
-    </div>
-    <div id="aiTestOut" class="ai-test"></div>
-    <details class="ai-howto">
-      <summary>还没有 Key？点这里看怎么拿（3 分钟）</summary>
-      <ol>
-        <li><b>硅基流动</b>（本页默认，免费模型够用）：打开 <span class="url">cloud.siliconflow.cn</span> → 手机号注册 → 左侧「API 密钥」→ 新建 → 复制。</li>
-        <li><b>DeepSeek</b>：打开 <span class="url">platform.deepseek.com</span> → 注册 → 充值最低额度 → 「API keys」→ 新建。</li>
-        <li><b>Kimi</b>：打开 <span class="url">platform.moonshot.cn</span> → 注册 → 「API Key 管理」→ 新建。</li>
-      </ol>
-      <p>拿到后粘到上面，先点<b>「测试连接」</b>&#8288;——它会直接告诉你通没通、模型名对不对，不用自己猜。</p>
-    </details>
-    <p class="tip"><b>Key 只存在你这台设备的浏览器里</b>，不上传、不写进代码。同学打开时各配各的。<br>实测能直连：<b>硅基流动 / DeepSeek / Kimi</b>。<b>智谱不支持网页直连</b>&#8288;——如果你之前配过智谱，点上面的按钮换一家，否则会一直提示「跨域被拦」。</p>
-  </div>
-</div>
-
 <script src="assets/lib/matter.min.js"></script>
 <script src="shared/ui.js"></script>
 <script src="shared/ai.js"></script>
@@ -1450,7 +1417,7 @@
   var $ = GW.$;
 
   function offlineLabel(err) {
-    return '—— 离线引导（' + (err || '未配置 AI') + '）· <a href="#" class="ai-open">接入 AI，让追问变成真的</a>';
+    return '—— 离线引导（' + (err || '模型未接入') + '）';
   }
 
   /* ─── AI 回应：六处互动共用。AI 只问"你怎么想"，不判对错、不替史料说话 ─── */
@@ -2191,121 +2158,6 @@
 <script>
 (function () {
   var $ = function (q) { return document.querySelector(q); };
-  if (!window.GW || !GW.AI) return;
-  GW.AI.load();
-  var btn = $('#aiBtn'), mask = $('#aiMask');
-
-  function refresh() {
-    var on = GW.AI.hasKey();
-    if (btn) btn.classList.toggle('on', on);
-    var t = $('#aiTxt');
-    if (t) t.textContent = on ? 'AI 已开启' : 'AI 未开启 · 点此接入';
-  }
-  refresh();
-
-  function testOut(msg, ok) {
-    var o = $('#aiTestOut');
-    if (!o) return;
-    o.className = 'ai-test on ' + (ok ? 'ok' : 'bad');
-    o.innerHTML = msg;
-  }
-
-  if (btn) btn.onclick = function () {
-    var c = GW.AI.cfg || {};
-    $('#aiEp').value = c.endpoint || 'https://api.siliconflow.cn/v1/chat/completions';
-    $('#aiKey').value = c.key || '';
-    $('#aiModel').value = c.model || 'Qwen/Qwen2.5-7B-Instruct';
-    var o = $('#aiTestOut'); if (o) { o.className = 'ai-test'; o.innerHTML = ''; }
-    mask.classList.add('on');
-    if (c.endpoint && /bigmodel\.cn/.test(c.endpoint)) {
-      testOut('你上次保存的是<b>智谱</b>的地址，它不允许网页直接调用，所以会一直退回离线引导。点上面的「Kimi」或「硅基流动」换一家，再填对应的 Key。', false);
-    }
-  };
-
-  /* 服务商快选 */
-  Array.prototype.forEach.call(document.querySelectorAll('#provRow button'), function (b) {
-    b.onclick = function () {
-      $('#aiEp').value = b.dataset.ep;
-      $('#aiModel').value = b.dataset.md;
-      $('#aiKey').value = '';
-      $('#aiKey').focus();
-      testOut('已填入「' + b.textContent + '」的地址和模型名。<a href="' + b.dataset.con + '" target="_blank" rel="noopener">去控制台建一个 Key</a>，粘贴到上面。', true);
-    };
-  });
-
-  /* 测试连接：模型名不对时自动换一个再试，避免“HTTP 400 不知道哪错了” */
-  if ($('#aiTest')) $('#aiTest').onclick = function () {
-    var ep = $('#aiEp').value.trim(), k = $('#aiKey').value.trim(), m0 = $('#aiModel').value.trim();
-    if (!ep || !k) { testOut('地址和 Key 都填了才能测。', false); return; }
-
-    var alts = [];
-    if (/siliconflow/.test(ep)) alts = ['Qwen/Qwen2.5-7B-Instruct', 'THUDM/glm-4-9b-chat', 'Qwen/Qwen2.5-14B-Instruct'];
-    else if (/deepseek/.test(ep)) alts = ['deepseek-chat'];
-    else if (/moonshot/.test(ep)) alts = ['moonshot-v1-8k'];
-    var models = [m0].concat(alts).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
-    var idx = 0;
-
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
-
-    function attempt() {
-      var m = models[idx];
-      testOut('正在用「<span class="url">' + m + '</span>」试……', true);
-      fetch(ep, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + k },
-        body: JSON.stringify({
-          model: m,
-          messages: [{ role: 'user', content: '只回两个字：收到' }],
-          max_tokens: 8
-        }),
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function (r) {
-        if (r.status === 401 || r.status === 403) {
-          clearTimeout(timer);
-          testOut('Key 被拒（HTTP ' + r.status + '）。检查是否复制完整、账号是否已开通这个模型。', false);
-          return;
-        }
-        if (!r.ok) {
-          return r.text().then(function (txt) {
-            var bad = /model|模型|not found|不存在|invalid/i.test(txt) || r.status === 400 || r.status === 404;
-            if (bad && idx < models.length - 1) { idx++; attempt(); return; }
-            clearTimeout(timer);
-            testOut('接口返回 HTTP ' + r.status + '。' + (bad
-              ? '这个模型名可能已经下线——去控制台的「模型广场」看一眼当前可用的 ID，填进来再测。'
-              : '可能是额度不足或参数问题。'), false);
-          });
-        }
-        return r.json().then(function (j) {
-          clearTimeout(timer);
-          var t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
-          if (m !== m0) { $('#aiModel').value = m; testOut('通了——但原来的模型名不可用，已自动换成「' + m + '」。<br>模型回：「' + (t || '（空）') + '」。现在点「保存并启用」。', true); }
-          else testOut('通了。模型回：「' + (t || '（空）') + '」。现在可以点「保存并启用」。', true);
-        });
-      }).catch(function (e) {
-        clearTimeout(timer);
-        var msg = String(e && e.message || e);
-        if (/abort/i.test(msg)) { testOut('15 秒没有响应，可能是网络太慢或站点被墙。换一家试试。', false); return; }
-        if (/bigmodel/.test(ep)) { testOut('智谱不允许网页直连（跨域被拦）。换成硅基流动 / DeepSeek / Kimi。', false); return; }
-        testOut('请求失败：<b>' + msg + '</b>。常见原因是这家接口不允许网页直连（跨域）。换一家通常就好了。', false);
-      });
-    }
-    attempt();
-  };
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('.ai-open') : null;
-    if (a) { e.preventDefault(); if (btn) btn.click(); }
-  });
-  if ($('#aiClose')) $('#aiClose').onclick = function () { mask.classList.remove('on'); };
-  if (mask) mask.onclick = function (e) { if (e.target === mask) mask.classList.remove('on'); };
-  if ($('#aiSave')) $('#aiSave').onclick = function () {
-    var ep = $('#aiEp').value.trim(), k = $('#aiKey').value.trim(), m = $('#aiModel').value.trim();
-    if (!ep || !k) { alert('接口地址和 API Key 都要填'); return; }
-    GW.AI.save({ endpoint: ep, key: k, model: m || 'Qwen/Qwen2.5-7B-Instruct' });
-    refresh();
-    mask.classList.remove('on');
-  };
-
   var STEPS = {
     op: [
       '把 <b>angle（角度）</b>滑块从 5° 拖到 45°，盯住球滚下来的快慢——角度和时间的差别，比你想的大得多。',
