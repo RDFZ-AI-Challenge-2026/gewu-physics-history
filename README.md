@@ -27,6 +27,11 @@ pnpm start                       # 启动后台 node dist/server/index.mjs
 若平台要求根路径，用 `VITE_BASE=/ pnpm build`。接口默认走同域 `/api`，后端不在同域根时，
 在入口 html 里设置 `window.__GEWU_CONFIG__ = { apiBase: '/实际前缀/api' }`。
 
+**发布到 GitHub Pages**：本仓库带了 `.github/workflows/deploy-pages.yml`，
+push 到 `main` 后自动执行 `pnpm install --frozen-lockfile && pnpm build`，并把 `dist/web` 发布出去。
+首次使用需在仓库 Settings → Pages → Source 里选 **GitHub Actions**（不要选分支目录）。
+这一条是必须的：新工程根目录的 `index.html` 只是 Vite 入口，直接用分支目录发布会白屏。
+
 **目录**
 
 ```
