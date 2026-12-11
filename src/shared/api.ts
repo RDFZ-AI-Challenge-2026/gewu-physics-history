@@ -13,6 +13,8 @@ export interface AskOptions {
   era: string
   text: string
   context?: string
+  /** 库仑关用：explain（回应解释）或 test（回应检验方案） */
+  mode?: string
   fallback?: string
   signal?: AbortSignal
 }
@@ -29,7 +31,7 @@ export async function ask(opts: AskOptions): Promise<AskResult> {
     const res = await fetch(`${config.apiBase}/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ era: opts.era, text: opts.text, context: opts.context || '' }),
+      body: JSON.stringify({ era: opts.era, text: opts.text, context: opts.context || '', mode: opts.mode || '' }),
       signal: opts.signal,
     })
     if (!res.ok) {

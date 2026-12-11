@@ -23,7 +23,6 @@ const ENTRIES: Entry[] = [
     title: '库仑定律',
     desc: '扭秤、平方反比，以及五个时代的接力。',
     href: './coulomb/',
-    note: '第三批迁移',
   },
   {
     code: '力 02',

@@ -8,8 +8,17 @@ const src = 'legacy'
 const dest = 'dist/web/legacy'
 
 await rm(dest, { recursive: true, force: true })
+// 已迁移的页面不再随产物发布：旧版库仑关里还留着"学生填 Key"的设置面板，
+// 老师要求移除这个入口，所以它只能留在仓库里做对照，不能出现在线上产物中。
+const RETIRED = new Set(['game-friction.html', 'game-coulomb.html', 'index.html'])
+
 await cp(src, dest, {
   recursive: true,
-  filter: (p) => !p.endsWith('.DS_Store'),
+  filter: (p) => {
+    const base = p.split('/').pop() || ''
+    if (p.endsWith('.DS_Store')) return false
+    if (RETIRED.has(base)) return false
+    return true
+  },
 })
 console.log('[gewu] legacy/ → dist/web/legacy/')

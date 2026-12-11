@@ -13,7 +13,7 @@ import { createReadStream, readFileSync } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { systemPrompt } from './prompts'
+import { systemPrompt, coulombPrompt } from './prompts'
 
 /* ── 先读 .env，再读配置 ───────────────────────────────────
  * 不用 dotenv，二十行就够，保持零依赖。
@@ -146,7 +146,7 @@ async function chat(req: IncomingMessage, res: ServerResponse) {
     return
   }
 
-  let body: { era?: string; text?: string; context?: string }
+  let body: { era?: string; text?: string; context?: string; mode?: string }
   try {
     body = JSON.parse(await readBody(req))
   } catch {
@@ -164,7 +164,10 @@ async function chat(req: IncomingMessage, res: ServerResponse) {
     return
   }
 
-  const sys = systemPrompt(String(body.era || 'm1'), body.context)
+  // 库仑关的时代角色是每站一套（c0..c4），并分「解释回应 / 检验回应」两种模式
+  const sys =
+    coulombPrompt(String(body.era || ''), String(body.mode || ''), String(body.context || '')) ||
+    systemPrompt(String(body.era || 'm1'), body.context)
 
   try {
     const upstream = await fetch(`${MODEL_BASE}/chat/completions`, {
