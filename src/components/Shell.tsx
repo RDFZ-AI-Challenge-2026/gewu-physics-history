@@ -37,7 +37,7 @@ export function Shell({ title, lead, back, children }: ShellProps) {
 
       <footer className="border-t border-line py-6">
         <div className="gw-wrap text-[12px] text-sub">
-          格物 GeWu · 重走物理学史 · 骨架版本（第一批）
+          格物 GeWu · 重走物理学史
         </div>
       </footer>
     </div>

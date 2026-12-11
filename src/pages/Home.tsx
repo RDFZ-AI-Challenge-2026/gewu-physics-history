@@ -44,7 +44,15 @@ export function Home() {
         ? `已清理旧凭据 ${result.removed.join('、')}`
         : '没有发现旧凭据',
     )
-    health().then((r) => setBackend(r.ok ? `后台在线 · ${r.detail}` : `后台未启动（${r.detail}）`))
+    health().then((r) =>
+      setBackend(
+        r.ok
+          ? `已接入${r.detail ? ' · ' + r.detail : ''}`
+          : import.meta.env.DEV
+            ? `未接入（${r.detail}）`
+            : '未接入，当前使用离线引导',
+      ),
+    )
   }, [])
 
   return (
@@ -81,14 +89,10 @@ export function Home() {
       </div>
 
       <div className="mt-8 rounded-xl border border-line bg-white p-5 text-[13px] leading-relaxed text-sub">
-        <div className="mb-2 font-medium text-ink">工程状态</div>
-        <p>前端：Vite + React + TypeScript + Tailwind，多入口静态产物，可部署在任意子目录。</p>
-        <p className="mt-1">接口：{backend}</p>
-        <p className="mt-1">本地数据：{purged}；闯关进度保持不动。</p>
-        <p className="mt-3 text-[12px]">
-          旧版页面整份保留在 <code className="rounded bg-[#f4f4f5] px-1">legacy/</code>
-          ，用于逐屏对照，不在本次改造范围内。
-        </p>
+        <div className="mb-2 font-medium text-ink">关于这一版</div>
+        <p>电学 01 摩擦起电、04 库仑定律已迁入新工程；力学 02 仍是旧版，入口照旧。</p>
+        <p className="mt-1">模型点评：{backend}</p>
+        <p className="mt-1">进度：{purged}。闯关记录保存在你自己的浏览器里，不会被清掉。</p>
       </div>
     </Shell>
   )
