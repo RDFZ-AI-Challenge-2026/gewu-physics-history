@@ -12,7 +12,7 @@ export function Chapters() {
 
   return (
     <Shell
-      title={board.name + ' · ' + board.tagline}
+      title={board.name}
       lead={board.desc}
       back={{ href: '../', label: '返回板块' }}
     >

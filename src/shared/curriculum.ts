@@ -16,7 +16,6 @@ export interface Board {
   key: string
   name: string
   en: string
-  tagline: string
   desc: string
   chapters: Chapter[]
 }
@@ -26,7 +25,6 @@ export const BOARDS: Board[] = [
     key: 'sound',
     name: '声',
     en: 'Sound',
-    tagline: '振动怎么变成了听见',
     desc: '一根弦、一截空气柱，振动如何在介质里传开，人耳又怎样把它认成声音。',
     chapters: [],
   },
@@ -34,7 +32,6 @@ export const BOARDS: Board[] = [
     key: 'light',
     name: '光',
     en: 'Light',
-    tagline: '从影子到折射',
     desc: '光是什么？粒子、波，还是两者都不是。人类为这个问题争论了两千多年。',
     chapters: [],
   },
@@ -42,7 +39,6 @@ export const BOARDS: Board[] = [
     key: 'electric',
     name: '电',
     en: 'Electricity',
-    tagline: '从琥珀到电流',
     desc: '一块摩擦过的琥珀能吸起草屑。这条线从泰勒斯一直走到库仑，走了两千多年。',
     chapters: [
       {
@@ -63,7 +59,6 @@ export const BOARDS: Board[] = [
     key: 'heat',
     name: '热',
     en: 'Heat',
-    tagline: '热到底是不是物质',
     desc: '燃素、热质、热之运动——在能量概念出现之前，人们怎样解释冷与热。',
     chapters: [],
   },
@@ -71,7 +66,6 @@ export const BOARDS: Board[] = [
     key: 'mech',
     name: '力',
     en: 'Mechanics',
-    tagline: '从落体到惯性',
     desc: '重的东西真的落得更快吗？一块斜面、一只水钟，把这个问题问了三百年。',
     chapters: [
       {

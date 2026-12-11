@@ -43,8 +43,7 @@ export function Home() {
                   <span className="font-serif text-2xl font-semibold leading-none text-ink">{b.name}</span>
                   <span className="text-[10px] uppercase tracking-[0.18em] text-sub">{b.en}</span>
                 </div>
-                <div className="mt-3 text-[14px] font-medium text-ink">{b.tagline}</div>
-                <p className="mt-2 text-[13px] leading-relaxed text-sub">{b.desc}</p>
+                <p className="mt-3 text-[13px] leading-relaxed text-sub">{b.desc}</p>
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-[12px] text-sub">
                 <span>{count ? `${count} 关可玩` : '筹备中'}</span>
