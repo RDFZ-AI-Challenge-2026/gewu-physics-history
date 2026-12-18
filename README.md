@@ -8,11 +8,15 @@
 
 ```bash
 pnpm install --frozen-lockfile   # 安装依赖
-pnpm dev                         # 开发服务器 http://localhost:5173
-pnpm build                       # 一次构建：前端 + 后台
-pnpm start                       # 启动后台 node dist/server/index.mjs
-pnpm verify:package              # 验收：拷到临时目录、查链接、启动探活
+pnpm dev                         # 只起前端 http://localhost:5173（模型未接时走离线引导）
+pnpm build                       # 一次构建：dist/web + dist/server
+pnpm verify:package              # 验收：拷到临时目录、按平台模式启动、探活
 ```
+
+> 接入 rdfz.ai 之后，后台入口改由平台 runtime（`rdfz-runtime/server.cjs`）托管：
+> 它需要平台注入的 `RDFZ_LESSON_ID`、`RDFZ_APPLICATION_TOKEN`、`RDFZ_OPUS_ROOT`、
+> `RDFZ_SCHOOL_DATA_ROOT`、`RDFZ_APPLICATION_HEALTH_PATH`，因此**不能在本地直接 `pnpm start`**
+> （会报 `application_host_required`）。本地看页面用 `pnpm dev`，验证打包用 `pnpm verify:package`。
 
 **构建产物**
 
@@ -22,15 +26,19 @@ pnpm verify:package              # 验收：拷到临时目录、查链接、启
 | `dist/server/index.mjs` | 单文件后台，无 node_modules 依赖 | 复制到任意装了 Node 20+ 的机器直接 `node` 运行 |
 
 **打包验收**：`pnpm verify:package` 会把 `dist/web` 和 `dist/server` 拷到系统临时目录的
-`public/`、`server/`，逐个检查符号链接是否都解析在产物内部，再在临时目录用 `node` 启动后台、
-请求 `/healthz` 和首页。本项目没有 workspace 链接和原生模块，正常情况下应输出“0 个链接、200”。
+`public/`、`server/`，逐个检查符号链接，再启动后台探活。接入平台时它会：
+① 按平台 runtime 所需环境变量启动；② 带 `x-rdfz-application-token` 请求
+`/lesson-app/verify/api/health`；③ 再查首页与 `/chapters/index.html?b=electric`。
+本项目没有 workspace 链接和原生模块，正常情况下输出“0 个链接、200”。
 
-**后台环境变量**：见 `.env.example`。真 Key 只写在 `.env`（已被 git 忽略），代码与仓库里不出现任何凭据。
-`GET /healthz` 不需要登录，用于平台探测；`POST /api/chat` 把「时代 + 用户原话」转给模型。
+**后台接口**：接入平台后，健康检查路径是 `/lesson-app/<RDFZ_LESSON_ID>/api/health`
+（平台 runtime 校验 `x-rdfz-application-token` 后返回 200）；`POST .../api/chat` 走平台模型服务。
+模型 Key 由平台 runtime 提供，不再读 `.env` 里的 `MODEL_API_KEY`。
+`.env.example` 是独立 Node 后台时期的文件，仅作历史记录，不要提交真 Key。
+另外，平台 runtime **不做目录索引**：站内链接必须指到 `xxx/index.html`，不能写 `./chapters/`。
 
-**部署到子路径**：`pnpm build` 默认用相对路径（`base: './'`），产物放在任意子目录都能直接打开；
-若平台要求根路径，用 `VITE_BASE=/ pnpm build`。接口默认走同域 `/api`，后端不在同域根时，
-在入口 html 里设置 `window.__GEWU_CONFIG__ = { apiBase: '/实际前缀/api' }`。
+**部署基址**：平台构建会注入 `NEXT_PUBLIC_BASE_PATH`；本地与 GitHub Pages 默认 `base: './'`，
+产物放任意子目录都能打开。
 
 **发布到 GitHub Pages**：本仓库带了 `.github/workflows/deploy-pages.yml`，
 push 到 `main` 后自动执行 `pnpm install --frozen-lockfile && pnpm build`，并把 `dist/web` 发布出去。
@@ -43,8 +51,9 @@ push 到 `main` 后自动执行 `pnpm install --frozen-lockfile && pnpm build`�
 index.html  chapters/  friction/  coulomb/   四个入口（多页构建，不依赖服务器 rewrite）
 src/pages/                        页面组件
 src/shared/                       配置、接口客户端、旧数据清理
-server/src/                       零依赖后台（healthz + 模型转发）
-scripts/                          后台打包、legacy 拷贝
+server/src/                       平台 runtime 适配（health / chat）
+rdfz-runtime/server.cjs           平台接入层（会话、模型服务、静态托管）
+scripts/                          后台打包、legacy 拷贝、打包验收
 legacy/                           旧版单文件页面 + 素材，迁移期间原样保留
 ```
 
@@ -53,7 +62,7 @@ legacy/                           旧版单文件页面 + 素材，迁移期间�
 - [x] 第一批：pnpm + Vite + React + TS + Tailwind 骨架，多入口，后台与健康检查
 - [x] 第二批：摩擦起电页迁移（内容、动效、离线反馈、进度标记）
 - [x] 第三批：库仑定律页迁移（30 屏状态拆分，点评改走后端，删除设置面板与旧 Key）
-- [ ] 第四批：力学第 2 关处置 + 子路径部署验证 + README 收尾
+- [x] 第四批：落体关合规补丁（拆 Key 面板）+ 平台接入（rdfz.ai PR #2）
 
 ## 一句话介绍
 

@@ -281,7 +281,7 @@ export default function CoulombDeck() {
   return (
     <div className="co-deck">
       {/* 老师要求：从首页进来的关，必须能原路返回 */}
-      <a className="co-back" href="../">← 返回发现之路</a>
+      <a className="co-back" href="../index.html">← 返回发现之路</a>
       <section className="page">{renderPage()}</section>
       <div className="pagenav">
         <button disabled={page === 1} onClick={() => go(page - 1)}>← 上一页</button>

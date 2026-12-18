@@ -33,7 +33,7 @@ export function Home() {
           return (
             <a
               key={b.key}
-              href={`./chapters/?b=${b.key}`}
+              href={`./chapters/index.html?b=${b.key}`}
               className={`gw-card flex flex-col justify-between no-underline transition hover:border-accent ${
                 count ? '' : 'bg-[#fafafa]'
               }`}

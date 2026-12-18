@@ -14,7 +14,7 @@ export function Chapters() {
     <Shell
       title={board.name}
       lead={board.desc}
-      back={{ href: '../', label: '返回板块' }}
+      back={{ href: '../index.html', label: '返回板块' }}
     >
       {ready ? (
         <div className="grid gap-3">
@@ -47,8 +47,8 @@ export function Chapters() {
             目前已经能玩的是电和力。声、光、热会按同样的方式做：先让人看见一个怪现象，再动手，再对史料。
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a className="gw-btn" href="./?b=electric">去电</a>
-            <a className="gw-btn" href="./?b=mech">去力</a>
+            <a className="gw-btn" href="./index.html?b=electric">去电</a>
+            <a className="gw-btn" href="./index.html?b=mech">去力</a>
           </div>
         </div>
       )}
@@ -59,7 +59,7 @@ export function Chapters() {
           {BOARDS.map((b) => (
             <a
               key={b.key}
-              href={'./?b=' + b.key}
+              href={'./index.html?b=' + b.key}
               className={`rounded-full border px-3 py-1.5 text-[13px] no-underline transition ${
                 b.key === board.key
                   ? 'border-accent bg-[#eef1fd] text-accent'

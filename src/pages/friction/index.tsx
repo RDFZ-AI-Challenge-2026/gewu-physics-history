@@ -28,7 +28,7 @@ export default function FrictionDeck() {
     <div className="fr-deck">
       <div className="wrap">
         <header>
-          <a className="back" href="../">← 返回发现之路</a>
+          <a className="back" href="../index.html">← 返回发现之路</a>
           <span className="lv">电 · 01 · 初中</span>
         </header>
 

@@ -381,7 +381,7 @@ export default function Theatre({
           </div>
 
           <div className="end-links">
-            <a className="btn ghost" href="../" style={{ textDecoration: 'none' }}>← 返回发现之路</a>
+            <a className="btn ghost" href="../index.html" style={{ textDecoration: 'none' }}>← 返回发现之路</a>
             <button className="btn" onClick={() => alert('把腾讯问卷链接填到这里（friction/Theatre.tsx）')}>📝 花 30 秒反馈这一关</button>
             <button className="btn ghost" onClick={() => window.location.reload()}>↺ 再玩一遍</button>
           </div>

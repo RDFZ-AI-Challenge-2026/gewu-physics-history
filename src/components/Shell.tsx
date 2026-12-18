@@ -17,7 +17,7 @@ export function Shell({ title, lead, back, children }: ShellProps) {
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-line">
         <div className="gw-wrap flex h-14 items-center justify-between">
-          <a href={back?.href ?? './'} className="flex items-baseline gap-2 no-underline">
+          <a href={back?.href ?? './index.html'} className="flex items-baseline gap-2 no-underline">
             <span className="font-serif text-lg font-semibold text-ink">格物</span>
             <span className="text-[11px] uppercase tracking-[0.18em] text-sub">GeWu</span>
           </a>
