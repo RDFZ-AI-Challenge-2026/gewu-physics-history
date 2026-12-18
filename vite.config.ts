@@ -23,6 +23,7 @@ export default defineConfig({
         chapters: r('./chapters/index.html'),
         friction: r('./friction/index.html'),
         coulomb: r('./coulomb/index.html'),
+        inertia: r('./inertia/index.html'),
       },
     },
   },

@@ -48,7 +48,7 @@ push 到 `main` 后自动执行 `pnpm install --frozen-lockfile && pnpm build`�
 **目录**
 
 ```
-index.html  chapters/  friction/  coulomb/   四个入口（多页构建，不依赖服务器 rewrite）
+index.html  chapters/  friction/  coulomb/  inertia/   五个入口（多页构建，不依赖服务器 rewrite）
 src/pages/                        页面组件
 src/shared/                       配置、接口客户端、旧数据清理
 server/src/                       平台 runtime 适配（health / chat）
@@ -63,6 +63,7 @@ legacy/                           旧版单文件页面 + 素材，迁移期间�
 - [x] 第二批：摩擦起电页迁移（内容、动效、离线反馈、进度标记）
 - [x] 第三批：库仑定律页迁移（30 屏状态拆分，点评改走后端，删除设置面板与旧 Key）
 - [x] 第四批：落体关合规补丁（拆 Key 面板）+ 平台接入（rdfz.ai PR #2）
+- [x] 力 03 惯性定律：新版 11 屏（双斜面实验台 + PhET 对账 + 报告），进度键 li03
 
 ## 一句话介绍
 

@@ -75,6 +75,13 @@ export const BOARDS: Board[] = [
         path: 'legacy/m2-fall.html',
         note: '旧版',
       },
+      {
+        code: '力 03',
+        title: '惯性定律',
+        desc: '手不推了，它为什么还在动？双斜面实验台 + PhET 对账，自己推出惯性。',
+        path: 'inertia/index.html',
+        note: '新版',
+      },
     ],
   },
 ]
