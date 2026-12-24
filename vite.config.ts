@@ -24,6 +24,7 @@ export default defineConfig({
         friction: r('./friction/index.html'),
         coulomb: r('./coulomb/index.html'),
         inertia: r('./inertia/index.html'),
+        coulombStory: r('./coulomb-story/index.html'),
       },
     },
   },
