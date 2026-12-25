@@ -2964,3 +2964,387 @@
     font-size: 12.5px;
   }
 }
+
+
+/* ═════════════════════════════════════════
+ * 第六轮：实验标签不再写成小字、稿纸墨字融进画面、补三张小图
+ * ═════════════════════════════════════════ */
+
+/* 题干与角标：正常字号，一眼能读到 */
+.cx-question {
+  align-items: flex-start;
+  margin-top: 10px;
+  max-width: min(540px, 44vw);
+  font-size: clamp(16px, 1.12vw, 18px);
+  line-height: 1.62;
+  letter-spacing: 0.02em;
+  color: rgba(240, 233, 219, 0.9);
+}
+.cx-question b {
+  margin-right: 11px;
+  margin-top: 2px;
+  padding: 3px 10px 4px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  color: #f0d59b;
+  border: 1px solid rgba(214, 182, 118, 0.56);
+  border-radius: 4px;
+  background: rgba(214, 182, 118, 0.08);
+  vertical-align: 0;
+}
+
+/* 实验现象 */
+.cx-phenom {
+  display: block;
+  margin: 12px 0 10px;
+  padding: 11px 15px 12px;
+  border-left: 2px solid rgba(214, 182, 118, 0.62);
+  border-radius: 0 4px 4px 0;
+  background: rgba(9, 21, 36, 0.58);
+  font-size: clamp(15.5px, 1.08vw, 17px);
+  line-height: 1.82;
+  letter-spacing: 0.012em;
+  color: rgba(242, 235, 221, 0.96);
+}
+.cx-phenom b {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: #e8c683;
+}
+
+/* 数据分析与结论 */
+.cx-analysis {
+  margin: 12px 0 8px;
+}
+.cx-analysis > b {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: 0.1em;
+  color: #e8c683;
+}
+.cx-analysis p {
+  font-size: clamp(15.5px, 1.08vw, 17px);
+  line-height: 1.84;
+}
+
+.cx-caveat {
+  font-size: clamp(14.2px, 1vw, 15.6px);
+  line-height: 1.82;
+}
+
+/* 页眉变高后，正文列给足空间，不压字 */
+@media (min-width: 761px) {
+  .cx-copy {
+    top: clamp(172px, 20vh, 196px);
+    bottom: clamp(62px, 8.4vh, 82px);
+    width: min(486px, 36.5vw);
+  }
+}
+
+/* 新小图 */
+.cx-chartfig--exp svg,
+.cx-chartfig--zero svg {
+  width: 96%;
+}
+.cx-chartfig--pend svg {
+  width: 90%;
+}
+.cx-chartfig figcaption {
+  margin-top: 5px;
+  font-size: 12.6px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: rgba(236, 229, 214, 0.58);
+}
+
+/* ── 稿纸页：文字直接当墨写在纸上 ── */
+.cx-sheetpage--img {
+  display: block;
+  padding: 0;
+}
+.cx-sheet-fit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, calc(100vh * 16 / 9));
+  height: max(100vh, calc(100vw * 9 / 16));
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+}
+.cx-sheet-fit .cx-sheet-bgimg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: 50% 50%;
+  filter: saturate(0.96) contrast(1.03) brightness(0.95);
+}
+.cx-sheet-fit .cx-sheet-blend {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(to right, rgba(7, 18, 31, 0.42) 0%, rgba(7, 18, 31, 0) 12%),
+    linear-gradient(to left, rgba(7, 18, 31, 0.4) 0%, rgba(7, 18, 31, 0) 14%),
+    linear-gradient(to bottom, rgba(7, 18, 31, 0.36) 0%, rgba(7, 18, 31, 0) 14%),
+    linear-gradient(to top, rgba(7, 18, 31, 0.46) 0%, rgba(7, 18, 31, 0) 17%);
+}
+.cx-sheet-write {
+  position: absolute;
+  z-index: 5;
+  padding: 0;
+  color: #1a0d03;
+  mix-blend-mode: multiply;
+  opacity: 0.97;
+  transform-origin: 50% 50%;
+  text-shadow: none;
+  animation: cx-rise 1.1s cubic-bezier(0.16, 0.8, 0.3, 1) 0.2s both;
+}
+.cx-sheet-write::before {
+  display: none !important;
+}
+.cx-sheet-write--book {
+  left: 31.8%;
+  top: 33.3%;
+  width: 22.6%;
+  transform: rotate(-4.8deg);
+}
+.cx-sheet-write--paper {
+  left: 22.6%;
+  top: 48.2%;
+  width: 35.4%;
+  transform: rotate(-4.6deg);
+}
+.cx-sheet-write .cx-sheet-formula {
+  margin: 0 0 4px;
+  padding: 0;
+  text-align: right;
+  font-size: clamp(26px, 2.35vw, 38px);
+  font-weight: 700;
+  color: #3a220a;
+  -webkit-text-stroke: 0.35px currentColor;
+  transform: rotate(-2deg);
+}
+.cx-sheet-write .cx-sheet-lead {
+  margin: 0 0 0.3em;
+  font-size: clamp(19px, 1.62vw, 26px);
+  line-height: 1.5;
+  font-weight: 600;
+  color: #1f1105;
+  -webkit-text-stroke: 0.28px currentColor;
+}
+.cx-sheet-write .cx-sheet-body {
+  font-size: clamp(15.5px, 1.18vw, 19px);
+  line-height: 1.72;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: #221306;
+  -webkit-text-stroke: 0.2px currentColor;
+}
+.cx-sheet-write--book .cx-sheet-body {
+  font-size: clamp(16px, 1.28vw, 20.5px);
+  line-height: 1.7;
+}
+.cx-sheet-write--paper .cx-sheet-lead {
+  font-size: clamp(18.5px, 1.5vw, 24px);
+}
+.cx-sheet-write--paper .cx-sheet-body {
+  font-size: clamp(14.6px, 1.06vw, 17.2px);
+  line-height: 1.68;
+}
+.cx-sheet-write .cx-sheet-body p {
+  margin: 0 0 0.42em;
+}
+.cx-sheet-write .cx-sheet-closing {
+  margin-top: 0.55em;
+  padding-top: 0.5em;
+  font-size: clamp(14px, 1.02vw, 16.5px);
+  line-height: 1.64;
+  font-weight: 600;
+  color: #3a240d;
+  border-top-color: rgba(80, 55, 25, 0.35);
+}
+.cx-sheet-write .cx-sheet-body code {
+  font-size: 1.04em;
+  color: #4a2608;
+  background: rgba(90, 60, 30, 0.1);
+}
+.cx-sheet-write .cx-tools--ink {
+  margin-top: 10px;
+}
+
+/* 手机：稿纸页仍用暖纸卡（小屏上把字压在远处纸面上看不清），标签也不缩成小字 */
+@media (max-width: 760px) {
+  .cx-question {
+    max-width: 100%;
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .cx-question b {
+    margin-right: 7px;
+    margin-top: 1px;
+    padding: 2px 7px 3px;
+    font-size: 12px;
+  }
+  .cx-phenom {
+    padding: 9px 12px 10px;
+    font-size: 14.5px;
+    line-height: 1.78;
+  }
+  .cx-phenom b {
+    font-size: 13px;
+  }
+  .cx-analysis > b {
+    font-size: 13.5px;
+  }
+  .cx-analysis p {
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+  .cx-sheet-fit {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cx-sheetpage--img {
+    display: block;
+    padding: 0 13px;
+  }
+  .cx-sheet-write {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: calc(100vw - 26px);
+    max-height: calc(100vh - 128px);
+    overflow-y: auto;
+    margin-top: 46px;
+    padding: 16px 16px 20px;
+    background: rgba(245, 235, 217, 0.95);
+    color: #2a1c0d;
+    mix-blend-mode: normal;
+    opacity: 1;
+    transform: none;
+    border-radius: 6px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.52);
+    text-shadow: none;
+  }
+  .cx-sheet-write--book,
+  .cx-sheet-write--paper {
+    left: auto;
+    top: auto;
+    width: calc(100vw - 26px);
+    transform: none;
+  }
+  .cx-sheet-write .cx-sheet-body,
+  .cx-sheet-write--book .cx-sheet-body,
+  .cx-sheet-write--paper .cx-sheet-body {
+    font-size: 14.8px;
+    line-height: 1.82;
+  }
+  .cx-sheet-write .cx-sheet-lead,
+  .cx-sheet-write--paper .cx-sheet-lead {
+    font-size: 19px;
+  }
+  .cx-sheet-write .cx-sheet-closing {
+    font-size: 14px;
+  }
+  .cx-sheet-write .cx-sheet-formula {
+    font-size: 26px;
+  }
+  .cx-chartfig--exp svg,
+  .cx-chartfig--zero svg,
+  .cx-chartfig--pend svg {
+    width: 100%;
+  }
+}
+
+/* 第六轮补：稿纸页的文字位置再收进纸面 + 纸面局部提亮（羽化，不是卡片） */
+.cx-sheet-light {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 241, 214, 0.56) 0%,
+    rgba(255, 241, 214, 0.28) 54%,
+    rgba(255, 241, 214, 0) 84%
+  );
+  filter: blur(22px);
+}
+.cx-sheetpage--book .cx-sheet-light {
+  left: 29%;
+  top: 26%;
+  width: 30%;
+  height: 40%;
+}
+.cx-sheetpage--paper .cx-sheet-light {
+  left: 19.5%;
+  top: 43%;
+  width: 45%;
+  height: 42%;
+}
+.cx-sheet-write--book {
+  left: 34.8%;
+  top: 34.2%;
+  width: 17.8%;
+  transform: rotate(-4.2deg);
+}
+.cx-sheet-write--paper {
+  left: 25.2%;
+  top: 52.8%;
+  width: 33.4%;
+  transform: rotate(-4.6deg);
+}
+.cx-sheet-write--book .cx-sheet-body {
+  font-size: clamp(15.5px, 1.18vw, 17.6px);
+  line-height: 1.66;
+}
+.cx-sheet-write--paper .cx-sheet-body {
+  font-size: clamp(14.8px, 1.06vw, 16.8px);
+  line-height: 1.66;
+}
+.cx-sheet-write--paper .cx-sheet-lead {
+  font-size: clamp(18.5px, 1.45vw, 23px);
+  line-height: 1.48;
+}
+@media (max-width: 760px) {
+  .cx-sheet-light {
+    display: none;
+  }
+  .cx-sheet-write--book,
+  .cx-sheet-write--paper {
+    left: auto;
+    top: auto;
+    width: calc(100vw - 26px);
+    transform: none;
+  }
+}
+
+
+/* 手机端：正文区可用高度用足，避免多点文字就要在框里滚 */
+@media (max-width: 760px) {
+  .cx-copy {
+    max-height: calc(100vh - 198px);
+  }
+  .cx-sheet-write {
+    margin-top: 52px;
+  }
+}

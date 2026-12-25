@@ -380,3 +380,132 @@ export function ChartLoglog() {
     </svg>
   )
 }
+
+/* 深底上的柔和字色（style 里的 fill 会压过 fill 属性，小标注单独写一份） */
+const txtSoftD: CSSProperties = { ...txtD, fill: SOFT_D }
+const numSoftD: CSSProperties = { ...numD, fill: SOFT_D }
+
+/* 罗比逊 · 指数落在尺上的哪儿：斥力 2.06，吸力（据说）略小于 2 */
+export function ExponentFig() {
+  const X = (n: number) => 36 + ((n - 1.96) / 0.14) * 292 // 1.96 → 2.10
+  const base = 92
+  const square = X(2.0)
+  const repel = X(2.06)
+  const attract = X(1.97)
+  return (
+    <svg viewBox="0 0 360 150" className="cx-fig cx-fig--exp" aria-hidden="true">
+      <text x="12" y="16" style={txtSoftD} fontSize="13">
+        把测得的指数 n 放到尺上比一比
+      </text>
+      <text x="180" y="35" textAnchor="middle" style={txtSoftD} fontSize="13">
+        一高一低，取平均才回到 2
+      </text>
+      {/* 弧线：从吸力到斥力 */}
+      <path
+        d={`M ${attract + 9} ${base - 15} Q ${(attract + repel) / 2} ${base - 47} ${repel - 9} ${base - 15}`}
+        fill="none"
+        stroke={SOFT_D}
+        strokeWidth="1"
+        strokeDasharray="3 3"
+        opacity="0.7"
+      />
+      {/* 尺 */}
+      <line x1="30" y1={base} x2="332" y2={base} stroke={INK_D} strokeWidth="1.1" />
+      {[1.96, 2.0, 2.04, 2.08].map((n) => (
+        <line key={n} x1={X(n)} y1={base - 5} x2={X(n)} y2={base + 5} stroke={SOFT_D} strokeWidth="1" />
+      ))}
+      {/* 平方 2.00 */}
+      <line x1={square} y1="55" x2={square} y2={base} stroke={SOFT_D} strokeWidth="1" strokeDasharray="4 3" />
+      <text x={square} y="138" textAnchor="middle" style={numSoftD} fontSize="13.5">
+        平方 2.00
+      </text>
+      {/* 斥力 2.06 */}
+      <circle cx={repel} cy={base} r="5.2" fill={INK_D} stroke={INK_D} strokeWidth="1" />
+      <text x={repel} y="116" textAnchor="middle" style={numD} fontSize="14.5">
+        斥力实测 2.06
+      </text>
+      {/* 吸力 略小于 2 */}
+      <circle cx={attract} cy={base} r="5.2" fill="none" stroke={SOFT_D} strokeWidth="1.6" />
+      <text x={attract + 8} y="116" textAnchor="middle" style={txtSoftD} fontSize="12.5">
+        吸力（据说）&lt; 2
+      </text>
+    </svg>
+  )
+}
+
+/* 电摆 · 周期与距离：实测 3 : 6.15 : 9，对照正比 3 : 6 : 8 */
+export function PendulumBars() {
+  const base = 114
+  const unit = 7.0
+  const items = [
+    { r: '3', t: '3', tv: 3, ev: 3, x: 60 },
+    { r: '6', t: '6.15', tv: 6.15, ev: 6, x: 165 },
+    { r: '8', t: '9', tv: 9, ev: 8, x: 270 },
+  ]
+  return (
+    <svg viewBox="0 0 360 158" className="cx-fig cx-fig--chart" aria-hidden="true">
+      <text x="34" y="17" style={txtSoftD} fontSize="13">
+        实测周期 T（化到 r = 3 时等于 3）
+      </text>
+      <line x1="34" y1="34" x2="52" y2="34" stroke={SOFT_D} strokeWidth="1" strokeDasharray="4 3" />
+      <text x="58" y="38" style={txtSoftD} fontSize="12.5">
+        虚线：若 T ∝ r，应为 3 : 6 : 8
+      </text>
+      <line x1="34" y1={base} x2="326" y2={base} stroke={INK_D} strokeWidth="1" />
+      {items.map((it) => {
+        const h = it.tv * unit
+        const eh = it.ev * unit
+        return (
+          <g key={it.r}>
+            <rect x={it.x} y={base - h} width="42" height={h} fill="rgba(214,182,118,0.26)" stroke={INK_D} strokeWidth="1.1" />
+            <line x1={it.x - 6} y1={base - eh} x2={it.x + 48} y2={base - eh} stroke={SOFT_D} strokeWidth="1" strokeDasharray="4 3" />
+            <text x={it.x + 21} y={base - h - 7} textAnchor="middle" style={numD} fontSize="16">
+              {it.t}
+            </text>
+            <text x={it.x + 21} y={base + 19} textAnchor="middle" style={numSoftD} fontSize="13.5">
+              r = {it.r}
+            </text>
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+/* 卡文迪什 · 示零法的逻辑：偏一点，内球就该带电；实测不带电 */
+export function ZeroFig() {
+  return (
+    <svg viewBox="0 0 360 146" className="cx-fig cx-fig--zero" aria-hidden="true">
+      {/* 左：若正好平方反比 */}
+      <rect x="8" y="10" width="160" height="102" rx="5" fill="rgba(214,182,118,0.08)" stroke={SOFT_D} strokeWidth="1" />
+      <text x="88" y="34" textAnchor="middle" style={numD} fontSize="14.5">
+        若 n = 2
+      </text>
+      <text x="88" y="60" textAnchor="middle" style={txtD} fontSize="13">
+        壳内各方向的力两两抵消
+      </text>
+      <line x1="88" y1="68" x2="88" y2="80" stroke={SOFT_D} strokeWidth="1" />
+      <path d="M 88 84 l -4 -7 h 8 Z" fill={SOFT_D} />
+      <text x="88" y="101" textAnchor="middle" style={txtD} fontSize="13.5">
+        内球不带电
+      </text>
+      {/* 右：若偏离平方反比 */}
+      <rect x="192" y="10" width="160" height="102" rx="5" fill="rgba(9,21,36,0.5)" stroke={SOFT_D} strokeWidth="1" strokeDasharray="4 3" />
+      <text x="272" y="34" textAnchor="middle" style={numD} fontSize="14.5">
+        若 n = 2 + δ
+      </text>
+      <text x="272" y="60" textAnchor="middle" style={txtD} fontSize="13">
+        抵消不再完全
+      </text>
+      <line x1="272" y1="68" x2="272" y2="80" stroke={SOFT_D} strokeWidth="1" />
+      <path d="M 272 84 l -4 -7 h 8 Z" fill={SOFT_D} />
+      <text x="272" y="101" textAnchor="middle" style={txtD} fontSize="13.5">
+        内球会带一点电
+      </text>
+      {/* 实测 */}
+      <text x="180" y="136" textAnchor="middle" style={numD} fontSize="14">
+        实测：内球每次都不带电　⇒　|δ| ≤ 0.02
+      </text>
+    </svg>
+  )
+}

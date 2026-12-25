@@ -17,7 +17,7 @@ import {
 import { isVideoUrl, slotUrl } from './media'
 import { SCENES } from './scenes'
 import { StageCanvas } from './StageCanvas'
-import { CardFig, ChartLoglog, TorsionBars } from './figs'
+import { CardFig, ChartLoglog, ExponentFig, PendulumBars, TorsionBars, ZeroFig } from './figs'
 import './story.css'
 
 /* ── 行内小格式：**粗体** 与 `公式` ─────── */
@@ -289,26 +289,29 @@ function SheetPage({ page, onCard }: { page: SheetPage; onCard: (id: string) => 
     // 豆包草稿纸/旧书画面：文字直接写在画面里的纸上
     return (
       <div className={`cx-page cx-sheetpage cx-sheetpage--img cx-sheetpage--${page.variant || 'paper'}`}>
-        <img className="cx-sheet-bgimg" src={bg} alt="" />
-        <div className="cx-sheet-blend" />
+        <div className="cx-sheet-fit">
+          <img className="cx-sheet-bgimg" src={bg} alt="" />
+          <div className="cx-sheet-blend" />
+          <div className="cx-sheet-light" />
+          <article className={`cx-sheet-write cx-sheet-write--${page.variant || 'paper'}`}>
+            {page.formula ? <div className="cx-sheet-formula">{page.formula}</div> : null}
+            {page.lead ? <p className="cx-sheet-lead">{rich(page.lead)}</p> : null}
+            <div className="cx-sheet-body">
+              {page.body.map((t, k) => (
+                <p key={k}>{rich(t)}</p>
+              ))}
+            </div>
+            {page.closing ? <p className="cx-sheet-closing">{rich(page.closing)}</p> : null}
+            {page.note ? <p className="cx-sheet-note">{rich(page.note)}</p> : null}
+            {tools}
+          </article>
+        </div>
         <header className="cx-sheet-top">
           <div className="cx-avatar cx-sheet-avatar">
             <Portrait id={p.id} />
           </div>
           <div className="cx-sheet-kicker">{page.kicker}</div>
         </header>
-        <article className={`cx-sheet-write cx-sheet-write--${page.variant || 'paper'}`}>
-          {page.formula ? <div className="cx-sheet-formula">{page.formula}</div> : null}
-          {page.lead ? <p className="cx-sheet-lead">{rich(page.lead)}</p> : null}
-          <div className="cx-sheet-body">
-            {page.body.map((t, k) => (
-              <p key={k}>{rich(t)}</p>
-            ))}
-          </div>
-          {page.closing ? <p className="cx-sheet-closing">{rich(page.closing)}</p> : null}
-          {page.note ? <p className="cx-sheet-note">{rich(page.note)}</p> : null}
-          {tools}
-        </article>
       </div>
     )
   }
@@ -400,7 +403,7 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
           <div className="cx-kicker">{page.kicker}</div>
           {page.question ? (
             <div className="cx-question">
-              <b>{page.questionLabel || '要弄清'}</b>
+              {page.questionLabel !== '' ? <b>{page.questionLabel || '要弄清'}</b> : null}
               <span>{page.question}</span>
             </div>
           ) : null}
@@ -438,6 +441,24 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
           <figure className="cx-chartfig cx-chartfig--bars">
             <TorsionBars />
             <figcaption>三根柱：距离每减半，相对力变成 4 倍</figcaption>
+          </figure>
+        ) : null}
+        {page.chart2 === 'exponent' ? (
+          <figure className="cx-chartfig cx-chartfig--exp">
+            <ExponentFig />
+            <figcaption>斥力实测 2.06（偏大）；吸力据说是另一个指数（偏小）——取平均才凑出 2</figcaption>
+          </figure>
+        ) : null}
+        {page.chart2 === 'pendulum' ? (
+          <figure className="cx-chartfig cx-chartfig--pend">
+            <PendulumBars />
+            <figcaption>柱：实测周期（化成 r = 3 起）；虚线：若 T ∝ r 应有的高度</figcaption>
+          </figure>
+        ) : null}
+        {page.chart2 === 'zero' ? (
+          <figure className="cx-chartfig cx-chartfig--zero">
+            <ZeroFig />
+            <figcaption>示零法：偏一点，内球就该带电；实测不带电，把偏差卡在 0.02 以内</figcaption>
           </figure>
         ) : null}
         {page.analysis && page.analysis.length > 0 ? (
