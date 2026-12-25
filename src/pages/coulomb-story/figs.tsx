@@ -292,6 +292,39 @@ function FigD5() {
   )
 }
 
+
+/* 扭秤记录：三根柱，相对力 1 : 4 : 16，对照距离 36 : 18 : 8.5 */
+export function TorsionBars() {
+  const base = 108
+  const items = [
+    { r: '36', f: 1, h: 8, x: 64 },
+    { r: '18', f: 4, h: 30, x: 160 },
+    { r: '8.5', f: 16, h: 80, x: 256 },
+  ]
+  return (
+    <svg viewBox="0 0 360 134" className="cx-fig cx-fig--bars" aria-hidden="true">
+      <line x1="34" y1={base} x2="330" y2={base} stroke={INK} strokeWidth="1" />
+      {items.map((it) => (
+        <g key={it.r}>
+          <rect x={it.x} y={base - it.h} width="46" height={it.h} fill="rgba(214,182,118,0.22)" stroke={INK} strokeWidth="1.1" />
+          <text x={it.x + 23} y={base - it.h - 8} textAnchor="middle" style={num} fontSize="17" fill={INK}>
+            {it.f}
+          </text>
+          <text x={it.x + 23} y={base + 19} textAnchor="middle" style={num} fontSize="14.5" fill={SOFT}>
+            r = {it.r}
+          </text>
+        </g>
+      ))}
+      <text x={34} y="19" style={txt} fontSize="13.5" fill={SOFT}>
+        相对力 F（拧回角 θ ÷ 36）
+      </text>
+      <text x={326} y={base + 36} textAnchor="end" style={txt} fontSize="13" fill={SOFT}>
+        距离减半，力 ×4
+      </text>
+    </svg>
+  )
+}
+
 export function CardFig({ id }: { id: string }) {
   if (id === 'D1') return <FigD1 />
   if (id === 'D2') return <FigD2 />

@@ -17,7 +17,7 @@ import {
 import { isVideoUrl, slotUrl } from './media'
 import { SCENES } from './scenes'
 import { StageCanvas } from './StageCanvas'
-import { CardFig, ChartLoglog } from './figs'
+import { CardFig, ChartLoglog, TorsionBars } from './figs'
 import './story.css'
 
 /* ── 行内小格式：**粗体** 与 `公式` ─────── */
@@ -352,7 +352,7 @@ function PersonPage({ id }: { id: string }) {
   return (
     <div className="cx-page cx-person">
       <div className="cx-person-bg" />
-      <div className="cx-person-portrait">
+      <div className="cx-person-figure">
         <Portrait id={p.id} caption />
       </div>
       <div className="cx-person-info">
@@ -400,7 +400,7 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
           <div className="cx-kicker">{page.kicker}</div>
           {page.question ? (
             <div className="cx-question">
-              <b>要弄清</b>
+              <b>{page.questionLabel || '要弄清'}</b>
               <span>{page.question}</span>
             </div>
           ) : null}
@@ -408,6 +408,12 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
       </header>
 
       <div className="cx-copy">
+        {page.apparatus ? (
+          <div className="cx-apparatus">
+            <b>器材</b>
+            <span>{page.apparatus}</span>
+          </div>
+        ) : null}
         {page.lead ? <p className="cx-lead">{rich(page.lead)}</p> : null}
         {page.leadFormula ? <div className="cx-leadformula">{rich(page.leadFormula)}</div> : null}
         {page.formula ? <div className="cx-formula">{page.formula}</div> : null}
@@ -421,11 +427,23 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
             ))}
           </ol>
         ) : null}
+        {page.why ? (
+          <p className="cx-why">
+            <b>为什么这样做</b>
+            {rich(page.why)}
+          </p>
+        ) : null}
         {page.table ? <Ledger tab={page.table} /> : null}
         {page.chart === 'robison' ? (
           <figure className="cx-chartfig">
             <ChartLoglog />
             <figcaption>双对数图（示意）：点落在直线上，斜率 = −n；虚线为 −2</figcaption>
+          </figure>
+        ) : null}
+        {page.chart === 'torsion' ? (
+          <figure className="cx-chartfig cx-chartfig--bars">
+            <TorsionBars />
+            <figcaption>三根柱：距离每减半，相对力变成 4 倍</figcaption>
           </figure>
         ) : null}
         {page.body && page.body.length > 0 ? (

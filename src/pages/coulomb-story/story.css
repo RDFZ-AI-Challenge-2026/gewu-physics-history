@@ -2451,3 +2451,312 @@
     white-space: normal;
   }
 }
+
+/* ═════════════════════════════════════════
+ * 第四轮：实验页要素（器材 / 为什么 / 居中）、人物页抠像融合、稿纸淡光
+ * ═════════════════════════════════════════ */
+
+/* ── 实验页正文：左栏垂直居中，不再永远沉在左下角 ── */
+@media (min-width: 761px) {
+  .cx-copy {
+    top: clamp(148px, 18vh, 176px);
+    bottom: clamp(62px, 8.4vh, 82px);
+    left: clamp(24px, 4vw, 64px);
+    width: min(432px, 34vw);
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(214, 182, 118, 0.28) transparent;
+  }
+  .cx-copy::before,
+  .cx-copy::after {
+    content: '';
+    flex: 1 0 4px;
+  }
+}
+
+/* 器材一行 */
+.cx-apparatus {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 12px;
+  padding: 7px 11px 8px;
+  border-left: 2px solid rgba(214, 182, 118, 0.5);
+  border-radius: 0 4px 4px 0;
+  background: rgba(9, 21, 36, 0.52);
+  font-size: clamp(12.5px, 0.9vw, 13.5px);
+  line-height: 1.75;
+  letter-spacing: 0.015em;
+  color: rgba(236, 229, 214, 0.78);
+}
+.cx-apparatus b {
+  flex: none;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: #c9a45c;
+  padding-top: 3px;
+}
+
+/* 为什么这样做 */
+.cx-why {
+  margin: 10px 0 12px;
+  padding: 0 0 0 12px;
+  border-left: 1px dashed rgba(214, 182, 118, 0.38);
+  font-size: clamp(13px, 0.96vw, 14.4px);
+  line-height: 1.88;
+  letter-spacing: 0.012em;
+  color: rgba(236, 229, 214, 0.82);
+}
+.cx-why b {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 6px;
+  border: 1px solid rgba(214, 182, 118, 0.36);
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: #d6b676;
+  vertical-align: 1px;
+}
+
+/* 扭秤柱状小图 */
+.cx-chartfig--bars svg {
+  width: 82%;
+}
+.cx-chartfig--bars {
+  margin: 2px 0 8px;
+}
+
+/* ── 人物页：去掉左侧矩形照片块，画像羽化融进深蓝底，字写在蓝底上 ── */
+.cx-person {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.cx-person-bg {
+  background:
+    radial-gradient(64% 76% at 74% 44%, #1c334e 0%, #10243a 42%, #07121f 86%),
+    #07121f;
+}
+.cx-person-bg::after {
+  background:
+    radial-gradient(44% 40% at 72% 42%, rgba(214, 182, 118, 0.09), transparent 72%),
+    linear-gradient(to right, rgba(7, 18, 31, 0.55) 0%, rgba(7, 18, 31, 0) 46%),
+    linear-gradient(to bottom, rgba(7, 18, 31, 0.4) 0%, rgba(7, 18, 31, 0) 24%, rgba(7, 18, 31, 0.55) 100%);
+}
+.cx-person-figure {
+  position: absolute;
+  right: clamp(6px, 3.6vw, 62px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(46vw, 600px);
+  aspect-ratio: 1 / 1;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cx-figure-in 1.3s cubic-bezier(0.16, 0.8, 0.3, 1) both;
+}
+@keyframes cx-figure-in {
+  from { opacity: 0; transform: translateY(-50%) scale(0.975); }
+  to { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+.cx-person-figure::before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(214, 182, 118, 0.10), transparent 72%);
+  filter: blur(14px);
+}
+.cx-person-figure::after {
+  display: none;
+}
+.cx-person-figure .cx-portrait {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: saturate(0.86) contrast(1.04) brightness(0.94);
+  -webkit-mask-image: radial-gradient(closest-side at 50% 45%, #000 38%, rgba(0, 0, 0, 0.86) 62%, rgba(0, 0, 0, 0.32) 82%, transparent 98%);
+  mask-image: radial-gradient(closest-side at 50% 45%, #000 38%, rgba(0, 0, 0, 0.86) 62%, rgba(0, 0, 0, 0.32) 82%, transparent 98%);
+}
+.cx-person-figure .cx-portrait--ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: transparent;
+  color: rgba(214, 182, 118, 0.42);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.cx-person-figure .cx-portrait-cap {
+  display: none;
+}
+.cx-person-info {
+  position: relative;
+  z-index: 4;
+  flex: 0 1 auto;
+  width: min(56%, 680px);
+  max-width: 680px;
+  min-width: 0;
+  margin-left: clamp(28px, 6vw, 104px);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cx-person-info .cx-kicker {
+  color: #c9a45c;
+}
+.cx-person-name {
+  font-size: clamp(30px, 3.3vw, 48px);
+}
+.cx-person-name--long {
+  font-size: clamp(23px, 2.5vw, 38px);
+}
+.cx-person-items li {
+  font-size: clamp(14px, 1.08vw, 16.5px);
+}
+
+/* 手机：人像在上居中、羽化融底，文字在下 */
+@media (max-width: 760px) {
+  .cx-person {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 14px 0 84px;
+  }
+  .cx-person-bg {
+    background: radial-gradient(76% 46% at 50% 27%, #1c334e 0%, #10243a 46%, #07121f 92%);
+  }
+  .cx-person-figure {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: min(78vw, 330px);
+    margin-top: 8px;
+    flex: none;
+    animation: cx-rise 1s cubic-bezier(0.16, 0.8, 0.3, 1) both;
+  }
+  .cx-person-info {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    margin: 4px 0 0;
+    padding: 0 22px;
+    overflow: visible;
+    justify-content: flex-start;
+  }
+}
+
+/* ── 稿纸页：去掉硬边文字框，改为贴在纸面的一团柔光 ── */
+.cx-sheet-write {
+  color: #1b1107;
+  text-shadow: 0 1px 0 rgba(255, 248, 232, 0.32);
+}
+.cx-sheet-write::before {
+  inset: -9px -13px;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background:
+    radial-gradient(120% 100% at 12% 0%, rgba(255, 248, 231, 0.55), rgba(255, 248, 231, 0) 52%),
+    linear-gradient(176deg, rgba(240, 226, 198, 0.94) 0%, rgba(230, 210, 176, 0.94) 54%, rgba(220, 197, 158, 0.93) 100%);
+  clip-path: polygon(
+    1% 4%, 9% 1%, 21% 3%, 34% 1%, 47% 3%, 61% 1%, 74% 3%, 87% 1%, 99% 3%,
+    98% 16%, 100% 31%, 98% 47%, 99% 63%, 100% 78%, 98% 97%, 86% 96%, 72% 99%,
+    57% 97%, 43% 99%, 29% 97%, 15% 99%, 2% 96%, 3% 81%, 1% 66%, 3% 50%,
+    1% 34%, 3% 19%
+  );
+}
+.cx-sheet-write--book {
+  left: 12.5%;
+  top: 29%;
+  width: 37.5%;
+  transform: rotate(-5deg);
+}
+.cx-sheet-write--paper {
+  left: 20.5%;
+  top: 42%;
+  width: 35.5%;
+  transform: rotate(-5.6deg);
+}
+.cx-sheet-write .cx-sheet-body {
+  font-weight: 700;
+  -webkit-text-stroke: 0.32px currentColor;
+}
+.cx-sheet-write .cx-sheet-lead {
+  -webkit-text-stroke: 0.3px currentColor;
+}
+.cx-sheet-write .cx-sheet-formula {
+  color: #3f2409;
+  font-weight: 700;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+/* 局限块收紧一点，罗比逊记录页刚好一屏 */
+.cx-caveat {
+  margin-top: 10px;
+  padding: 8px 12px 9px;
+  font-size: clamp(12.5px, 0.92vw, 13.6px);
+  line-height: 1.78;
+}
+
+
+/* 双对数图略收一点，给罗比逊记录页留足一屏 */
+.cx-chartfig:not(.cx-chartfig--bars) svg {
+  width: 78%;
+}
+
+/* 手机端稿纸页：让撕边纸条居中、位置不被桌面百分比带偏 */
+@media (max-width: 760px) {
+  .cx-sheetpage--img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+  }
+  .cx-sheet-write {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: calc(100vw - 46px);
+    max-height: none;
+    overflow: visible;
+    margin: 54px 0 0;
+    padding: 20px 18px 22px;
+    transform: none;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .cx-sheet-write--book,
+  .cx-sheet-write--paper {
+    left: auto;
+    top: auto;
+    width: calc(100vw - 46px);
+    transform: none;
+  }
+  .cx-sheet-write::before {
+    display: block;
+    inset: -2px;
+    border-radius: 0;
+  }
+}
