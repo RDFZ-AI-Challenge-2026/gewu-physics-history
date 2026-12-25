@@ -54,3 +54,58 @@ strong {
            transition hover:opacity-90;
   }
 }
+
+/* ── 深蓝版外壳（首页「声光电热力」与板块页） ───────────
+ * 与库仑定律正片同一套色调：藏青底 + 象牙白字 + 黄铜金线。
+ * 只作用于 .gw-shell 内部，不碰旧关卡自己的样式。
+ */
+.gw-shell {
+  --gw-bg: #07121f;
+  --gw-ink: #ece5d6;
+  --gw-sub: rgba(236, 229, 214, 0.58);
+  --gw-line: rgba(214, 182, 118, 0.18);
+  --gw-accent: #d6b676;
+  --gw-accent-weak: rgba(214, 182, 118, 0.1);
+  color: var(--gw-ink);
+  background:
+    radial-gradient(70% 55% at 50% 0%, #172c47 0%, #0d1d31 48%, #07121f 100%);
+  background-attachment: fixed;
+}
+.gw-shell header {
+  background: rgba(7, 18, 31, 0.42);
+}
+.gw-shell main h1 {
+  letter-spacing: 0.06em;
+  color: #f5efe2;
+  -webkit-text-stroke: 0.35px currentColor;
+}
+.gw-shell .gw-card {
+  background: linear-gradient(160deg, rgba(18, 36, 58, 0.82) 0%, rgba(10, 22, 38, 0.86) 100%);
+  border-color: rgba(214, 182, 118, 0.16);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.26);
+  color: var(--gw-ink);
+}
+.gw-shell .gw-card:hover {
+  border-color: rgba(214, 182, 118, 0.52);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(214, 182, 118, 0.14) inset;
+}
+.gw-shell .gw-card:focus-visible {
+  outline: 2px solid rgba(214, 182, 118, 0.7);
+  outline-offset: 2px;
+}
+.gw-shell .gw-board--empty {
+  background: rgba(11, 24, 40, 0.5);
+  border-style: dashed;
+}
+.gw-shell .gw-board--empty .text-ink {
+  color: rgba(236, 229, 214, 0.72);
+}
+.gw-shell .gw-btn {
+  background: rgba(214, 182, 118, 0.08);
+  border-color: rgba(214, 182, 118, 0.4);
+  color: #f0dfb6;
+}
+.gw-shell .gw-btn:hover {
+  border-color: #e8cd92;
+  color: #fff3d6;
+}

@@ -238,11 +238,66 @@ function FigD4() {
   )
 }
 
+
+/* D5 · 电摆：把重力换成电吸力，两个摆对照 */
+function FigD5() {
+  return (
+    <svg viewBox="0 0 380 170" className="cx-fig" aria-hidden="true">
+      {/* 左：地面单摆 */}
+      <line x1="26" y1="18" x2="154" y2="18" stroke={INK} strokeWidth="1.6" />
+      <line x1="90" y1="18" x2="90" y2="80" stroke={INK} strokeWidth="1" />
+      <circle cx="90" cy="86" r="8" fill={WASH} stroke={INK} strokeWidth="1.4" />
+      <path d="M 70 86 A 20 20 0 0 0 110 86" fill="none" stroke={SOFT} strokeWidth="0.8" strokeDasharray="2 2" />
+      <line x1="90" y1="86" x2="90" y2="112" stroke={SOFT} strokeWidth="0.9" />
+      <path d="M 86 108 l 4 7 l 4 -7" fill="none" stroke={SOFT} strokeWidth="0.9" />
+      <text x={104} y={112} style={num} fontSize="11.5" fill={SOFT}>
+        g = GM / R²
+      </text>
+      <text x={90} y={34} textAnchor="middle" style={txt} fontSize="11.5" fill={SOFT}>
+        地面单摆
+      </text>
+      <text x={90} y={140} textAnchor="middle" style={num} fontSize="13">
+        T = 2π√(L/g) ∝ R
+      </text>
+      <text x={90} y={158} textAnchor="middle" style={txt} fontSize="11" fill={SOFT}>
+        摆长 L、引力源固定
+      </text>
+
+      {/* 右：电摆 */}
+      <line x1="214" y1="18" x2="354" y2="18" stroke={INK} strokeWidth="1.6" />
+      <line x1="252" y1="18" x2="252" y2="80" stroke={INK} strokeWidth="1" />
+      <circle cx="252" cy="86" r="8" fill={WASH} stroke={INK} strokeWidth="1.4" />
+      <text x={238} y={106} style={num} fontSize="11" fill={SOFT}>
+        q
+      </text>
+      {/* 固定异号球 */}
+      <circle cx="330" cy="88" r="11" fill={WASH} stroke={INK} strokeWidth="1.5" />
+      <text x={330} y={92} textAnchor="middle" style={num} fontSize="12">
+        −Q
+      </text>
+      <line x1="278" y1="86" x2="316" y2="87" stroke={INK} strokeWidth="1" strokeDasharray="3 2" />
+      <text x={296} y={78} textAnchor="middle" style={num} fontSize="11.5" fontStyle="italic">
+        r
+      </text>
+      <text x={284} y={34} textAnchor="middle" style={txt} fontSize="11.5" fill={SOFT}>
+        电摆（细线吊带电小球）
+      </text>
+      <text x={284} y={140} textAnchor="middle" style={num} fontSize="13">
+        T = 2π√(L/a)，a = F/m
+      </text>
+      <text x={284} y={158} textAnchor="middle" style={num} fontSize="12.5">
+        F ∝ 1/r²  ⇒  T ∝ r
+      </text>
+    </svg>
+  )
+}
+
 export function CardFig({ id }: { id: string }) {
   if (id === 'D1') return <FigD1 />
   if (id === 'D2') return <FigD2 />
   if (id === 'D3') return <FigD3 />
   if (id === 'D4') return <FigD4 />
+  if (id === 'D5') return <FigD5 />
   return null
 }
 

@@ -14,7 +14,7 @@ interface ShellProps {
  */
 export function Shell({ title, lead, back, children }: ShellProps) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="gw-shell flex min-h-screen flex-col">
       <header className="border-b border-line">
         <div className="gw-wrap flex h-14 items-center justify-between">
           <a href={back?.href ?? './index.html'} className="flex items-baseline gap-2 no-underline">
@@ -31,7 +31,7 @@ export function Shell({ title, lead, back, children }: ShellProps) {
 
       <main className="gw-wrap flex-1 py-12">
         <h1 className="font-serif text-[28px] font-semibold leading-snug text-ink">{title}</h1>
-        {lead && <p className="mt-3 text-[15px] text-sub">{lead}</p>}
+        {lead && <p className="mt-3 text-[15px] leading-relaxed text-sub">{lead}</p>}
         <div className="mt-8">{children}</div>
       </main>
 

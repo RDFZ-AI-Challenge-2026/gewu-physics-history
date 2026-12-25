@@ -34,8 +34,8 @@ export function Home() {
             <a
               key={b.key}
               href={`./chapters/index.html?b=${b.key}`}
-              className={`gw-card flex flex-col justify-between no-underline transition hover:border-accent ${
-                count ? '' : 'bg-[#fafafa]'
+              className={`gw-card gw-board flex flex-col justify-between no-underline transition hover:border-accent ${
+                count ? '' : 'gw-board--empty'
               }`}
             >
               <div>
@@ -54,9 +54,10 @@ export function Home() {
         })}
       </div>
 
-      <div className="mt-8 rounded-xl border border-line bg-white p-5 text-[13px] leading-relaxed text-sub">
+      <div className="gw-card mt-8 text-[13px] leading-relaxed text-sub">
         <div className="mb-2 font-medium text-ink">关于这一版</div>
         <p>电与力的关卡已经能玩；声、光、热还在筹备，进去只看到规划。</p>
+        <p className="mt-1">电学 04 新增了「库仑定律」新版：一条问题线追到底，人物、画面与推导卡。</p>
         <p className="mt-1">模型点评：{backend}</p>
         <p className="mt-1">进度：{purged}。闯关记录保存在你自己的浏览器里，不会被清掉。</p>
       </div>

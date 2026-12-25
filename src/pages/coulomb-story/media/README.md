@@ -14,3 +14,20 @@
 | `p-newton.jpg` `p-aepinus.jpg` `p-bernoulli.jpg` `p-franklin.jpg` `p-priestley.jpg` `p-robison.jpg` `p-cavendish.jpg` `p-coulomb.jpg` `p-poisson.jpg` `p-green.jpg` `p-gauss.jpg` | 人物页大肖像、阐述页左上小头像、尾声人物志 |
 
 没有文件时：场景页走程序画面，肖像显示占位框（“画像待补”）。
+
+
+## 已就位（2026-12-25）
+
+- 肖像 11 张：`p-newton.jpg` … `p-gauss.jpg`（720×720，已压）
+- 场景 4 张：`s-cover.jpg`（封面）、`s-aepinus.jpg`（1759 书页）、`s-paper.jpg`（1760 / 论文背后 稿纸）、`s-summary.jpg`（总结底图）
+
+## 待豆包出图（现象引入 4 张）
+
+| 文件名 | 内容 |
+|---|---|
+| `s-daily-1.jpg`（或 `v-daily-1.mp4`） | 梳头，头发被吸得飘起来 |
+| `s-daily-2.jpg`（或 `v-daily-2.mp4`） | 脱毛衣，噼啪冒出小火花 |
+| `s-daily-3.jpg`（或 `v-daily-3.mp4`） | 气球吸起碎纸屑 |
+| `s-daily-4.jpg`（或 `v-daily-4.mp4`） | 碰金属门把，被电一下 |
+
+四张同时放齐才会替换程序小动画；视频优先于同名静帧。提示词见 `output/格物-库仑定律-豆包素材提示词.md` 第五节。

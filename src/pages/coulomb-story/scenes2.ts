@@ -410,6 +410,187 @@ export const pendulumScene: SceneDef = {
   },
 }
 
+
+/* ────────────────────────────────────────
+ * 扭秤量不了吸力：异号两球一靠近就吸到一起，横杆晃个不停
+ * ──────────────────────────────────────── */
+export const torsionFailScene: SceneDef = {
+  frame: { x: 780, y: 130, w: 560, h: 650 },
+  duration: 9.4,
+  draw(ctx, t, o) {
+    sceneBg(ctx, 1005, 450)
+    dust(ctx, t, 53, { x: 760, y: 110, w: 620, h: 690 })
+    fadeIn(ctx, t)
+
+    const cx = 990
+    const pivotY = 454
+    const jarTop = 252
+    const jarBot = 668
+    const jarW = 172
+
+    // 底座
+    const bg = ctx.createLinearGradient(0, jarBot, 0, jarBot + 64)
+    bg.addColorStop(0, '#5d4720')
+    bg.addColorStop(1, '#241a0b')
+    ctx.fillStyle = bg
+    ctx.beginPath()
+    ctx.ellipse(cx, jarBot + 14, 204, 38, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // 玻璃缸
+    const gg = ctx.createLinearGradient(cx - jarW, 0, cx + jarW, 0)
+    gg.addColorStop(0, 'rgba(130,175,225,0.08)')
+    gg.addColorStop(0.2, 'rgba(200,225,250,0.03)')
+    gg.addColorStop(0.55, 'rgba(180,212,248,0.05)')
+    gg.addColorStop(1, 'rgba(110,150,200,0.09)')
+    ctx.fillStyle = gg
+    ctx.beginPath()
+    ctx.rect(cx - jarW, jarTop, jarW * 2, jarBot - jarTop)
+    ctx.ellipse(cx, jarBot, jarW, 30, 0, 0, Math.PI, false)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.ellipse(cx, jarTop, jarW, 24, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(180,214,250,0.18)'
+    ctx.lineWidth = 1.3
+    ctx.beginPath()
+    ctx.moveTo(cx - jarW, jarTop)
+    ctx.lineTo(cx - jarW, jarBot)
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.moveTo(cx + jarW, jarTop)
+    ctx.lineTo(cx + jarW, jarBot)
+    ctx.stroke()
+
+    // 盖与顶钮
+    const lid = ctx.createLinearGradient(0, jarTop - 40, 0, jarTop + 14)
+    lid.addColorStop(0, '#3e2e13')
+    lid.addColorStop(0.42, '#8b6c35')
+    lid.addColorStop(0.62, '#b08d4d')
+    lid.addColorStop(1, '#3e2e13')
+    ctx.fillStyle = lid
+    ctx.beginPath()
+    ctx.ellipse(cx, jarTop - 8, jarW + 8, 28, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = 'rgba(20,13,5,0.62)'
+    ctx.beginPath()
+    ctx.ellipse(cx, jarTop + 2, jarW + 4, 20, 0, 0, Math.PI * 2)
+    ctx.fill()
+    const kg = ctx.createLinearGradient(cx - 28, 0, cx + 28, 0)
+    kg.addColorStop(0, '#6c5425')
+    kg.addColorStop(0.5, '#c9a45c')
+    kg.addColorStop(1, '#6c5425')
+    ctx.fillStyle = kg
+    ctx.beginPath()
+    ctx.roundRect(cx - 26, jarTop - 48, 52, 16, 6)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.ellipse(cx, jarTop - 50, 18, 9, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // 银丝
+    ctx.strokeStyle = 'rgba(236,229,214,0.42)'
+    ctx.lineWidth = 1.1
+    ctx.beginPath()
+    ctx.moveTo(cx, jarTop + 2)
+    ctx.lineTo(cx, pivotY)
+    ctx.stroke()
+
+    // 时间：固定球从右滑入；接触后被吸住，横杆晃个不停
+    const ap = easeOut(clamp((t - 0.9) / 2.4))
+    const hit = 3.15
+    const after = Math.max(0, t - hit)
+    const jitter = after > 0 ? 0.055 * Math.exp(-after * 0.55) * Math.sin(after * 16) : 0
+    const pull = 0.14 * easeOut(clamp((t - 1.6) / 1.5))
+    const th = pull + jitter
+
+    const L = 112
+    const ax = cx + Math.cos(th) * L
+    const ay = pivotY + Math.sin(th) * L
+    const gap = 30
+    const farX = 1348
+    const bx = lerp(farX, ax + gap, ap)
+    const by = ay
+
+    // 横杆与配重
+    ctx.save()
+    ctx.translate(cx, pivotY)
+    ctx.rotate(th)
+    ctx.strokeStyle = '#c9a45c'
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.moveTo(-74, 0)
+    ctx.lineTo(L, 0)
+    ctx.stroke()
+    ctx.fillStyle = '#b08d4d'
+    ctx.beginPath()
+    ctx.arc(-74, 0, 7, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+    ctx.fillStyle = 'rgba(201,164,92,0.85)'
+    ctx.beginPath()
+    ctx.arc(cx, pivotY, 6, 0, Math.PI * 2)
+    ctx.fill()
+
+    // 固定球 B 的玻璃托杆
+    ctx.strokeStyle = 'rgba(160,196,230,0.3)'
+    ctx.lineWidth = 4
+    ctx.beginPath()
+    ctx.moveTo(bx + 12, by)
+    ctx.lineTo(1400, by)
+    ctx.stroke()
+
+    // 异号固定球 B
+    ball(ctx, bx, by, 15, true)
+    glow(ctx, bx, by, 0.5, 42, [255, 180, 130])
+    ctx.fillStyle = 'rgba(36,18,4,0.85)'
+    ctx.font = '700 15px Georgia, serif'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText('−', bx, by - 1)
+
+    // 横杆上的球 A
+    ball(ctx, ax, ay, 15, true)
+    glow(ctx, ax, ay, 0.7)
+    ctx.fillStyle = 'rgba(36,18,4,0.85)'
+    ctx.font = '700 15px Georgia, serif'
+    ctx.fillText('+', ax, ay - 1)
+
+    // 接触火花
+    if (after > 0) {
+      const sA = (1 - clamp(after / 0.5)) * 0.9 + 0.14 * Math.exp(-after * 1.4)
+      spark(ctx, (ax + bx) / 2, ay, 13, sA, t, 4)
+    }
+
+    // 玻璃反光
+    ctx.strokeStyle = 'rgba(200,224,250,0.12)'
+    ctx.lineWidth = 6
+    ctx.beginPath()
+    ctx.moveTo(cx - jarW + 22, jarTop + 36)
+    ctx.lineTo(cx - jarW + 22, jarBot - 30)
+    ctx.stroke()
+
+    if (o.labels) {
+      label(ctx, '银丝', 884, 340, { align: 'right', alpha: 0.62, size: 12.5 })
+      hairline(ctx, 892, 344, cx - 4, 360, 0.3)
+      label(ctx, '横杆', 878, 520, { align: 'right', alpha: 0.62, size: 12.5 })
+      hairline(ctx, 886, 514, cx - 46, 478, 0.3)
+      label(ctx, '异号小球：越靠越吸', 1200, 566, { align: 'left', alpha: 0.66, size: 12.5 })
+      hairline(ctx, 1196, 560, 1156, 488, 0.3)
+      const la2 = clamp((after - 0.15) / 0.7)
+      if (la2 > 0.01) {
+        ctx.save()
+        ctx.globalAlpha = la2
+        label(ctx, '吸到一起，扭秤晃个不停', 990, 752, { align: 'center', alpha: 0.78, size: 13.5 })
+        ctx.restore()
+      }
+    }
+
+    vignette(ctx, 1000, 450, 0.66)
+    grain(ctx, 0.45)
+  },
+}
+
 function rgbaIvory(a: number) {
   return `rgba(236,229,214,${a})`
 }

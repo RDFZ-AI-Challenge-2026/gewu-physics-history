@@ -28,7 +28,7 @@ export function Chapters() {
                 <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-sub">
                   <span>{c.code}</span>
                   {c.note && (
-                    <span className="rounded-full bg-[#f4f4f5] px-2 py-0.5 text-[10px] normal-case tracking-normal">
+                    <span className="rounded-full border border-line px-2 py-0.5 text-[10px] normal-case tracking-normal text-accent">
                       {c.note}
                     </span>
                   )}
@@ -62,7 +62,7 @@ export function Chapters() {
               href={'./index.html?b=' + b.key}
               className={`rounded-full border px-3 py-1.5 text-[13px] no-underline transition ${
                 b.key === board.key
-                  ? 'border-accent bg-[#eef1fd] text-accent'
+                  ? 'border-accent bg-accent-weak text-accent'
                   : 'border-line text-ink hover:border-accent hover:text-accent'
               }`}
             >

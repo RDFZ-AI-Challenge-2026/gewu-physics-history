@@ -2022,3 +2022,432 @@
     line-height: 1.85;
   }
 }
+
+/* ═════════════════════════════════════════
+ * 第三轮：豆包素材接入、稿纸叠字、日常页、局限框
+ * ═════════════════════════════════════════ */
+
+/* 封面实景图 */
+.cx-media--cover {
+  filter: saturate(0.94) contrast(1.02) brightness(0.96);
+  animation: cx-coverzoom 16s ease-out both;
+}
+@keyframes cx-coverzoom {
+  from { transform: scale(1.055); }
+  to { transform: scale(1.005); }
+}
+
+/* 肖像：与藏青底融合 */
+.cx-person-portrait .cx-portrait {
+  filter: saturate(0.88) contrast(1.03) brightness(0.94);
+}
+.cx-person-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(7, 18, 31, 0.28) 0%, rgba(7, 18, 31, 0) 22%, rgba(7, 18, 31, 0) 60%, rgba(7, 18, 31, 0.72) 100%),
+    linear-gradient(to bottom, rgba(7, 18, 31, 0.34) 0%, rgba(7, 18, 31, 0) 22%, rgba(7, 18, 31, 0) 76%, rgba(7, 18, 31, 0.62) 100%);
+}
+.cx-avatar .cx-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: saturate(0.9) contrast(1.02) brightness(0.98);
+}
+.cx-card-img .cx-portrait {
+  filter: sepia(0.12) saturate(0.92) contrast(1.0);
+}
+
+/* 总结页底图 */
+.cx-sum-backdrop {
+  overflow: hidden;
+}
+.cx-sum-bgimg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 56%;
+  opacity: 0.34;
+  filter: saturate(0.86) brightness(0.8);
+}
+.cx-sum-backdrop::after {
+  z-index: 1;
+  background:
+    linear-gradient(to right, rgba(7, 18, 31, 0.88) 0%, rgba(7, 18, 31, 0.72) 46%, rgba(7, 18, 31, 0.38) 100%),
+    linear-gradient(to bottom, rgba(7, 18, 31, 0.3), rgba(7, 18, 31, 0.78) 92%);
+}
+.cx-sum-wrap {
+  z-index: 2;
+}
+
+/* 局限 / 提醒块 */
+.cx-caveat {
+  margin: 14px 0 0;
+  padding: 11px 14px 12px;
+  border-left: 2px solid rgba(214, 182, 118, 0.58);
+  border-radius: 0 4px 4px 0;
+  background: rgba(10, 22, 37, 0.62);
+  font-size: clamp(13px, 0.98vw, 14.5px);
+  line-height: 1.86;
+  letter-spacing: 0.015em;
+  color: rgba(236, 229, 214, 0.8);
+  -webkit-text-stroke: 0.2px currentColor;
+}
+.cx-caveat b {
+  color: #f2dba6;
+  font-weight: 600;
+}
+
+/* ── 日常现象页（豆包四图） ───────────── */
+.cx-daily {
+  background: radial-gradient(120% 90% at 50% 18%, #172c47 0%, #0d1d31 46%, #07121f 100%);
+  overflow-y: auto;
+}
+.cx-daily-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 38% at 50% 62%, rgba(214, 182, 118, 0.08), transparent 72%),
+    radial-gradient(80% 60% at 50% 120%, rgba(5, 11, 19, 0.7), transparent 60%);
+}
+.cx-daily-in {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(56px, 10vh, 104px) clamp(22px, 4vw, 54px) clamp(84px, 11vh, 110px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cx-daily-lead {
+  margin: 14px 0 clamp(24px, 4.4vh, 44px);
+  font-size: clamp(21px, 2.1vw, 31px);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0.035em;
+  color: #f5eee0;
+  -webkit-text-stroke: 0.3px currentColor;
+}
+.cx-daily-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.75vw, 24px);
+}
+.cx-daily-tile {
+  margin: 0;
+  animation: cx-rise 0.9s cubic-bezier(0.16, 0.8, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.cx-daily-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid rgba(214, 182, 118, 0.3);
+  background: #0a1522;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(214, 182, 118, 0.05) inset;
+}
+.cx-daily-media img,
+.cx-daily-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.95) contrast(1.02);
+}
+.cx-daily-media img {
+  animation: cx-drift 10s ease-in-out infinite alternate;
+}
+@keyframes cx-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.07); }
+}
+.cx-daily-tile figcaption {
+  margin-top: 12px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(214, 182, 118, 0.5);
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.035em;
+  color: rgba(236, 229, 214, 0.74);
+  -webkit-text-stroke: 0.2px currentColor;
+}
+.cx-daily-line {
+  margin: clamp(26px, 4.6vh, 46px) 0 0;
+  font-size: clamp(15px, 1.12vw, 18px);
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  color: #ecd59f;
+  -webkit-text-stroke: 0.22px currentColor;
+}
+.cx-daily-fallback {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(214, 182, 118, 0.24);
+}
+
+/* ── 稿纸页（豆包图 + 字写在纸上） ─────── */
+.cx-sheetpage--img {
+  background: #07121f;
+  display: block;
+  overflow: hidden;
+}
+.cx-sheet-bgimg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: saturate(0.94) contrast(1.02) brightness(0.93);
+  animation: cx-sheetzoom 18s ease-out both;
+}
+@keyframes cx-sheetzoom {
+  from { transform: scale(1.045); }
+  to { transform: scale(1.005); }
+}
+.cx-sheet-blend {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(7, 18, 31, 0.5) 0%, rgba(7, 18, 31, 0) 14%),
+    linear-gradient(to left, rgba(7, 18, 31, 0.45) 0%, rgba(7, 18, 31, 0) 16%),
+    linear-gradient(to bottom, rgba(7, 18, 31, 0.4) 0%, rgba(7, 18, 31, 0) 15%),
+    linear-gradient(to top, rgba(7, 18, 31, 0.5) 0%, rgba(7, 18, 31, 0) 18%);
+}
+.cx-sheet-top {
+  position: absolute;
+  top: clamp(16px, 3vh, 32px);
+  left: clamp(16px, 3.2vw, 44px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: cx-rise 0.9s cubic-bezier(0.16, 0.8, 0.3, 1) both;
+}
+.cx-sheet-top .cx-avatar {
+  width: 46px;
+  height: 46px;
+  border-color: rgba(214, 182, 118, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.cx-sheet-top .cx-sheet-kicker {
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: rgba(7, 18, 31, 0.6);
+  border: 1px solid rgba(214, 182, 118, 0.22);
+  color: #ebd49b;
+  backdrop-filter: blur(3px);
+}
+.cx-sheet-write {
+  position: absolute;
+  z-index: 5;
+  padding: clamp(6px, 1vh, 10px) clamp(8px, 1.2vw, 14px);
+  color: #20160b;
+  transform: rotate(-4deg);
+  transform-origin: 50% 50%;
+  text-shadow: 0 1px 0 rgba(255, 248, 232, 0.5), 0 0 6px rgba(255, 244, 222, 0.35);
+  animation: cx-rise 1s cubic-bezier(0.16, 0.8, 0.3, 1) 0.18s both;
+}
+.cx-sheet-write::before {
+  content: '';
+  position: absolute;
+  inset: -10px -16px;
+  z-index: -1;
+  border-radius: 8px;
+  background:
+    radial-gradient(90% 80% at 18% 0%, rgba(255, 248, 228, 0.5), rgba(255, 248, 228, 0) 58%),
+    linear-gradient(178deg, rgba(237, 221, 190, 0.94) 0%, rgba(229, 208, 172, 0.92) 58%, rgba(219, 194, 155, 0.9) 100%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
+  -webkit-mask-image: radial-gradient(ellipse 72% 74% at 50% 50%, #000 60%, rgba(0, 0, 0, 0.86) 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 74% at 50% 50%, #000 60%, rgba(0, 0, 0, 0.86) 82%, transparent 100%);
+}
+.cx-sheet-write--book {
+  left: 11.5%;
+  top: 30%;
+  width: 39%;
+}
+.cx-sheet-write--paper {
+  left: 19%;
+  top: 39%;
+  width: 37.5%;
+  transform: rotate(-5.2deg);
+}
+.cx-sheet-write .cx-sheet-formula {
+  margin: 0 0 6px;
+  padding: 0;
+  text-align: right;
+  font-size: clamp(24px, 2.3vw, 36px);
+  color: #5a3a19;
+  transform: rotate(-2deg);
+}
+.cx-sheet-write .cx-sheet-lead {
+  margin: 0 0 0.42em;
+  font-size: clamp(18px, 1.55vw, 24px);
+  line-height: 1.62;
+}
+.cx-sheet-write .cx-sheet-body {
+  font-size: clamp(14px, 1.06vw, 16.8px);
+  line-height: 1.92;
+  font-weight: 600;
+  color: #2a1e11;
+  -webkit-text-stroke: 0.22px currentColor;
+}
+.cx-sheet-write--paper .cx-sheet-lead {
+  font-size: clamp(18px, 1.45vw, 22px);
+}
+.cx-sheet-write--paper .cx-sheet-body {
+  font-size: clamp(13px, 0.97vw, 15.2px);
+  line-height: 1.8;
+}
+.cx-sheet-write--paper .cx-sheet-closing {
+  font-size: clamp(13px, 1vw, 15.4px);
+  line-height: 1.72;
+}
+.cx-sheet-write .cx-sheet-body p {
+  margin: 0 0 0.5em;
+}
+.cx-sheet-write .cx-sheet-body code {
+  font-size: 1.1em;
+  padding: 0 3px;
+}
+.cx-sheet-write .cx-sheet-closing {
+  margin-top: 0.8em;
+  padding-top: 0.6em;
+  font-size: clamp(14px, 1.08vw, 17px);
+  line-height: 1.78;
+  color: #5a3a19;
+  border-top-color: rgba(110, 84, 50, 0.36);
+}
+.cx-sheet-write .cx-sheet-note {
+  font-size: 12px;
+  color: #75624a;
+}
+.cx-sheet-write .cx-tools--ink {
+  margin-top: 12px;
+}
+
+/* ── 手机适配（第三轮） ───────────────── */
+@media (max-width: 760px) {
+  .cx-daily-in {
+    padding: 56px 16px 86px;
+    justify-content: flex-start;
+  }
+  .cx-daily-lead {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  .cx-daily-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cx-daily-media {
+    aspect-ratio: 4 / 3;
+  }
+  .cx-daily-tile figcaption {
+    margin-top: 8px;
+    padding-left: 8px;
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+  .cx-daily-line {
+    margin-top: 22px;
+    font-size: 14.5px;
+  }
+
+  .cx-sheetpage--img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #07121f;
+  }
+  .cx-sheet-bgimg {
+    object-position: 58% 50%;
+    filter: saturate(0.85) brightness(0.62);
+  }
+  .cx-sheet-blend {
+    background: rgba(5, 12, 20, 0.35);
+  }
+  .cx-sheet-top {
+    top: 14px;
+    left: 14px;
+  }
+  .cx-sheet-top .cx-avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .cx-sheet-top .cx-sheet-kicker {
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+  .cx-sheet-write {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: calc(100vw - 26px);
+    max-height: calc(100vh - 128px);
+    overflow-y: auto;
+    transform: none;
+    margin-top: 46px;
+    padding: 18px 18px 22px;
+    background: rgba(245, 235, 217, 0.94);
+    border-radius: 6px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.52);
+  }
+  .cx-sheet-write::before {
+    display: none;
+  }
+  .cx-sheet-write--book,
+  .cx-sheet-write--paper {
+    left: auto;
+    top: auto;
+    width: calc(100vw - 26px);
+  }
+  .cx-sheet-write .cx-sheet-formula {
+    font-size: 26px;
+  }
+  .cx-sheet-write .cx-sheet-lead {
+    font-size: 18px;
+  }
+  .cx-sheet-write .cx-sheet-body {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+  .cx-sheet-write .cx-sheet-closing {
+    font-size: 14px;
+  }
+  .cx-caveat {
+    font-size: 12.8px;
+    line-height: 1.78;
+    padding: 9px 11px;
+  }
+}
+
+
+/* 导语下面的一行小公式（罗比逊记录页） */
+.cx-leadformula {
+  margin: -2px 0 14px;
+  font-family: var(--num);
+  font-size: clamp(17px, 1.32vw, 21px);
+  letter-spacing: 0.02em;
+  color: #f0d9a4;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .cx-leadformula {
+    font-size: 15px;
+    white-space: normal;
+  }
+}

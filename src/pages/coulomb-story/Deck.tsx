@@ -189,10 +189,11 @@ function Drawer({ id, onClose }: { id: string; onClose: () => void }) {
 
 /* ── 各页 ─────────────────────────────── */
 function Cover({ onEnter }: { onEnter: () => void }) {
+  const cover = slotUrl('s-cover')
   return (
     <div className="cx-page cx-cover">
       <div className="cx-stage">
-        <StageCanvas scene={SCENES.cover} />
+        {cover ? <img className="cx-media cx-media--cover" src={cover} alt="" /> : <StageCanvas scene={SCENES.cover} />}
       </div>
       <div className="cx-veil cx-veil--cover" />
       <div className="cx-cover-box">
@@ -222,21 +223,49 @@ function Intro() {
   )
 }
 
+const DAILY_ITEMS = [
+  { slot: 'daily-1', cap: '梳头，头发被梳子吸得飘起来' },
+  { slot: 'daily-2', cap: '脱毛衣，噼啪冒出小火花' },
+  { slot: 'daily-3', cap: '气球吸起碎纸屑' },
+  { slot: 'daily-4', cap: '碰金属门把，被电一下' },
+]
+
 function Daily() {
+  const media = DAILY_ITEMS.map((it) => ({ ...it, url: slotUrl('v-' + it.slot) || slotUrl('s-' + it.slot) }))
+  const allThere = media.every((m) => m.url)
   return (
-    <div className="cx-page">
-      <div className="cx-stage">
-        <StageCanvas scene={SCENES.daily} />
-      </div>
-      <div className="cx-veil cx-veil--daily" />
-      <header className="cx-head cx-head--daily">
-        <div>
-          <div className="cx-kicker">先看几件身边的小事</div>
-        </div>
-      </header>
-      <div className="cx-copy cx-copy--daily">
-        <p className="cx-lead">这些噼啪、吸住的小事，很多人都碰见过。</p>
-        <p className="cx-daily-line">它们都是电：两样东西一摩擦，就带上了电。</p>
+    <div className="cx-page cx-daily">
+      <div className="cx-daily-bg" />
+      <div className="cx-daily-in">
+        <div className="cx-kicker">先看几件身边的小事</div>
+        {allThere ? (
+          <>
+            <p className="cx-lead cx-daily-lead">这些噼啪、吸住的小事，很多人都碰见过。</p>
+            <div className="cx-daily-grid">
+              {media.map((m, k) => (
+                <figure className="cx-daily-tile" key={m.slot} style={{ '--d': `${0.12 * k + 0.1}s` } as CSSProperties}>
+                  <div className="cx-daily-media">
+                    {isVideoUrl(m.url!) ? (
+                      <video src={m.url} autoPlay muted loop playsInline />
+                    ) : (
+                      <img src={m.url} alt="" />
+                    )}
+                  </div>
+                  <figcaption>{m.cap}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="cx-daily-line">它们都是电：两样东西一摩擦，就带上了电。</p>
+          </>
+        ) : (
+          <>
+            <p className="cx-lead cx-daily-lead">这些噼啪、吸住的小事，很多人都碰见过。</p>
+            <div className="cx-daily-fallback">
+              <StageCanvas scene={SCENES.daily} />
+            </div>
+            <p className="cx-daily-line">它们都是电：两样东西一摩擦，就带上了电。</p>
+          </>
+        )}
       </div>
     </div>
   )
@@ -244,6 +273,46 @@ function Daily() {
 
 function SheetPage({ page, onCard }: { page: SheetPage; onCard: (id: string) => void }) {
   const p = PEOPLE[page.person]
+  const bg = page.media ? slotUrl(page.media) : undefined
+  const tools =
+    page.tools && page.tools.length > 0 ? (
+      <div className="cx-tools cx-tools--ink">
+        {page.tools.map((id) => (
+          <button key={id} type="button" className="cx-tool cx-tool--ink" onClick={() => onCard(id)}>
+            {CARDS[id].kind === 'deriv' ? '推导' : '旁记'} <span className="cx-tool-arrow">▸</span>
+          </button>
+        ))}
+      </div>
+    ) : null
+
+  if (bg) {
+    // 豆包草稿纸/旧书画面：文字直接写在画面里的纸上
+    return (
+      <div className={`cx-page cx-sheetpage cx-sheetpage--img cx-sheetpage--${page.variant || 'paper'}`}>
+        <img className="cx-sheet-bgimg" src={bg} alt="" />
+        <div className="cx-sheet-blend" />
+        <header className="cx-sheet-top">
+          <div className="cx-avatar cx-sheet-avatar">
+            <Portrait id={p.id} />
+          </div>
+          <div className="cx-sheet-kicker">{page.kicker}</div>
+        </header>
+        <article className={`cx-sheet-write cx-sheet-write--${page.variant || 'paper'}`}>
+          {page.formula ? <div className="cx-sheet-formula">{page.formula}</div> : null}
+          {page.lead ? <p className="cx-sheet-lead">{rich(page.lead)}</p> : null}
+          <div className="cx-sheet-body">
+            {page.body.map((t, k) => (
+              <p key={k}>{rich(t)}</p>
+            ))}
+          </div>
+          {page.closing ? <p className="cx-sheet-closing">{rich(page.closing)}</p> : null}
+          {page.note ? <p className="cx-sheet-note">{rich(page.note)}</p> : null}
+          {tools}
+        </article>
+      </div>
+    )
+  }
+
   return (
     <div className="cx-page cx-sheetpage">
       <div className="cx-sheet-bg" />
@@ -263,15 +332,7 @@ function SheetPage({ page, onCard }: { page: SheetPage; onCard: (id: string) => 
         </div>
         {page.closing ? <p className="cx-sheet-closing">{rich(page.closing)}</p> : null}
         {page.note ? <p className="cx-sheet-note">{rich(page.note)}</p> : null}
-        {page.tools && page.tools.length > 0 ? (
-          <div className="cx-tools cx-tools--ink">
-            {page.tools.map((id) => (
-              <button key={id} type="button" className="cx-tool cx-tool--ink" onClick={() => onCard(id)}>
-                {CARDS[id].kind === 'deriv' ? '推导' : '旁记'} <span className="cx-tool-arrow">▸</span>
-              </button>
-            ))}
-          </div>
-        ) : null}
+        {tools}
       </article>
     </div>
   )
@@ -348,6 +409,7 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
 
       <div className="cx-copy">
         {page.lead ? <p className="cx-lead">{rich(page.lead)}</p> : null}
+        {page.leadFormula ? <div className="cx-leadformula">{rich(page.leadFormula)}</div> : null}
         {page.formula ? <div className="cx-formula">{page.formula}</div> : null}
         {page.steps && page.steps.length > 0 ? (
           <ol className="cx-stepslist">
@@ -363,7 +425,7 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
         {page.chart === 'robison' ? (
           <figure className="cx-chartfig">
             <ChartLoglog />
-            <figcaption>双对数图（示意，虚线为 −2）</figcaption>
+            <figcaption>双对数图（示意）：点落在直线上，斜率 = −n；虚线为 −2</figcaption>
           </figure>
         ) : null}
         {page.body && page.body.length > 0 ? (
@@ -382,6 +444,11 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
           </div>
         ) : null}
         {page.keyPoint ? <p className="cx-key">{rich(page.keyPoint)}</p> : null}
+        {page.caveat ? (
+          <p className="cx-caveat">
+            {rich(page.caveat)}
+          </p>
+        ) : null}
         {page.quote ? (
           <blockquote className="cx-quote">
             <p>{rich('“' + page.quote + '”')}</p>
@@ -405,9 +472,12 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
 }
 
 function SummaryPage() {
+  const bg = slotUrl('s-summary')
   return (
     <div className="cx-page cx-summary">
-      <div className="cx-sum-backdrop" />
+      <div className="cx-sum-backdrop">
+        {bg ? <img className="cx-sum-bgimg" src={bg} alt="" /> : null}
+      </div>
       <div className="cx-sum-wrap">
         <div className="cx-kicker">回望</div>
         <h2 className="cx-sum-title">这一章，说到底就两件事</h2>
@@ -615,7 +685,7 @@ function SourcesPage() {
         <p>
           一手文献：库仑 1785、1787 两篇论文；普利斯特利《电学的历史和现状及其原始实验》（1767）；牛顿《自然哲学的数学原理》（1687）；高斯《与距离平方成反比的吸引力和推斥力的普遍理论》（1839）。
         </p>
-        <p>画像与动画：人物像为公有领域版画（待补）；动画为示意，不作史料。</p>
+        <p>画像与场景图：由 AI（豆包）按统一的铜版画淡彩风格生成，仅作示意，不作为史料；装置与图表由程序绘制。</p>
 
         <button className="cx-fold" type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
           这一版在试什么 <span>{open ? '▾' : '▸'}</span>
