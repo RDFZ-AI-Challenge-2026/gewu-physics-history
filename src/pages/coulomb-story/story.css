@@ -3104,9 +3104,9 @@
   position: absolute;
   z-index: 5;
   padding: 0;
-  color: #1a0d03;
+  color: #120800;
   mix-blend-mode: multiply;
-  opacity: 0.97;
+  opacity: 0.98;
   transform-origin: 50% 50%;
   text-shadow: none;
   animation: cx-rise 1.1s cubic-bezier(0.16, 0.8, 0.3, 1) 0.2s both;
@@ -3149,8 +3149,8 @@
   line-height: 1.72;
   font-weight: 600;
   letter-spacing: 0.015em;
-  color: #221306;
-  -webkit-text-stroke: 0.2px currentColor;
+  color: #120800;
+  -webkit-text-stroke: 0.28px currentColor;
 }
 .cx-sheet-write--book .cx-sheet-body {
   font-size: clamp(16px, 1.28vw, 20.5px);
@@ -3283,23 +3283,24 @@
   mix-blend-mode: screen;
   background: radial-gradient(
     closest-side,
-    rgba(255, 241, 214, 0.56) 0%,
-    rgba(255, 241, 214, 0.28) 54%,
-    rgba(255, 241, 214, 0) 84%
+    rgba(255, 244, 222, 0.84) 0%,
+    rgba(255, 244, 222, 0.72) 62%,
+    rgba(255, 244, 222, 0.46) 83%,
+    rgba(255, 244, 222, 0) 100%
   );
-  filter: blur(22px);
+  filter: blur(16px);
 }
 .cx-sheetpage--book .cx-sheet-light {
-  left: 29%;
-  top: 26%;
-  width: 30%;
-  height: 40%;
+  left: 30.8%;
+  top: 27.6%;
+  width: 26%;
+  height: 32.8%;
 }
 .cx-sheetpage--paper .cx-sheet-light {
-  left: 19.5%;
-  top: 43%;
-  width: 45%;
-  height: 42%;
+  left: 20.4%;
+  top: 48.4%;
+  width: 42%;
+  height: 34.5%;
 }
 .cx-sheet-write--book {
   left: 34.8%;
