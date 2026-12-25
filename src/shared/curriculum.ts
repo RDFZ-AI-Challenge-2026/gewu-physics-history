@@ -50,8 +50,16 @@ export const BOARDS: Board[] = [
       {
         code: '电 04',
         title: '库仑定律',
-        desc: '扭秤、平方反比，以及五个时代的接力。三十屏，自己测出 1/r²。',
+        desc: '一条线追到底：电的力，为什么是平方反比。人物、过场、推导卡，自己翻。',
+        path: 'coulomb-story/index.html',
+        note: '新版',
+      },
+      {
+        code: '电 04',
+        title: '库仑定律 · 旧版',
+        desc: '扭秤、平方反比，以及五个时代的接力。三十屏，带实验台。',
         path: 'coulomb/index.html',
+        note: '旧版',
       },
     ],
   },

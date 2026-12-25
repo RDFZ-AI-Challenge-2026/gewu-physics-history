@@ -576,6 +576,38 @@ function drawVignette(ctx: Ctx) {
   ctx.fillRect(0, 0, VW, VH)
 }
 
+
+/* ── 读数 ─────────────────────────────── */
+function drawReadout(ctx: Ctx, x: number, y: number, lbl: string, value: string, unit: string, alpha: number) {
+  ctx.save()
+  ctx.globalAlpha = alpha
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'alphabetic'
+  ctx.font = '24px "Baskerville","Georgia","Times New Roman",serif'
+  ctx.fillStyle = 'rgba(246,228,176,0.94)'
+  ctx.fillText(value, x, y)
+  const w = ctx.measureText(value).width
+  ctx.font = `12px ${SERIF}`
+  ctx.fillStyle = 'rgba(214,182,118,0.7)'
+  ctx.fillText(unit, x + w + 6, y - 1)
+  ctx.font = '11.5px "PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif'
+  ctx.fillStyle = 'rgba(214,182,118,0.62)'
+  ctx.fillText(lbl, x, y - 29)
+  ctx.restore()
+}
+
+/* ── 细线 ─────────────────────────────── */
+function hairline(ctx: Ctx, x1: number, y1: number, x2: number, y2: number, a: number, w: number) {
+  ctx.save()
+  ctx.strokeStyle = `rgba(214,182,118,${a})`
+  ctx.lineWidth = w
+  ctx.beginPath()
+  ctx.moveTo(x1, y1)
+  ctx.lineTo(x2, y2)
+  ctx.stroke()
+  ctx.restore()
+}
+
 /* ── 主绘制 ───────────────────────────── */
 export function drawTorsion(ctx: Ctx, time: number, opts: { labels?: boolean } = {}) {
   const showLabels = opts.labels !== false
@@ -609,15 +641,44 @@ export function drawTorsion(ctx: Ctx, time: number, opts: { labels?: boolean } =
   drawGlow(ctx, rx, ry, glowAmp)
   drawGlow(ctx, fx, BEAM_Y, glowAmp * 0.9)
 
-  // 标注
-  const la = clamp((t - 1.6) / 0.9)
+  // 标注与读数
+  const la = clamp((t - 1.4) / 0.9)
   if (showLabels && la > 0.01) {
     ctx.save()
     ctx.globalAlpha = la
-    drawLabel(ctx, '刻度环 360 格', 1180, 228, 'left', 1186, 236, 1146, 250)
-    drawLabel(ctx, '银丝', 842, 366, 'left', 890, 368, 986, 380)
-    drawLabel(ctx, '横杆', 776, 612, 'left', 830, 604, 916, 560)
+    drawLabel(ctx, '刻度环 360 格', 806, 226, 'right', 812, 230, 852, 248)
+    drawLabel(ctx, '银丝', 842, 386, 'left', 894, 388, 986, 396)
+    drawLabel(ctx, '横杆', 770, 612, 'left', 826, 604, 912, 560)
+    drawLabel(ctx, '同号电的小球', 1178, 638, 'left', 1174, 630, 1138, 566)
+
+    // 两球距离 r 的标尺
+    const rb = clamp((ap - 0.82) / 0.16)
+    if (rb > 0.01) {
+      const bx = rx
+      const by = 596
+      const ex = fx
+      ctx.globalAlpha = la * rb
+      hairline(ctx, bx, by, ex, by, 0.5, 1)
+      hairline(ctx, bx, by - 5, bx, by + 5, 0.5, 1)
+      hairline(ctx, ex, by - 5, ex, by + 5, 0.5, 1)
+      ctx.save()
+      ctx.fillStyle = 'rgba(214,182,118,0.72)'
+      ctx.font = `italic 14px ${SERIF}`
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillText('r', (bx + ex) / 2, by - 13)
+      ctx.restore()
+    }
     ctx.restore()
+  }
+
+  if (showLabels) {
+    // 读数一：两球距离 r（单位「格」，与刻度环同一种刻度）
+    const ra = clamp((ap - 0.9) / 0.1)
+    if (ra > 0.01) drawReadout(ctx, 692, 716, '两球距离 r', '36', '格', ra)
+    // 读数二：拧回角 θ
+    const ta = clamp((tw - 0.5) / 0.4)
+    if (ta > 0.01) drawReadout(ctx, 1182, 322, '拧回角 θ', '36', '格', ta)
   }
 
   drawVignette(ctx)

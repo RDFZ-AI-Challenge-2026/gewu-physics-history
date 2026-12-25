@@ -48,7 +48,7 @@ push 到 `main` 后自动执行 `pnpm install --frozen-lockfile && pnpm build`�
 **目录**
 
 ```
-index.html  chapters/  friction/  coulomb/  inertia/   五个入口（多页构建，不依赖服务器 rewrite）
+index.html  chapters/  friction/  coulomb/  coulomb-story/  inertia/   六个入口（多页构建，不依赖服务器 rewrite）
 src/pages/                        页面组件
 src/shared/                       配置、接口客户端、旧数据清理
 server/src/                       平台 runtime 适配（health / chat）
