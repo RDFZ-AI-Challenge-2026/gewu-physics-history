@@ -3349,3 +3349,179 @@
     margin-top: 52px;
   }
 }
+
+
+/* ═════════════════════════════════════════
+ * 第八轮：稿纸三页——字更大，改用草稿纸当底，保证看得清
+ * ═════════════════════════════════════════ */
+
+/* 稿纸当底：暖纸片 + 淡羽化边 + 细纸纹，不再直接拿字去赌底图明暗 */
+.cx-sheet-write {
+  color: #24160a;
+  mix-blend-mode: normal;
+  opacity: 1;
+  text-shadow: none;
+  isolation: isolate;
+}
+.cx-sheet-write::before {
+  display: block !important;
+  content: '';
+  position: absolute;
+  inset: -16px -20px;
+  z-index: -1;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(124, 94, 54, 0.035) 0,
+      rgba(124, 94, 54, 0.035) 1px,
+      transparent 1px,
+      transparent 30px
+    ),
+    radial-gradient(120% 120% at 16% 0%, rgba(255, 251, 238, 0.8), rgba(255, 251, 238, 0) 56%),
+    linear-gradient(176deg, #f1e4cc 0%, #e8d7b6 58%, #dec9a2 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.42) inset,
+    0 14px 34px rgba(0, 0, 0, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.24);
+  -webkit-mask-image: radial-gradient(ellipse farthest-corner at 50% 50%, #000 86%, rgba(0, 0, 0, 0.9) 94%, transparent 100%);
+  mask-image: radial-gradient(ellipse farthest-corner at 50% 50%, #000 86%, rgba(0, 0, 0, 0.9) 94%, transparent 100%);
+  transform: rotate(-0.3deg);
+  opacity: 0.96;
+}
+.cx-sheet-write .cx-sheet-formula {
+  margin: 0 0 6px;
+  padding: 0 4px 0 0;
+  text-align: right;
+  color: #4a2f12;
+  font-size: clamp(36px, 3vw, 48px);
+  line-height: 1.1;
+  font-weight: 700;
+  -webkit-text-stroke: 0.25px currentColor;
+  transform: rotate(-1.6deg);
+}
+.cx-sheet-write--book {
+  left: 29.6%;
+  top: 30%;
+  width: 30%;
+  padding: 20px 22px 21px;
+  transform: rotate(-2.6deg);
+}
+.cx-sheet-write--paper {
+  left: 21.5%;
+  top: 47.5%;
+  width: 39%;
+  padding: 22px 26px 23px;
+  transform: rotate(-2.8deg);
+}
+.cx-sheet-write .cx-sheet-lead {
+  margin: 0 0 0.3em;
+  font-size: clamp(22px, 1.85vw, 27px);
+  line-height: 1.48;
+  font-weight: 600;
+  color: #26170a;
+  -webkit-text-stroke: 0.22px currentColor;
+}
+.cx-sheet-write .cx-sheet-body {
+  font-size: clamp(18.5px, 1.5vw, 21.5px);
+  line-height: 1.72;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: #2a1b0c;
+  -webkit-text-stroke: 0.22px currentColor;
+}
+.cx-sheet-write--book .cx-sheet-body {
+  font-size: clamp(18.5px, 1.5vw, 21.5px);
+  line-height: 1.72;
+}
+.cx-sheet-write--paper .cx-sheet-lead {
+  font-size: clamp(22px, 1.78vw, 26px);
+}
+.cx-sheet-write--paper .cx-sheet-body {
+  font-size: clamp(17.5px, 1.38vw, 20px);
+  line-height: 1.68;
+}
+.cx-sheet-write .cx-sheet-body p {
+  margin: 0 0 0.44em;
+}
+.cx-sheet-write .cx-sheet-closing {
+  margin-top: 0.55em;
+  padding-top: 0.5em;
+  font-size: clamp(17px, 1.34vw, 19.5px);
+  line-height: 1.62;
+  font-weight: 600;
+  color: #3a240d;
+  border-top-color: rgba(90, 62, 30, 0.32);
+  -webkit-text-stroke: 0.2px currentColor;
+}
+.cx-sheet-write .cx-sheet-body code {
+  font-size: 1.03em;
+  color: #44240a;
+  background: rgba(120, 86, 40, 0.12);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+.cx-sheet-write .cx-tools--ink {
+  margin-top: 12px;
+}
+.cx-sheet-write .cx-tool--ink {
+  color: #5c3d1a;
+  border-color: rgba(112, 78, 36, 0.6);
+  background: rgba(255, 250, 240, 0.55);
+}
+
+/* 纸底出现后，背景的暖光收成轮廓外的一圈柔光，别盖过纸片 */
+.cx-sheet-light {
+  opacity: 0.32;
+}
+
+/* 手机：稿纸页保持整张暖纸卡，字同样放大 */
+@media (max-width: 760px) {
+  .cx-sheet-write {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: calc(100vw - 26px);
+    max-height: calc(100vh - 128px);
+    overflow-y: auto;
+    margin-top: 52px;
+    padding: 18px 17px 22px;
+    background: rgba(246, 236, 218, 0.96);
+    color: #24160a;
+    mix-blend-mode: normal;
+    opacity: 1;
+    transform: none;
+    border-radius: 8px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.52);
+  }
+  .cx-sheet-write::before {
+    display: none !important;
+  }
+  .cx-sheet-write--book,
+  .cx-sheet-write--paper {
+    left: auto;
+    top: auto;
+    width: calc(100vw - 26px);
+    padding: 18px 17px 22px;
+    transform: none;
+  }
+  .cx-sheet-write .cx-sheet-formula,
+  .cx-sheet-write--paper .cx-sheet-formula {
+    font-size: 34px;
+  }
+  .cx-sheet-write .cx-sheet-lead,
+  .cx-sheet-write--paper .cx-sheet-lead {
+    font-size: 21px;
+    line-height: 1.5;
+  }
+  .cx-sheet-write .cx-sheet-body,
+  .cx-sheet-write--book .cx-sheet-body,
+  .cx-sheet-write--paper .cx-sheet-body {
+    font-size: 16.5px;
+    line-height: 1.78;
+  }
+  .cx-sheet-write .cx-sheet-closing {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}
