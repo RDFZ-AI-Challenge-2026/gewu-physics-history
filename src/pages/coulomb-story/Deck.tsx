@@ -64,6 +64,87 @@ function StepBar({ steps }: { steps: string[] }) {
   )
 }
 
+/* ── 步骤：方框流程（动作 + 这一步为了什么） ── */
+function splitStep(text: string): { act: string; goal: string } {
+  const m = /\*\*([^*]+)\*\*/.exec(text)
+  if (!m) return { act: text, goal: '' }
+  const pre = text.slice(0, m.index).replace(/[—–-]+\s*$/, '')
+  const post = text.slice(m.index + m[0].length)
+  return { act: pre + post, goal: m[1] }
+}
+
+function Flow({ steps }: { steps: string[] }) {
+  return (
+    <div className="cx-flow" aria-label="实验步骤">
+      {steps.map((st, k) => {
+        const { act, goal } = splitStep(st)
+        return (
+          <div className="cx-flow-step" key={k}>
+            <span className="cx-flow-n" aria-hidden="true">
+              {k + 1}
+            </span>
+            <div className="cx-flow-box">
+              <p className="cx-flow-act">{rich(act)}</p>
+              {goal ? <p className="cx-flow-goal">{rich(goal)}</p> : null}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+/* ── 结果方框：现象的落点（小球 → 不带电） ── */
+function Verdicts({ page }: { page: ExpoPage }) {
+  if (!page.verdict || page.verdict.length === 0) return null
+  return (
+    <div className="cx-verdict-wrap">
+      <b className="cx-blockhead">实验现象</b>
+      {page.phenomenon ? <p className="cx-verdict-text">{rich(page.phenomenon)}</p> : null}
+      <div className="cx-verdicts">
+        {page.verdict.map((v, k) => (
+          <div className="cx-verdict" key={k}>
+            <span className="cx-verdict-k">{v.k}</span>
+            <span className="cx-verdict-v">{v.v}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ── 两格对比方框（两条路 / 换仪器） ── */
+function Compare({ items }: { items: NonNullable<ExpoPage['compare']> }) {
+  return (
+    <div className="cx-compare">
+      {items.map((it, k) => (
+        <div className={`cx-compare-col${it.pick ? ' pick' : ''}`} key={k}>
+          <div className="cx-compare-tag">{it.tag}</div>
+          <div className="cx-compare-text">{rich(it.text)}</div>
+          {it.mark ? <div className="cx-compare-mark">{it.mark}</div> : null}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/* ── 竖排流程方框（推断链） ── */
+function Chain({ items }: { items: NonNullable<ExpoPage['chain']> }) {
+  return (
+    <div className="cx-chain">
+      {items.map((it, k) => (
+        <div className="cx-chain-row" key={k}>
+          <div className="cx-chain-box">
+            <span className="cx-chain-tag">{it.tag}</span>
+            <span className="cx-chain-text">{rich(it.text)}</span>
+          </div>
+          {k < items.length - 1 ? <i className="cx-chain-link" aria-hidden="true" /> : null}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function Ledger({ tab }: { tab: TableData }) {
   return (
     <div className="cx-ledger">
@@ -146,6 +227,19 @@ function FloorsPanel({ n, onClose }: { n: number; onClose: () => void }) {
 }
 
 /* ── 滑出的纸卡 ───────────────────────── */
+function ToolBtn({ id, ink, onCard }: { id: string; ink?: boolean; onCard: (id: string) => void }) {
+  const c = CARDS[id]
+  return (
+    <button type="button" className={`cx-tool${ink ? ' cx-tool--ink' : ''}`} onClick={() => onCard(id)}>
+      <span className="cx-tool-head">
+        {c.kind === 'deriv' ? '推导' : '旁记'}
+        <span className="cx-tool-arrow">▸</span>
+      </span>
+      {c.hint ? <span className="cx-tool-hint">{c.hint}</span> : null}
+    </button>
+  )
+}
+
 function Drawer({ id, onClose }: { id: string; onClose: () => void }) {
   const card = CARDS[id]
   return (
@@ -278,9 +372,7 @@ function SheetPage({ page, onCard }: { page: SheetPage; onCard: (id: string) => 
     page.tools && page.tools.length > 0 ? (
       <div className="cx-tools cx-tools--ink">
         {page.tools.map((id) => (
-          <button key={id} type="button" className="cx-tool cx-tool--ink" onClick={() => onCard(id)}>
-            {CARDS[id].kind === 'deriv' ? '推导' : '旁记'} <span className="cx-tool-arrow">▸</span>
-          </button>
+          <ToolBtn key={id} id={id} ink onCard={onCard} />
         ))}
       </div>
     ) : null
@@ -412,19 +504,13 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
 
       <div className="cx-copy">
         {page.lead ? <p className="cx-lead">{rich(page.lead)}</p> : null}
+        {page.compare && page.compare.length > 0 ? <Compare items={page.compare} /> : null}
         {page.leadFormula ? <div className="cx-leadformula">{rich(page.leadFormula)}</div> : null}
         {page.formula ? <div className="cx-formula">{page.formula}</div> : null}
-        {page.steps && page.steps.length > 0 ? (
-          <ol className="cx-stepslist">
-            {page.steps.map((st, k) => (
-              <li key={k}>
-                <i>{k + 1}</i>
-                <span>{rich(st)}</span>
-              </li>
-            ))}
-          </ol>
-        ) : null}
-        {page.phenomenon ? (
+        {page.steps && page.steps.length > 0 ? <Flow steps={page.steps} /> : null}
+        {page.verdict && page.verdict.length > 0 ? (
+          <Verdicts page={page} />
+        ) : page.phenomenon ? (
           <p className="cx-phenom">
             <b>实验现象</b>
             <span>{rich(page.phenomenon)}</span>
@@ -434,33 +520,30 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
         {page.chart === 'robison' ? (
           <figure className="cx-chartfig">
             <ChartLoglog />
-            <figcaption>双对数图（示意）：点落在直线上，斜率 = −n；虚线为 −2</figcaption>
+            <figcaption>双对数图（示意）：直线斜率 = −n</figcaption>
           </figure>
         ) : null}
         {page.chart === 'torsion' ? (
           <figure className="cx-chartfig cx-chartfig--bars">
             <TorsionBars />
-            <figcaption>三根柱：距离每减半，相对力变成 4 倍</figcaption>
           </figure>
         ) : null}
         {page.chart2 === 'exponent' ? (
           <figure className="cx-chartfig cx-chartfig--exp">
             <ExponentFig />
-            <figcaption>斥力实测 2.06（偏大）；吸力据说是另一个指数（偏小）——取平均才凑出 2</figcaption>
           </figure>
         ) : null}
         {page.chart2 === 'pendulum' ? (
           <figure className="cx-chartfig cx-chartfig--pend">
             <PendulumBars />
-            <figcaption>柱：实测周期（化成 r = 3 起）；虚线：若 T ∝ r 应有的高度</figcaption>
           </figure>
         ) : null}
         {page.chart2 === 'zero' ? (
           <figure className="cx-chartfig cx-chartfig--zero">
             <ZeroFig />
-            <figcaption>示零法：偏一点，内球就该带电；实测不带电，把偏差卡在 0.02 以内</figcaption>
           </figure>
         ) : null}
+        {page.chain && page.chain.length > 0 ? <Chain items={page.chain} /> : null}
         {page.analysis && page.analysis.length > 0 ? (
           <div className="cx-analysis">
             <b>分析与结论</b>
@@ -501,9 +584,7 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
         {page.tools && page.tools.length > 0 ? (
           <div className="cx-tools">
             {page.tools.map((id) => (
-              <button key={id} type="button" className="cx-tool" onClick={() => onCard(id)}>
-                {CARDS[id].kind === 'deriv' ? '推导' : '旁记'} <span className="cx-tool-arrow">▸</span>
-              </button>
+              <ToolBtn key={id} id={id} onCard={onCard} />
             ))}
           </div>
         ) : null}

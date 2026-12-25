@@ -313,7 +313,7 @@ export function TorsionBars() {
     { r: '8.5', f: 16, h: 80, x: 256 },
   ]
   return (
-    <svg viewBox="0 0 360 150" className="cx-fig cx-fig--bars" aria-hidden="true">
+    <svg viewBox="0 0 360 134" className="cx-fig cx-fig--bars" aria-hidden="true">
       <line x1="34" y1={base} x2="330" y2={base} stroke={INK} strokeWidth="1" />
       {items.map((it) => (
         <g key={it.r}>
@@ -328,9 +328,6 @@ export function TorsionBars() {
       ))}
       <text x={34} y="19" style={txtD} fontSize="14.5" fill={SOFT_D}>
         相对力 F（拧回角 θ ÷ 36）
-      </text>
-      <text x={326} y={base + 38} textAnchor="end" style={txtD} fontSize="14.5" fill={SOFT_D}>
-        距离减半，力 ×4
       </text>
     </svg>
   )
@@ -475,7 +472,7 @@ export function PendulumBars() {
 /* 卡文迪什 · 示零法的逻辑：偏一点，内球就该带电；实测不带电 */
 export function ZeroFig() {
   return (
-    <svg viewBox="0 0 360 146" className="cx-fig cx-fig--zero" aria-hidden="true">
+    <svg viewBox="0 0 360 124" className="cx-fig cx-fig--zero" aria-hidden="true">
       {/* 左：若正好平方反比 */}
       <rect x="8" y="10" width="160" height="102" rx="5" fill="rgba(214,182,118,0.08)" stroke={SOFT_D} strokeWidth="1" />
       <text x="88" y="34" textAnchor="middle" style={numD} fontSize="14.5">
@@ -501,10 +498,6 @@ export function ZeroFig() {
       <path d="M 272 84 l -4 -7 h 8 Z" fill={SOFT_D} />
       <text x="272" y="101" textAnchor="middle" style={txtD} fontSize="13.5">
         内球会带一点电
-      </text>
-      {/* 实测 */}
-      <text x="180" y="136" textAnchor="middle" style={numD} fontSize="14">
-        实测：内球每次都不带电　⇒　|δ| ≤ 0.02
       </text>
     </svg>
   )

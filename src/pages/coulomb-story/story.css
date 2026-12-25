@@ -3525,3 +3525,306 @@
     line-height: 1.65;
   }
 }
+
+/* ═════════════════════════════════════════
+ * 第九轮：实验步骤改方框流程、结果/对比/流程方框；
+ *        旁记按钮加一行小字；库仑稿纸页垂直居中
+ * ═════════════════════════════════════════ */
+
+/* ── 实验步骤：方框流程链（动作 + 这一步为了什么） ── */
+.cx-flow {
+  margin: 14px 0 10px;
+}
+.cx-flow-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding-bottom: 15px;
+}
+.cx-flow-step:last-child {
+  padding-bottom: 0;
+}
+.cx-flow-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 11.5px;
+  top: 31px;
+  bottom: 2px;
+  width: 1px;
+  background: linear-gradient(to bottom, rgba(214, 182, 118, 0.55), rgba(214, 182, 118, 0.25));
+}
+.cx-flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  bottom: 1px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid rgba(214, 182, 118, 0.5);
+}
+.cx-flow-n {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  margin-top: 6px;
+  border: 1px solid rgba(214, 182, 118, 0.62);
+  border-radius: 50%;
+  background: #0d1c30;
+  color: #f0d59b;
+  font-family: var(--num);
+  font-size: 12.5px;
+  line-height: 21px;
+  text-align: center;
+}
+.cx-flow-box {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 12px 8px;
+  border: 1px solid rgba(214, 182, 118, 0.26);
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(20, 39, 64, 0.74), rgba(10, 22, 40, 0.56));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.cx-flow-act {
+  margin: 0;
+  font-size: clamp(14.4px, 1.02vw, 16.2px);
+  line-height: 1.66;
+  color: #f2ecdf;
+}
+.cx-flow-goal {
+  margin: 3px 0 0;
+  font-size: clamp(12.8px, 0.9vw, 13.8px);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: #e8c683;
+}
+.cx-flow-goal::before {
+  content: '▸ ';
+  opacity: 0.75;
+}
+
+/* ── 结果方框（实验现象的落点：小球 → 不带电） ── */
+.cx-verdict-wrap {
+  margin: 13px 0 10px;
+  padding: 11px 14px 13px;
+  border: 1px solid rgba(214, 182, 118, 0.3);
+  border-radius: 6px;
+  background: linear-gradient(150deg, rgba(18, 36, 60, 0.7), rgba(9, 20, 36, 0.55));
+}
+.cx-blockhead {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: #e8c683;
+}
+.cx-verdict-text {
+  margin: 6px 0 0;
+  font-size: clamp(15px, 1.06vw, 16.6px);
+  line-height: 1.76;
+  color: rgba(242, 235, 221, 0.96);
+}
+.cx-verdicts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 10px;
+}
+.cx-verdict {
+  flex: 1 1 0;
+  min-width: 120px;
+  padding: 8px 13px 9px;
+  border: 1px solid rgba(232, 198, 131, 0.46);
+  border-radius: 5px;
+  background: rgba(214, 182, 118, 0.08);
+}
+.cx-verdict-k {
+  display: block;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: rgba(214, 182, 118, 0.86);
+}
+.cx-verdict-v {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(20px, 1.6vw, 25px);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f6ead2;
+}
+
+/* ── 两格对比方框（两条路 / 换仪器） ── */
+.cx-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 13px 0 10px;
+}
+.cx-compare-col {
+  padding: 9px 12px 10px;
+  border: 1px solid rgba(214, 182, 118, 0.24);
+  border-radius: 6px;
+  background: rgba(10, 22, 40, 0.5);
+}
+.cx-compare-col.pick {
+  border-color: rgba(232, 198, 131, 0.62);
+  background: linear-gradient(160deg, rgba(34, 56, 84, 0.84), rgba(13, 27, 47, 0.72));
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.cx-compare-tag {
+  margin-bottom: 4px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #e8c683;
+}
+.cx-compare-text {
+  font-size: clamp(13.4px, 0.96vw, 14.8px);
+  line-height: 1.68;
+  color: rgba(242, 235, 221, 0.94);
+}
+.cx-compare-mark {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(232, 198, 131, 0.34);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: #e8c683;
+}
+
+/* ── 竖排流程方框（推断链） ── */
+.cx-chain {
+  margin: 13px 0 8px;
+}
+.cx-chain-box {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 12px 8px;
+  border: 1px solid rgba(214, 182, 118, 0.24);
+  border-radius: 6px;
+  background: rgba(10, 22, 40, 0.52);
+}
+.cx-chain-tag {
+  flex: none;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #e8c683;
+}
+.cx-chain-text {
+  font-size: clamp(14.2px, 1vw, 15.8px);
+  line-height: 1.62;
+  color: rgba(242, 235, 221, 0.95);
+}
+.cx-chain-text code {
+  font-family: var(--num);
+  font-size: 1.06em;
+  color: #f0d9a4;
+  white-space: nowrap;
+  background: none;
+  padding: 0;
+}
+.cx-chain-link {
+  display: block;
+  position: relative;
+  width: 1px;
+  height: 13px;
+  margin: 0 0 0 25px;
+  background: rgba(214, 182, 118, 0.45);
+}
+.cx-chain-link::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  bottom: -1px;
+  border-left: 3.5px solid transparent;
+  border-right: 3.5px solid transparent;
+  border-top: 5px solid rgba(214, 182, 118, 0.58);
+}
+
+/* ── 旁记 / 推导按钮：加一行小字 ── */
+.cx-tools {
+  gap: 8px;
+}
+.cx-tool {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  max-width: 100%;
+  padding: 7px 13px 8px;
+  border-radius: 8px;
+  text-align: left;
+  letter-spacing: 0.02em;
+}
+.cx-tool-head {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #e3c584;
+}
+.cx-tool-hint {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 12.2px;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: rgba(236, 229, 214, 0.72);
+}
+.cx-tool:hover .cx-tool-head {
+  color: #fff0cc;
+}
+.cx-tool:hover .cx-tool-hint {
+  color: rgba(250, 243, 228, 0.88);
+}
+
+/* ── 稿纸页：草稿纸垂直居中，不再靠下 ── */
+.cx-sheet-write--paper {
+  top: 50%;
+  translate: 0 -50%;
+}
+.cx-sheetpage--paper .cx-sheet-light {
+  top: 32%;
+  height: 36%;
+}
+
+@media (max-width: 760px) {
+  .cx-sheet-write--paper {
+    top: auto;
+    translate: none;
+  }
+  .cx-flow-step {
+    gap: 9px;
+    padding-bottom: 12px;
+  }
+  .cx-flow-act {
+    font-size: 14.8px;
+  }
+  .cx-flow-goal {
+    font-size: 13px;
+  }
+  .cx-verdict-v {
+    font-size: 21px;
+  }
+  .cx-chain-text {
+    font-size: 14.2px;
+  }
+  .cx-compare {
+    grid-template-columns: 1fr;
+  }
+  .cx-tool-hint {
+    font-size: 12px;
+  }
+}
