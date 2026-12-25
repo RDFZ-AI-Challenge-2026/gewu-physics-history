@@ -2760,3 +2760,207 @@
     border-radius: 0;
   }
 }
+
+/* ═════════════════════════════════════════
+ * 第五轮：字更大、实验五步顺序（器材图→目的→步骤→现象→分析结论）、过场不闪
+ * ═════════════════════════════════════════ */
+
+/* 过场句：只淡入上移，不再动 letter-spacing（那会让中文整行重新折行、字闪） */
+@keyframes cx-line-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.cx-trans-line {
+  letter-spacing: 0.06em;
+}
+
+/* 更大的正文字号 */
+@media (min-width: 761px) {
+  .cx-copy {
+    width: min(476px, 36vw);
+  }
+}
+.cx-lead {
+  font-size: clamp(21px, 1.9vw, 29px);
+  line-height: 1.6;
+}
+.cx-body,
+.cx-body p {
+  font-size: clamp(15.5px, 1.12vw, 17.2px);
+  line-height: 1.88;
+}
+.cx-stepslist li {
+  font-size: clamp(15.5px, 1.12vw, 17.2px);
+  line-height: 1.82;
+  margin-bottom: 9px;
+}
+.cx-stepslist i {
+  width: 21px;
+  height: 21px;
+  line-height: 20px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.cx-key {
+  font-size: clamp(15px, 1.08vw, 16.5px);
+  line-height: 1.86;
+}
+.cx-closing {
+  font-size: clamp(17px, 1.18vw, 19.5px);
+  line-height: 1.82;
+}
+.cx-note {
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(236, 229, 214, 0.52);
+}
+.cx-caveat {
+  font-size: clamp(13.2px, 0.95vw, 14.5px);
+  line-height: 1.8;
+}
+.cx-table td {
+  font-size: clamp(19px, 1.4vw, 22px);
+  padding: 8px 0 8px;
+}
+.cx-table td.cx-table-label {
+  font-size: 12.5px;
+}
+.cx-table tr.accent td {
+  font-size: clamp(21px, 1.55vw, 24.5px);
+}
+.cx-chartfig figcaption {
+  font-size: 12px;
+}
+.cx-tabcap {
+  font-size: 13px;
+}
+.cx-kicker {
+  font-size: 12.5px;
+}
+.cx-question {
+  font-size: 15px;
+  max-width: 350px;
+  line-height: 1.62;
+}
+.cx-tool {
+  font-size: 13px;
+}
+.cx-formula {
+  font-size: clamp(26px, 2.3vw, 36px);
+}
+.cx-leadformula {
+  font-size: clamp(18px, 1.35vw, 21px);
+}
+.cx-formulablock {
+  font-size: clamp(14px, 1.02vw, 16.4px);
+  line-height: 1.86;
+}
+
+/* 实验现象 */
+.cx-phenom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 0 10px;
+  padding: 10px 14px 11px;
+  border-left: 2px solid rgba(214, 182, 118, 0.52);
+  border-radius: 0 4px 4px 0;
+  background: rgba(9, 21, 36, 0.52);
+  font-size: clamp(15px, 1.06vw, 16.5px);
+  line-height: 1.78;
+  letter-spacing: 0.012em;
+  color: rgba(240, 232, 217, 0.94);
+}
+.cx-phenom b,
+.cx-analysis > b {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #c9a45c;
+}
+.cx-phenom span {
+  display: block;
+}
+
+/* 数据分析及结论 */
+.cx-analysis {
+  margin: 12px 0 8px;
+}
+.cx-analysis > b {
+  display: block;
+  margin-bottom: 5px;
+}
+.cx-analysis p {
+  margin: 0 0 0.42em;
+  font-size: clamp(15px, 1.06vw, 16.5px);
+  line-height: 1.84;
+  letter-spacing: 0.012em;
+  color: #f3ecdd;
+  -webkit-text-stroke: 0.2px currentColor;
+}
+.cx-analysis p:last-child {
+  margin-bottom: 0;
+}
+.cx-analysis code {
+  font-family: var(--num);
+  color: #f0d9a4;
+  white-space: nowrap;
+}
+
+/* 人物页条目、稿纸字略大一点 */
+.cx-person-items li {
+  font-size: clamp(15px, 1.15vw, 18px);
+}
+.cx-sheet-write .cx-sheet-lead {
+  font-size: clamp(20px, 1.66vw, 26px);
+}
+.cx-sheet-write .cx-sheet-body {
+  font-size: clamp(15px, 1.12vw, 17.6px);
+  line-height: 1.9;
+}
+.cx-sheet-write--paper .cx-sheet-lead {
+  font-size: clamp(19px, 1.52vw, 23px);
+}
+.cx-sheet-write--paper .cx-sheet-body {
+  font-size: clamp(14px, 1.04vw, 16px);
+  line-height: 1.76;
+}
+.cx-sheet-write--paper .cx-sheet-closing {
+  font-size: clamp(14px, 1.04vw, 16px);
+}
+
+/* 手机端：现象/分析字号别太小 */
+@media (max-width: 760px) {
+  .cx-phenom {
+    font-size: 14.5px;
+    padding: 9px 11px 10px;
+  }
+  .cx-analysis p {
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+  .cx-lead {
+    font-size: 19.5px;
+  }
+  .cx-stepslist li {
+    font-size: 14.5px;
+  }
+}
+
+
+/* 第五轮补：柱图铺满文字列、日常图注略大 */
+.cx-chartfig--bars svg {
+  width: 100%;
+}
+.cx-daily-tile figcaption {
+  font-size: 14px;
+}
+.cx-daily-line {
+  font-size: clamp(16px, 1.18vw, 19px);
+}
+@media (max-width: 760px) {
+  .cx-daily-tile figcaption {
+    font-size: 12.5px;
+  }
+}

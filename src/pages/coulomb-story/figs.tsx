@@ -8,6 +8,17 @@ import type { CSSProperties } from 'react'
 const INK = '#4d3e2b'
 const SOFT = '#8b7553'
 const WASH = 'rgba(91, 74, 51, 0.06)'
+// 深蓝画面上的图表配色（暖金 / 象牙白）
+const INK_D = '#efdcb2'
+const SOFT_D = '#c2ac84'
+const txtD: CSSProperties = {
+  fontFamily: "'Songti SC','STSong','Noto Serif SC',serif",
+  fill: INK_D,
+}
+const numD: CSSProperties = {
+  fontFamily: "'Baskerville','Georgia','Times New Roman',serif",
+  fill: INK_D,
+}
 
 const txt: CSSProperties = {
   fontFamily: "'Songti SC','STSong','Noto Serif SC',serif",
@@ -302,23 +313,23 @@ export function TorsionBars() {
     { r: '8.5', f: 16, h: 80, x: 256 },
   ]
   return (
-    <svg viewBox="0 0 360 134" className="cx-fig cx-fig--bars" aria-hidden="true">
+    <svg viewBox="0 0 360 150" className="cx-fig cx-fig--bars" aria-hidden="true">
       <line x1="34" y1={base} x2="330" y2={base} stroke={INK} strokeWidth="1" />
       {items.map((it) => (
         <g key={it.r}>
-          <rect x={it.x} y={base - it.h} width="46" height={it.h} fill="rgba(214,182,118,0.22)" stroke={INK} strokeWidth="1.1" />
-          <text x={it.x + 23} y={base - it.h - 8} textAnchor="middle" style={num} fontSize="17" fill={INK}>
+          <rect x={it.x} y={base - it.h} width="46" height={it.h} fill="rgba(214,182,118,0.26)" stroke={INK} strokeWidth="1.1" />
+          <text x={it.x + 23} y={base - it.h - 8} textAnchor="middle" style={numD} fontSize="17" fill={INK_D}>
             {it.f}
           </text>
-          <text x={it.x + 23} y={base + 19} textAnchor="middle" style={num} fontSize="14.5" fill={SOFT}>
+          <text x={it.x + 23} y={base + 19} textAnchor="middle" style={numD} fontSize="14.5" fill={SOFT_D}>
             r = {it.r}
           </text>
         </g>
       ))}
-      <text x={34} y="19" style={txt} fontSize="13.5" fill={SOFT}>
+      <text x={34} y="19" style={txtD} fontSize="14.5" fill={SOFT_D}>
         相对力 F（拧回角 θ ÷ 36）
       </text>
-      <text x={326} y={base + 36} textAnchor="end" style={txt} fontSize="13" fill={SOFT}>
+      <text x={326} y={base + 38} textAnchor="end" style={txtD} fontSize="14.5" fill={SOFT_D}>
         距离减半，力 ×4
       </text>
     </svg>
@@ -346,24 +357,24 @@ export function ChartLoglog() {
   return (
     <svg viewBox="0 0 380 188" className="cx-fig cx-fig--chart" aria-hidden="true">
       {/* 坐标轴 */}
-      <path d="M 44 18 V 160 H 352" fill="none" stroke={INK} strokeWidth="1" />
-      <text x="346" y="176" textAnchor="end" style={num} fontSize="12" fontStyle="italic">
+      <path d="M 44 18 V 160 H 352" fill="none" stroke={INK_D} strokeWidth="1" />
+      <text x="346" y="176" textAnchor="end" style={numD} fontSize="12" fontStyle="italic">
         lg r
       </text>
-      <text x="52" y="14" style={num} fontSize="12" fontStyle="italic">
+      <text x="52" y="14" style={numD} fontSize="12" fontStyle="italic">
         lg F
       </text>
       {/* 参考斜率 −2 */}
-      <line x1={refA.x} y1={refA.y} x2={refB.x} y2={refB.y} stroke={SOFT} strokeWidth="1" strokeDasharray="4 3" />
+      <line x1={refA.x} y1={refA.y} x2={refB.x} y2={refB.y} stroke={SOFT_D} strokeWidth="1" strokeDasharray="4 3" />
       {/* 实测拟合线 */}
-      <path d={line(fitted)} fill="none" stroke={INK} strokeWidth="1.6" />
+      <path d={line(fitted)} fill="none" stroke={INK_D} strokeWidth="1.6" />
       {fitted.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r="3.2" fill={INK} />
+        <circle key={i} cx={p.x} cy={p.y} r="3.2" fill={INK_D} />
       ))}
-      <text x={222} y={38} style={num} fontSize="12">
+      <text x={222} y={38} style={numD} fontSize="12">
         实测 −2.06
       </text>
-      <text x={270} y={126} style={num} fontSize="12" fill={SOFT}>
+      <text x={270} y={126} style={numD} fontSize="12" fill={SOFT_D}>
         参考 −2
       </text>
     </svg>

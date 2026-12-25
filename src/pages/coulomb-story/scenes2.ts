@@ -400,9 +400,12 @@ export const pendulumScene: SceneDef = {
     }
 
     if (o.labels) {
-      label(ctx, '固定的异号小球', fx + 24, fy + 34, { align: 'left', alpha: 0.62, size: 12.5 })
+      label(ctx, '固定的异号小球', fx + 24, fy + 34, { align: 'left', alpha: 0.66, size: 13 })
       hairline(ctx, fx + 20, fy + 30, fx + 10, fy + 12, 0.3)
-      label(ctx, '看它摆得快慢', px - 92, 214, { align: 'left', alpha: 0.6, size: 12.5 })
+      label(ctx, '看它摆得快慢', px - 92, 214, { align: 'left', alpha: 0.62, size: 13 })
+      label(ctx, '细线', px + 16, 320, { align: 'left', alpha: 0.56, size: 12.5 })
+      label(ctx, '带电的小球', bx - 16, by + 34, { align: 'right', alpha: 0.66, size: 13 })
+      hairline(ctx, bx - 12, by + 26, bx - 5, by + 12, 0.3)
     }
 
     vignette(ctx, 1010, 470, 0.64)

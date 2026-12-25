@@ -408,12 +408,6 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
       </header>
 
       <div className="cx-copy">
-        {page.apparatus ? (
-          <div className="cx-apparatus">
-            <b>器材</b>
-            <span>{page.apparatus}</span>
-          </div>
-        ) : null}
         {page.lead ? <p className="cx-lead">{rich(page.lead)}</p> : null}
         {page.leadFormula ? <div className="cx-leadformula">{rich(page.leadFormula)}</div> : null}
         {page.formula ? <div className="cx-formula">{page.formula}</div> : null}
@@ -427,10 +421,10 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
             ))}
           </ol>
         ) : null}
-        {page.why ? (
-          <p className="cx-why">
-            <b>为什么这样做</b>
-            {rich(page.why)}
+        {page.phenomenon ? (
+          <p className="cx-phenom">
+            <b>实验现象</b>
+            <span>{rich(page.phenomenon)}</span>
           </p>
         ) : null}
         {page.table ? <Ledger tab={page.table} /> : null}
@@ -445,6 +439,14 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
             <TorsionBars />
             <figcaption>三根柱：距离每减半，相对力变成 4 倍</figcaption>
           </figure>
+        ) : null}
+        {page.analysis && page.analysis.length > 0 ? (
+          <div className="cx-analysis">
+            <b>分析与结论</b>
+            {page.analysis.map((t, k) => (
+              <p key={k}>{rich(t)}</p>
+            ))}
+          </div>
         ) : null}
         {page.body && page.body.length > 0 ? (
           <div className="cx-body">
