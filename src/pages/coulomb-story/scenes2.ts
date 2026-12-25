@@ -137,7 +137,15 @@ export const armScene: SceneDef = {
     }
 
     if (o.labels) {
-      readout(ctx, 1128, 232, '拟合指数（数百次测量）', '2.06', { alpha: clamp((t - 4.2) / 0.8), unit: 'δ = 0.06', size: 30, align: 'left' })
+      label(ctx, '横杆', 1094, 342, { alpha: 0.66, size: 13 })
+      hairline(ctx, 1090, 348, 1064, 364, 0.3)
+      label(ctx, '带电小球 A', 1216, 300, { alpha: 0.66, size: 13 })
+      hairline(ctx, 1212, 306, 1190, 330, 0.3)
+      label(ctx, '同号电小球 B', 1244, 566, { alpha: 0.66, size: 13 })
+      hairline(ctx, 1240, 560, 1224, 538, 0.3)
+      label(ctx, '配重', 862, 404, { alpha: 0.66, size: 13, align: 'right' })
+      hairline(ctx, 868, 402, 894, 386, 0.3)
+      label(ctx, '支点', px - 14, py - 30, { alpha: 0.6, size: 12.5, align: 'right' })
       label(ctx, '重力矩 = 电力矩', px - 148, 694, { align: 'right', alpha: 0.58, size: 12.5 })
     }
 
@@ -296,15 +304,16 @@ export const shellScene: SceneDef = {
     ctx.restore()
 
     if (o.labels) {
-      label(ctx, '带电的金属外壳', cx - R - 8, cy - R + 4, { align: 'right', alpha: 0.64, size: 13 })
-      hairline(ctx, cx - R - 4, cy - R + 10, cx - R + 24, cy - R + 26, 0.3)
-      const il = clamp((t - 5.4) / 0.7)
+      label(ctx, '外壳（两个半球拼成）', cx - R - 12, cy - R - 12, { align: 'right', alpha: 0.66, size: 13 })
+      hairline(ctx, cx - R - 8, cy - R - 6, cx - R + 18, cy - R + 14, 0.3)
+      const il = clamp((t - 4.2) / 0.7)
       ctx.globalAlpha = il
-      label(ctx, '里面的小球', cx + 30, innerY + 4, { align: 'left', alpha: 0.66, size: 13 })
-      label(ctx, '没有电', cx + 30, innerY + 24, { align: 'left', alpha: 0.85, size: 13.5, color: gold(0.8) })
+      label(ctx, '内球（绝缘杆托着）', cx - 152, innerY + 28, { align: 'right', alpha: 0.68, size: 13 })
+      hairline(ctx, cx - 148, innerY + 24, cx - 28, innerY + 6, 0.3, 0.8, [3, 5])
       ctx.globalAlpha = 1
-      label(ctx, '验电器 · 箔片不动', exx, ey + 108, { align: 'center', alpha: 0.62 * ext, size: 12.5 })
-      readout(ctx, 858, 250, '偏离平方反比的指数', '≤ 0.02', { alpha: clamp((t - 6.6) / 0.8), size: 30 })
+      label(ctx, '验电器', exx, ey + 108, { align: 'center', alpha: 0.66 * ext, size: 12.5 })
+      const wa = clamp((t - 0.5) / 0.5) * (1 - clamp((t - 2.0) / 0.6))
+      label(ctx, '导线', cx - 126, 296, { align: 'right', alpha: 0.62 * wa, size: 12.5 })
     }
 
     vignette(ctx, 1000, 460, 0.64)
@@ -590,9 +599,9 @@ export const greenScene: SceneDef = {
     }
 
     if (o.labels) {
-      label(ctx, '闭合曲面 S', cx, cy - 252, { align: 'center', alpha: 0.62 * clamp((t - 1.6) / 0.8), size: 13 })
-      label(ctx, 'n', cx + 238, cy - 132, { align: 'left', alpha: 0.6 * nl, size: 13 })
-      label(ctx, '格林定理', 846, 712, { align: 'left', alpha: 0.55 * clamp((t - 5.4) / 0.8), size: 13 })
+      label(ctx, '边界曲面 S', cx, cy - 250, { align: 'center', alpha: 0.66 * clamp((t - 1.6) / 0.8), size: 13.5 })
+      label(ctx, '外法线 n', cx + 236, cy - 150, { align: 'left', alpha: 0.64 * nl, size: 13 })
+      label(ctx, '区域 V', cx + 22, cy + 24, { align: 'left', alpha: 0.62 * dl, size: 13 })
     }
 
     vignette(ctx, 1010, 450, 0.64)

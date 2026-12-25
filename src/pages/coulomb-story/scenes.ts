@@ -1,24 +1,13 @@
 import type { SceneDef } from './StageCanvas'
-import {
-  bookScene,
-  canScene,
-  coverScene,
-  introScene,
-  mouldScene,
-  newtonScene,
-  paperScene,
-  priestleyScene,
-} from './scenes1'
+import { canScene, coverScene, dailyScene, introScene, newtonScene, priestleyScene } from './scenes1'
 import { armScene, gaussScene, greenScene, pendulumScene, poissonScene, shellScene } from './scenes2'
 import { DURATION as TORSION_DURATION, drawTorsion } from './torsionScene'
 
 export const SCENES: Record<string, SceneDef> = {
   cover: coverScene,
+  daily: dailyScene,
   intro: introScene,
   newton: newtonScene,
-  book: bookScene,
-  paper: paperScene,
-  mould: mouldScene,
   can: canScene,
   priestley: priestleyScene,
   arm: armScene,

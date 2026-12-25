@@ -1,0 +1,283 @@
+import type { CSSProperties } from 'react'
+
+/**
+ * 推导卡里的小图：普通论文插图那种线条图（墨线 + 细字），不做花哨动效。
+ * 另含罗比逊页的双对数示意图。
+ */
+
+const INK = '#4d3e2b'
+const SOFT = '#8b7553'
+const WASH = 'rgba(91, 74, 51, 0.06)'
+
+const txt: CSSProperties = {
+  fontFamily: "'Songti SC','STSong','Noto Serif SC',serif",
+  fill: INK,
+}
+const num: CSSProperties = {
+  fontFamily: "'Baskerville','Georgia','Times New Roman',serif",
+  fill: INK,
+}
+
+/* D1 · 为什么是平方：均匀发出，穿过的球面面积按 r² 长 */
+function FigD1() {
+  const O = { x: 46, y: 118 }
+  const rays = [-48, -30, -12, 6, 24]
+  const R1 = 70
+  const R2 = 118
+  const rad = (d: number) => (d * Math.PI) / 180
+  return (
+    <svg viewBox="0 0 380 170" className="cx-fig" aria-hidden="true">
+      <defs>
+        <clipPath id="cwD1">
+          <path
+            d={`M ${O.x} ${O.y} L ${O.x + 200 * Math.cos(rad(-50))} ${O.y + 200 * Math.sin(rad(-50))}
+                L ${O.x + 200 * Math.cos(rad(30))} ${O.y + 200 * Math.sin(rad(30))} Z`}
+          />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#cwD1)">
+        <circle cx={O.x} cy={O.y} r={R1} fill="none" stroke={INK} strokeWidth="1.2" />
+        <circle cx={O.x} cy={O.y} r={R2} fill="none" stroke={INK} strokeWidth="1.2" />
+      </g>
+      {rays.map((d) => (
+        <line
+          key={d}
+          x1={O.x}
+          y1={O.y}
+          x2={O.x + 132 * Math.cos(rad(d))}
+          y2={O.y + 132 * Math.sin(rad(d))}
+          stroke={INK}
+          strokeWidth="0.9"
+          strokeDasharray={d === -12 ? '4 3' : undefined}
+        />
+      ))}
+      <circle cx={O.x} cy={O.y} r="2.6" fill={INK} />
+      <text x={O.x - 10} y={O.y + 6} style={num} fontSize="13" fontStyle="italic">
+        O
+      </text>
+      {/* 两块小面 A1（内） A2（外），沿 0° 射线 */}
+      <line x1={O.x + R1} y1={O.y - 5} x2={O.x + R1} y2={O.y + 5} stroke={INK} strokeWidth="3" />
+      <line x1={O.x + R2} y1={O.y - 8} x2={O.x + R2} y2={O.y + 8} stroke={INK} strokeWidth="4" />
+      <text x={O.x + R1 - 6} y={O.y + 21} style={num} fontSize="12" fontStyle="italic">
+        A₁
+      </text>
+      <text x={O.x + R2 - 8} y={O.y + 24} style={num} fontSize="12" fontStyle="italic">
+        A₂
+      </text>
+      <text x={O.x + 62} y={O.y - 30} style={num} fontSize="13" fontStyle="italic">
+        r
+      </text>
+      <text x={O.x + 92} y={O.y - 56} style={num} fontSize="13" fontStyle="italic">
+        2r
+      </text>
+      <text x={230} y={44} style={txt} fontSize="12.5">
+        总量 Φ 不变
+      </text>
+      <text x={230} y={66} style={txt} fontSize="12.5">
+        同一块面积：
+      </text>
+      <text x={230} y={88} style={num} fontSize="15">
+        ∝ 1 / r²
+      </text>
+      <text x={230} y={110} style={txt} fontSize="11.5" fill={SOFT}>
+        距离 2r → 只剩 1/4
+      </text>
+    </svg>
+  )
+}
+
+/* D2 · 球壳：双锥两块小面，力 ∝ A/r² 恰相等反向 */
+function FigD2() {
+  const C = { x: 190, y: 86 }
+  const R = 72
+  const P = { x: 150, y: 86 }
+  // 双锥边界（与壳相交的近似点）
+  const ru = { x: 259.9, y: 68.7 }
+  const rd = { x: 259.9, y: 103.3 }
+  const lu = { x: 118.2, y: 80.7 }
+  const ld = { x: 118.2, y: 91.3 }
+  return (
+    <svg viewBox="0 0 380 170" className="cx-fig" aria-hidden="true">
+      {/* 壳（内外两圈） */}
+      <circle cx={C.x} cy={C.y} r={R} fill={WASH} stroke={INK} strokeWidth="1.5" />
+      <circle cx={C.x} cy={C.y} r={R - 4} fill="none" stroke={INK} strokeWidth="0.8" />
+      {/* 双锥 */}
+      <path d={`M ${P.x} ${P.y} L ${ru.x} ${ru.y} A ${R} ${R} 0 0 1 ${rd.x} ${rd.y} Z`} fill="rgba(91,74,51,0.08)" />
+      <path d={`M ${P.x} ${P.y} L ${lu.x} ${lu.y} A ${R} ${R} 0 0 0 ${ld.x} ${ld.y} Z`} fill="rgba(91,74,51,0.08)" />
+      <line x1={P.x} y1={P.y} x2={ru.x} y2={ru.y} stroke={INK} strokeWidth="0.9" />
+      <line x1={P.x} y1={P.y} x2={rd.x} y2={rd.y} stroke={INK} strokeWidth="0.9" />
+      <line x1={P.x} y1={P.y} x2={lu.x} y2={lu.y} stroke={INK} strokeWidth="0.9" />
+      <line x1={P.x} y1={P.y} x2={ld.x} y2={ld.y} stroke={INK} strokeWidth="0.9" />
+      {/* 中线 */}
+      <line x1={lu.x} y1={lu.y} x2={rd.x} y2={rd.y} stroke={SOFT} strokeWidth="0.8" strokeDasharray="3 3" />
+      {/* 两块小面加粗 */}
+      <path d={`M ${lu.x - 1} ${lu.y} A ${R} ${R} 0 0 0 ${ld.x - 1} ${ld.y}`} fill="none" stroke={INK} strokeWidth="3.2" />
+      <path d={`M ${ru.x + 1} ${ru.y} A ${R} ${R} 0 0 1 ${rd.x + 1} ${rd.y}`} fill="none" stroke={INK} strokeWidth="4.2" />
+      {/* P 点 */}
+      <circle cx={P.x} cy={P.y} r="2.6" fill={INK} />
+      <text x={P.x - 4} y={P.y - 10} style={num} fontSize="13" fontStyle="italic">
+        P
+      </text>
+      <text x={106} y={104} style={num} fontSize="12" fontStyle="italic">
+        A₁
+      </text>
+      <text x={266} y={88} style={num} fontSize="12" fontStyle="italic">
+        A₂
+      </text>
+      <text x={128} y={78} style={num} fontSize="11.5" fontStyle="italic">
+        r₁
+      </text>
+      <text x={196} y={72} style={num} fontSize="11.5" fontStyle="italic">
+        r₂
+      </text>
+      <text x={16} y={158} style={num} fontSize="13">
+        A₁ : A₂ = r₁² : r₂²
+      </text>
+      <text x={186} y={158} style={num} fontSize="13">
+        ⇒ A / r² 相同
+      </text>
+    </svg>
+  )
+}
+
+/* D3 · 扭秤：F·L = κθ */
+function FigD3() {
+  const P = { x: 186, y: 68 }
+  const L = 104
+  const th = (10 * Math.PI) / 180
+  const rEnd = { x: P.x + L * Math.cos(-th), y: P.y + L * Math.sin(-th) }
+  const lEnd = { x: P.x - L * Math.cos(-th), y: P.y - L * Math.sin(-th) }
+  return (
+    <svg viewBox="0 0 380 170" className="cx-fig" aria-hidden="true">
+      {/* 银丝 */}
+      <line x1={P.x} y1="12" x2={P.x} y2={P.y} stroke={INK} strokeWidth="1.1" />
+      <text x={P.x + 8} y="28" style={txt} fontSize="11.5">
+        银丝（κ）
+      </text>
+      {/* 水平参考 + 角弧 */}
+      <line x1={P.x} y1={P.y} x2={P.x + 112} y2={P.y} stroke={SOFT} strokeWidth="0.8" strokeDasharray="3 3" />
+      <path
+        d={`M ${P.x + 58} ${P.y} A 58 58 0 0 0 ${P.x + 58 * Math.cos(th)} ${P.y - 58 * Math.sin(th)}`}
+        fill="none"
+        stroke={INK}
+        strokeWidth="1"
+      />
+      <text x={P.x + 64} y={P.y - 8} style={num} fontSize="13" fontStyle="italic">
+        θ
+      </text>
+      {/* 横杆 */}
+      <line x1={lEnd.x} y1={lEnd.y} x2={rEnd.x} y2={rEnd.y} stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+      {/* 轴 */}
+      <circle cx={P.x} cy={P.y} r="3.6" fill={INK} />
+      {/* 配重与带电球 */}
+      <circle cx={lEnd.x} cy={lEnd.y} r="6.5" fill="none" stroke={INK} strokeWidth="1.4" />
+      <circle cx={rEnd.x} cy={rEnd.y} r="6" fill={INK} />
+      {/* 力 F：垂直于杆推球 */}
+      <line
+        x1={rEnd.x}
+        y1={rEnd.y}
+        x2={rEnd.x - 20 * Math.sin(th)}
+        y2={rEnd.y - 26 * Math.cos(th)}
+        stroke={INK}
+        strokeWidth="1.4"
+      />
+      <path
+        d={`M ${rEnd.x - 20 * Math.sin(th)} ${rEnd.y - 26 * Math.cos(th)}
+            l ${-6 * Math.cos(th)} ${6 * Math.sin(th) + 0}
+            m ${6 * Math.cos(th)} ${-6 * Math.sin(th)}
+            l ${6 * Math.cos(th)} ${-6 * Math.sin(th)}`}
+        stroke={INK}
+        strokeWidth="1.4"
+        fill="none"
+      />
+      <text x={rEnd.x - 4} y={rEnd.y - 32} style={num} fontSize="13" fontStyle="italic">
+        F
+      </text>
+      <text x={(P.x + rEnd.x) / 2 - 2} y={rEnd.y - 12} style={num} fontSize="12" fontStyle="italic">
+        L
+      </text>
+      <text x={lEnd.x - 26} y={lEnd.y + 18} style={txt} fontSize="11.5">
+        配重
+      </text>
+      <text x={16} y={158} style={num} fontSize="14">
+        F · L = κ · θ  ⇒  F ∝ θ
+      </text>
+    </svg>
+  )
+}
+
+/* D4 · 公式怎么拼出来：两块证据 → 一行公式 */
+function FigD4() {
+  return (
+    <svg viewBox="0 0 380 170" className="cx-fig" aria-hidden="true">
+      <rect x="10" y="10" width="172" height="52" rx="4" fill={WASH} stroke={INK} strokeWidth="0.9" />
+      <text x="96" y="28" textAnchor="middle" style={txt} fontSize="11.5" fill={SOFT}>
+        扭秤 1785 · 电摆 1787（测过）
+      </text>
+      <text x="96" y="50" textAnchor="middle" style={num} fontSize="16">
+        F ∝ 1 / r²
+      </text>
+      <rect x="198" y="10" width="172" height="52" rx="4" fill={WASH} stroke={INK} strokeWidth="0.9" />
+      <text x="284" y="28" textAnchor="middle" style={txt} fontSize="11.5" fill={SOFT}>
+        类比引力（假定，未测）
+      </text>
+      <text x="284" y="50" textAnchor="middle" style={num} fontSize="16">
+        F ∝ q₁ · q₂
+      </text>
+      <path d="M 96 62 V 76 H 190 V 94" fill="none" stroke={INK} strokeWidth="1" />
+      <path d="M 284 62 V 76 H 190" fill="none" stroke={INK} strokeWidth="1" />
+      <path d="M 190 96 l -4 -7 h 8 Z" fill={INK} />
+      <rect x="44" y="98" width="292" height="50" rx="4" fill="rgba(91,74,51,0.1)" stroke={INK} strokeWidth="1.2" />
+      <text x="190" y="131" textAnchor="middle" style={num} fontSize="22" fontStyle="italic">
+        F = k · q₁q₂ / r²
+      </text>
+      <text x="190" y="162" textAnchor="middle" style={txt} fontSize="11" fill={SOFT}>
+        k 由单位制定：SI 中 k = 1/(4πε₀)
+      </text>
+    </svg>
+  )
+}
+
+export function CardFig({ id }: { id: string }) {
+  if (id === 'D1') return <FigD1 />
+  if (id === 'D2') return <FigD2 />
+  if (id === 'D3') return <FigD3 />
+  if (id === 'D4') return <FigD4 />
+  return null
+}
+
+/* 罗比逊 · 双对数图（示意）：斜率 −2.06 对 参考 −2 */
+export function ChartLoglog() {
+  const lrs = [1.0, 1.32, 1.64, 1.96, 2.28]
+  const X = (lr: number) => 50 + (lr - 0.95) * 198
+  const Y = (lf: number) => 24 + -lf * 37.5
+  const fitted = lrs.map((lr) => ({ x: X(lr), y: Y(-0.6 - 2.06 * (lr - 1)) }))
+  const refA = { x: X(0.98), y: Y(-0.5 - 2 * (0.98 - 1)) }
+  const refB = { x: X(2.32), y: Y(-0.5 - 2 * (2.32 - 1)) }
+  const line = (pts: { x: number; y: number }[]) => pts.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ')
+  return (
+    <svg viewBox="0 0 380 188" className="cx-fig cx-fig--chart" aria-hidden="true">
+      {/* 坐标轴 */}
+      <path d="M 44 18 V 160 H 352" fill="none" stroke={INK} strokeWidth="1" />
+      <text x="346" y="176" textAnchor="end" style={num} fontSize="12" fontStyle="italic">
+        lg r
+      </text>
+      <text x="52" y="14" style={num} fontSize="12" fontStyle="italic">
+        lg F
+      </text>
+      {/* 参考斜率 −2 */}
+      <line x1={refA.x} y1={refA.y} x2={refB.x} y2={refB.y} stroke={SOFT} strokeWidth="1" strokeDasharray="4 3" />
+      {/* 实测拟合线 */}
+      <path d={line(fitted)} fill="none" stroke={INK} strokeWidth="1.6" />
+      {fitted.map((p, i) => (
+        <circle key={i} cx={p.x} cy={p.y} r="3.2" fill={INK} />
+      ))}
+      <text x={222} y={38} style={num} fontSize="12">
+        实测 −2.06
+      </text>
+      <text x={270} y={126} style={num} fontSize="12" fill={SOFT}>
+        参考 −2
+      </text>
+    </svg>
+  )
+}

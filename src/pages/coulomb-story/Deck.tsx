@@ -11,11 +11,13 @@ import {
   STEPS,
   type ExpoPage,
   type Page,
+  type SheetPage,
   type TableData,
 } from './data'
 import { isVideoUrl, slotUrl } from './media'
 import { SCENES } from './scenes'
 import { StageCanvas } from './StageCanvas'
+import { CardFig, ChartLoglog } from './figs'
 import './story.css'
 
 /* ── 行内小格式：**粗体** 与 `公式` ─────── */
@@ -157,13 +159,28 @@ function Drawer({ id, onClose }: { id: string; onClose: () => void }) {
           </button>
         </div>
         <h3 className="cx-drawer-title">{card.title}</h3>
-        <div className="cx-drawer-body">
-          {card.lines.map((l, k) => (
-            <p key={k} style={{ '--d': `${0.06 * k + 0.08}s` } as CSSProperties}>
-              {rich(l)}
-            </p>
-          ))}
-        </div>
+        {card.kind === 'deriv' ? (
+          <>
+            <div className="cx-drawer-fig">
+              <CardFig id={card.id} />
+            </div>
+            <ol className="cx-drawer-steps">
+              {card.lines.map((l, k) => (
+                <li key={k} style={{ '--d': `${0.06 * k + 0.08}s` } as CSSProperties}>
+                  {rich(l)}
+                </li>
+              ))}
+            </ol>
+          </>
+        ) : (
+          <div className="cx-drawer-body">
+            {card.lines.map((l, k) => (
+              <p key={k} style={{ '--d': `${0.06 * k + 0.08}s` } as CSSProperties}>
+                {rich(l)}
+              </p>
+            ))}
+          </div>
+        )}
         {card.foot ? <div className="cx-drawer-foot">{card.foot}</div> : null}
       </aside>
     </>
@@ -201,6 +218,61 @@ function Intro() {
         <p className="cx-intro-sub">1733 年，杜菲分清了这两种电：同性相斥，异性相吸。</p>
         <p className="cx-intro-q">那离远一点呢？远一倍，力还剩多少——一半？三分之一？还是只剩四分之一？</p>
       </div>
+    </div>
+  )
+}
+
+function Daily() {
+  return (
+    <div className="cx-page">
+      <div className="cx-stage">
+        <StageCanvas scene={SCENES.daily} />
+      </div>
+      <div className="cx-veil cx-veil--daily" />
+      <header className="cx-head cx-head--daily">
+        <div>
+          <div className="cx-kicker">先看几件身边的小事</div>
+        </div>
+      </header>
+      <div className="cx-copy cx-copy--daily">
+        <p className="cx-lead">这些噼啪、吸住的小事，很多人都碰见过。</p>
+        <p className="cx-daily-line">它们都是电：两样东西一摩擦，就带上了电。</p>
+      </div>
+    </div>
+  )
+}
+
+function SheetPage({ page, onCard }: { page: SheetPage; onCard: (id: string) => void }) {
+  const p = PEOPLE[page.person]
+  return (
+    <div className="cx-page cx-sheetpage">
+      <div className="cx-sheet-bg" />
+      <article className="cx-sheet">
+        <header className="cx-sheet-head">
+          <div className="cx-avatar cx-sheet-avatar">
+            <Portrait id={p.id} />
+          </div>
+          <div className="cx-sheet-kicker">{page.kicker}</div>
+          {page.formula ? <div className="cx-sheet-formula">{page.formula}</div> : null}
+        </header>
+        {page.lead ? <p className="cx-sheet-lead">{rich(page.lead)}</p> : null}
+        <div className="cx-sheet-body">
+          {page.body.map((t, k) => (
+            <p key={k}>{rich(t)}</p>
+          ))}
+        </div>
+        {page.closing ? <p className="cx-sheet-closing">{rich(page.closing)}</p> : null}
+        {page.note ? <p className="cx-sheet-note">{rich(page.note)}</p> : null}
+        {page.tools && page.tools.length > 0 ? (
+          <div className="cx-tools cx-tools--ink">
+            {page.tools.map((id) => (
+              <button key={id} type="button" className="cx-tool cx-tool--ink" onClick={() => onCard(id)}>
+                {CARDS[id].kind === 'deriv' ? '推导' : '旁记'} <span className="cx-tool-arrow">▸</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </article>
     </div>
   )
 }
@@ -277,10 +349,34 @@ function ExpoView({ page, onCard }: { page: ExpoPage; onCard: (id: string) => vo
       <div className="cx-copy">
         {page.lead ? <p className="cx-lead">{rich(page.lead)}</p> : null}
         {page.formula ? <div className="cx-formula">{page.formula}</div> : null}
+        {page.steps && page.steps.length > 0 ? (
+          <ol className="cx-stepslist">
+            {page.steps.map((st, k) => (
+              <li key={k}>
+                <i>{k + 1}</i>
+                <span>{rich(st)}</span>
+              </li>
+            ))}
+          </ol>
+        ) : null}
         {page.table ? <Ledger tab={page.table} /> : null}
-        {page.body.length > 0 ? (
+        {page.chart === 'robison' ? (
+          <figure className="cx-chartfig">
+            <ChartLoglog />
+            <figcaption>双对数图（示意，虚线为 −2）</figcaption>
+          </figure>
+        ) : null}
+        {page.body && page.body.length > 0 ? (
           <div className="cx-body">
             {page.body.map((t, k) => (
+              <p key={k}>{rich(t)}</p>
+            ))}
+          </div>
+        ) : null}
+        {page.formulaBlock ? <div className="cx-formulablock">{page.formulaBlock}</div> : null}
+        {page.after && page.after.length > 0 ? (
+          <div className="cx-body cx-body--after">
+            {page.after.map((t, k) => (
               <p key={k}>{rich(t)}</p>
             ))}
           </div>
@@ -624,13 +720,13 @@ export default function CoulombStory() {
     let n = 0
     for (let k = 0; k <= i; k++) {
       const p = PAGES[k]
-      if (p.kind === 'expo' && p.floor) n = Math.max(n, p.floor)
+      if ((p.kind === 'expo' || p.kind === 'sheet') && p.floor) n = Math.max(n, p.floor)
     }
     return n
   }, [i])
 
   const onPaper = PAPER_KINDS.includes(page.kind)
-  const showAxis = !onPaper && page.kind !== 'cover' && page.kind !== 'intro'
+  const showAxis = !onPaper && page.kind !== 'cover' && page.kind !== 'intro' && page.kind !== 'daily'
   const showNav = page.kind !== 'cover' && page.kind !== 'transition'
   const isLast = i === PAGES.length - 1
 
@@ -639,8 +735,14 @@ export default function CoulombStory() {
     case 'cover':
       body = <Cover onEnter={goNext} />
       break
+    case 'daily':
+      body = <Daily />
+      break
     case 'intro':
       body = <Intro />
+      break
+    case 'sheet':
+      body = <SheetPage page={page} onCard={(id) => setDrawer(id)} />
       break
     case 'transition':
       body = <Transition line={page.line} k={i} />

@@ -187,6 +187,13 @@
   bottom: clamp(62px, 9.4vh, 92px);
   z-index: 6;
   width: min(388px, 32vw);
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-right: 2px;
+}
+.cx-copy::-webkit-scrollbar {
+  display: none;
 }
 
 .cx-lead {
@@ -880,7 +887,8 @@
   animation: cx-rise 0.5s ease both;
   animation-delay: var(--d, 0s);
 }
-.cx-drawer-body code {
+.cx-drawer-body code,
+.cx-drawer-steps code {
   font-family: var(--num);
   font-size: 1.04em;
   color: #7a5a26;
@@ -1621,5 +1629,396 @@
     animation-duration: 0.001s !important;
     animation-delay: 0s !important;
     transition-duration: 0.001s !important;
+  }
+}
+
+
+/* ─────────────────────────────────────────
+ * 第二轮：日常现象页、稿纸页、步骤表、小图、字重
+ * ───────────────────────────────────────── */
+
+/* 字重整体略加粗一点，字更有质感 */
+.cx-root {
+  font-weight: 500;
+}
+.cx-cover-title,
+.cx-sum-title,
+.cx-paper-title,
+.cx-person-name {
+  font-weight: 600;
+  -webkit-text-stroke: 0.35px currentColor;
+}
+.cx-lead,
+.cx-sheet-lead,
+.cx-drawer-title {
+  font-weight: 600;
+  -webkit-text-stroke: 0.3px currentColor;
+}
+.cx-body,
+.cx-body p,
+.cx-body--after,
+.cx-key,
+.cx-quote p,
+.cx-sum-col p,
+.cx-sheet-body,
+.cx-sheet-body p,
+.cx-drawer-body p,
+.cx-drawer-steps li,
+.cx-paper-in p,
+.cx-card-line,
+.cx-card-name,
+.cx-match-item,
+.cx-match-msg,
+.cx-stepslist li,
+.cx-daily-line {
+  -webkit-text-stroke: 0.22px currentColor;
+}
+.cx-formula,
+.cx-formulablock {
+  font-weight: 600;
+  -webkit-text-stroke: 0.3px currentColor;
+}
+.cx-table td {
+  -webkit-text-stroke: 0.25px currentColor;
+}
+
+/* 行内步骤（①②③…） */
+.cx-stepslist {
+  list-style: none;
+  margin: 2px 0 12px;
+  padding: 0;
+}
+.cx-stepslist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: clamp(13.5px, 0.98vw, 15px);
+  line-height: 1.8;
+  color: rgba(236, 229, 214, 0.9);
+}
+.cx-stepslist i {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 4.5px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 182, 118, 0.58);
+  color: #e8cd92;
+  font-family: var(--num);
+  font-style: normal;
+  font-size: 11px;
+  line-height: 17px;
+  text-align: center;
+}
+.cx-stepslist span {
+  flex: 1;
+  min-width: 0;
+}
+.cx-stepslist code {
+  font-family: var(--num);
+  color: #f0d9a4;
+  white-space: nowrap;
+}
+
+/* 小图：双对数图 */
+.cx-chartfig {
+  margin: 6px 0 12px;
+}
+.cx-chartfig svg {
+  display: block;
+  width: 84%;
+  margin: 0 auto;
+  height: auto;
+}
+.cx-chartfig figcaption {
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(236, 229, 214, 0.48);
+}
+
+/* 公式块（格林定理） */
+.cx-formulablock {
+  margin: 10px 0 14px;
+  padding: 11px 14px;
+  border-left: 2px solid rgba(214, 182, 118, 0.55);
+  background: rgba(12, 26, 44, 0.5);
+  font-family: var(--num);
+  font-size: clamp(13px, 1.02vw, 15.5px);
+  line-height: 1.85;
+  color: #f2dcaa;
+  letter-spacing: 0.01em;
+  white-space: pre-line;
+  overflow-x: auto;
+}
+.cx-body--after {
+  margin-top: 0;
+}
+
+/* 推导卡里的图与编号步骤 */
+.cx-drawer-fig {
+  margin: 2px 0 18px;
+  padding: 10px 6px 6px;
+  border: 1px solid rgba(110, 84, 50, 0.26);
+  border-radius: 4px;
+  background: rgba(255, 250, 238, 0.42);
+}
+.cx-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cx-drawer-steps {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  counter-reset: cxst;
+}
+.cx-drawer-steps li {
+  position: relative;
+  counter-increment: cxst;
+  margin: 0 0 14px;
+  padding-left: 30px;
+  font-size: 14.5px;
+  line-height: 1.92;
+  color: #3a2e1f;
+  animation: cx-rise 0.5s ease both;
+  animation-delay: var(--d, 0s);
+}
+.cx-drawer-steps li::before {
+  content: counter(cxst);
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(130, 96, 50, 0.62);
+  font-family: var(--num);
+  font-size: 11px;
+  line-height: 17px;
+  text-align: center;
+  color: #7a5a2e;
+}
+.cx-drawer-steps b {
+  color: #231a0f;
+  font-weight: 700;
+}
+
+/* 日常现象页 */
+.cx-veil--daily {
+  background:
+    linear-gradient(to top, rgba(4, 9, 16, 0.88) 0%, rgba(4, 9, 16, 0.46) 24%, rgba(4, 9, 16, 0) 42%),
+    linear-gradient(to bottom, rgba(4, 9, 16, 0.55) 0%, rgba(4, 9, 16, 0) 26%);
+}
+.cx-copy--daily {
+  bottom: clamp(66px, 9vh, 94px);
+  width: min(600px, 52vw);
+}
+.cx-daily-line {
+  margin: 0;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.9;
+  color: rgba(236, 229, 214, 0.74);
+}
+
+/* 稿纸页：字直接写在旧纸上 */
+.cx-sheetpage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a1522;
+  overflow: hidden;
+}
+.cx-sheet-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(92% 86% at 50% 42%, #1b2d45 0%, #0f1d30 45%, #07121f 100%);
+}
+.cx-sheet-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(48% 46% at 50% 48%, rgba(255, 220, 160, 0.11), transparent 72%);
+}
+.cx-sheet {
+  position: relative;
+  width: min(880px, calc(100vw - 14vw));
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  margin-top: 22px;
+  padding: clamp(28px, 4.6vh, 50px) clamp(26px, 4.2vw, 60px) clamp(28px, 4.4vh, 44px);
+  background:
+    radial-gradient(120% 90% at 16% 6%, rgba(255, 250, 236, 0.78), rgba(255, 250, 236, 0) 55%),
+    radial-gradient(90% 80% at 94% 98%, rgba(150, 118, 74, 0.24), rgba(150, 118, 74, 0) 62%),
+    linear-gradient(180deg, #f3ead6 0%, #ece1c8 55%, #e4d6b9 100%);
+  color: #2f2519;
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 26px 70px rgba(0, 0, 0, 0.52),
+    0 2px 0 rgba(90, 70, 40, 0.35);
+  transform: rotate(-0.35deg);
+  animation: cx-rise 0.95s cubic-bezier(0.16, 0.8, 0.3, 1) both;
+}
+.cx-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(116, 92, 58, 0.06) 0,
+    rgba(116, 92, 58, 0.06) 1px,
+    transparent 1px,
+    transparent 36px
+  );
+  opacity: 0.55;
+}
+.cx-sheet > * {
+  position: relative;
+}
+.cx-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: clamp(18px, 3.2vh, 30px);
+  border-bottom: 1px solid rgba(110, 84, 50, 0.32);
+}
+.cx-sheet-avatar {
+  width: 50px;
+  height: 50px;
+  border-color: rgba(120, 90, 50, 0.55);
+}
+.cx-sheet-kicker {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: #8a6433;
+  font-weight: 500;
+}
+.cx-sheet-formula {
+  margin-left: auto;
+  padding-right: 10px;
+  font-family: var(--num);
+  font-style: italic;
+  font-size: clamp(22px, 2.3vw, 33px);
+  color: #7a5228;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+.cx-sheet-lead {
+  margin: 0 0 0.5em;
+  font-size: clamp(21px, 1.9vw, 28px);
+  line-height: 1.65;
+  letter-spacing: 0.03em;
+  color: #2a2115;
+}
+.cx-sheet-body {
+  font-size: clamp(15.5px, 1.16vw, 18.5px);
+  line-height: 2.05;
+  letter-spacing: 0.015em;
+  color: #33281a;
+}
+.cx-sheet-body p {
+  margin: 0 0 0.62em;
+}
+.cx-sheet-body p:last-child {
+  margin-bottom: 0;
+}
+.cx-sheet-body b {
+  font-weight: 700;
+  color: #1f170d;
+}
+.cx-sheet-body code {
+  font-family: var(--num);
+  font-size: 1.02em;
+  color: #7a4a1c;
+  background: rgba(120, 86, 40, 0.12);
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.cx-sheet-closing {
+  margin: 1.1em 0 0;
+  padding-top: 0.8em;
+  border-top: 1px solid rgba(110, 84, 50, 0.3);
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  color: #5c3f1f;
+  -webkit-text-stroke: 0.3px currentColor;
+}
+.cx-sheet-note {
+  margin: 0.8em 0 0;
+  font-size: 12.5px;
+  color: #7c6a50;
+}
+.cx-tools--ink {
+  margin-top: 18px;
+}
+.cx-tool--ink {
+  color: #6a4c22;
+  border-color: rgba(120, 86, 40, 0.55);
+  background: rgba(255, 250, 240, 0.45);
+}
+.cx-tool--ink:hover {
+  color: #38260e;
+  border-color: rgba(90, 62, 26, 0.85);
+  background: rgba(255, 250, 240, 0.9);
+}
+
+/* ── 手机（新块） ───────────────────── */
+@media (max-width: 760px) {
+  .cx-veil--daily {
+    background: linear-gradient(to top, rgba(4, 9, 16, 0.92) 0%, rgba(4, 9, 16, 0.62) 26%, rgba(4, 9, 16, 0) 46%);
+  }
+  .cx-copy--daily {
+    left: 18px;
+    right: 18px;
+    width: auto;
+  }
+  .cx-sheet {
+    width: calc(100vw - 26px);
+    max-height: calc(100vh - 120px);
+    margin-top: 12px;
+    padding: 22px 20px 26px;
+    transform: none;
+  }
+  .cx-sheet-head {
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .cx-sheet-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .cx-sheet-formula {
+    font-size: 21px;
+    padding-right: 2px;
+  }
+  .cx-sheet-lead {
+    font-size: 19px;
+  }
+  .cx-sheet-body {
+    font-size: 15px;
+    line-height: 1.95;
+  }
+  .cx-sheet-closing {
+    font-size: 15.5px;
+  }
+  .cx-formulablock {
+    font-size: 12.5px;
+    padding: 9px 10px;
+  }
+  .cx-stepslist li {
+    font-size: 13.2px;
+  }
+  .cx-drawer-steps li {
+    font-size: 13.5px;
+    line-height: 1.85;
   }
 }

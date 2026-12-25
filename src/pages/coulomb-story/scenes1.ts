@@ -767,14 +767,193 @@ export const priestleyScene: SceneDef = {
     }
 
     if (o.labels) {
-      label(ctx, '罐里的小球：不带电', lx, by + 46, { align: 'center', alpha: 0.64, size: 13 })
-      label(ctx, '球壳剖面', sx, by - R - 30, { align: 'center', alpha: 0.64, size: 13 })
-      label(ctx, '壳内任一点 P', sx + 32, by + R + 34, { align: 'left', alpha: 0.6, size: 12.5 })
-      hairline(ctx, sx + 28, by + R + 32, sx + 4, by + 14, 0.3)
-      label(ctx, '两边抵消', sx, by + R + 70, { align: 'center', alpha: 0.55, size: 12.5 })
+      label(ctx, '银罐里的小球：不带电', lx, by + 50, { align: 'center', alpha: 0.72, size: 13.5 })
+      label(ctx, '均匀球壳：内任一点受力抵消', sx, by - R - 32, { align: 'center', alpha: 0.72, size: 13.5 })
+      label(ctx, '壳内一点 P', sx + 40, by + R + 36, { align: 'left', alpha: 0.66, size: 13 })
+      hairline(ctx, sx + 36, by + R + 32, sx + 4, by + 14, 0.32)
+      label(ctx, '各方向的力两两抵消', sx, by + R + 70, { align: 'center', alpha: 0.6, size: 12.5 })
     }
 
     vignette(ctx, 1010, 450, 0.64)
     grain(ctx, 0.45)
+  },
+}
+
+
+/* ────────────────────────────────────────
+ * 先看几件身边的小事：梳头 / 脱毛衣 / 气球吸纸 / 碰门把
+ * ──────────────────────────────────────── */
+export const dailyScene: SceneDef = {
+  frame: { x: 40, y: 236, w: 1520, h: 390 },
+  draw(ctx, t, o) {
+    sceneBg(ctx, 800, 420)
+    dust(ctx, t, 77, { x: 80, y: 180, w: 1440, h: 480 })
+    const cy = 372
+    const xs = [232, 608, 984, 1360]
+
+    /* ① 梳头：头发被梳子拉得飘起来 */
+    {
+      const x = xs[0]
+      ctx.save()
+      ctx.translate(x - 8, cy - 58)
+      ctx.rotate(-0.16)
+      ctx.fillStyle = '#c9a15c'
+      ctx.beginPath()
+      ctx.roundRect(-58, -12, 116, 22, 5)
+      ctx.fill()
+      ctx.fillStyle = 'rgba(40,26,10,0.45)'
+      for (let i = 0; i < 12; i++) {
+        ctx.fillRect(-52 + i * 9.4, 8, 3, 24)
+      }
+      ctx.restore()
+      for (let i = 0; i < 9; i++) {
+        const hx = x - 44 + i * 10.5
+        const sway = Math.sin(t * 1.6 + i * 0.7) * 3
+        ctx.strokeStyle = `rgba(198,162,112,${0.82 - i * 0.03})`
+        ctx.lineWidth = 1.6
+        ctx.beginPath()
+        ctx.moveTo(hx, cy - 34)
+        ctx.quadraticCurveTo(hx - 4 + sway, cy + 10, hx + 2 - sway, cy + 46 + (i % 3) * 6)
+        ctx.stroke()
+      }
+      spark(ctx, x + 18, cy - 44, 9, 0.35 + 0.25 * Math.sin(t * 3 + 1), t, 3)
+      spark(ctx, x - 16, cy - 52, 7, 0.3 + 0.2 * Math.sin(t * 2.6 + 2), t, 6)
+      if (o.labels) label(ctx, '梳头，头发飘起来', x, cy + 146, { align: 'center', alpha: 0.74, size: 13.5 })
+    }
+
+    /* ② 脱毛衣：噼啪火花 */
+    {
+      const x = xs[1]
+      ctx.save()
+      ctx.translate(x, cy + 4)
+      const sg = ctx.createLinearGradient(0, -60, 0, 70)
+      sg.addColorStop(0, '#4a6a70')
+      sg.addColorStop(1, '#223c46')
+      ctx.fillStyle = sg
+      ctx.beginPath()
+      ctx.roundRect(-42, -50, 84, 104, 16)
+      ctx.fill()
+      ctx.save()
+      ctx.translate(-46, -30)
+      ctx.rotate(0.55)
+      ctx.beginPath()
+      ctx.roundRect(-20, 0, 26, 74, 10)
+      ctx.fill()
+      ctx.restore()
+      ctx.save()
+      ctx.translate(46, -30)
+      ctx.rotate(-0.55)
+      ctx.beginPath()
+      ctx.roundRect(-6, 0, 26, 74, 10)
+      ctx.fill()
+      ctx.restore()
+      ctx.fillStyle = 'rgba(8,16,24,0.78)'
+      ctx.beginPath()
+      ctx.ellipse(0, -48, 18, 7, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.strokeStyle = 'rgba(210,230,236,0.12)'
+      ctx.lineWidth = 1
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath()
+        ctx.moveTo(-34 + i * 13, -44)
+        ctx.lineTo(-34 + i * 13, 48)
+        ctx.stroke()
+      }
+      ctx.restore()
+      for (let i = 0; i < 4; i++) {
+        const k = (t * 1.7 + i * 0.9) % 2.4
+        const a = 0.5 * Math.max(0, Math.sin((k / 2.4) * Math.PI))
+        spark(ctx, x - 80 + i * 44, cy - 64 - (i % 2) * 16, 10 + (i % 3) * 3, a, t, i * 3 + 2)
+      }
+      if (o.labels) label(ctx, '脱毛衣，噼啪冒火花', x, cy + 146, { align: 'center', alpha: 0.74, size: 13.5 })
+    }
+
+    /* ③ 气球吸纸屑 */
+    {
+      const x = xs[2]
+      const bx = x - 12
+      const by = cy - 14 + Math.sin(t * 1.2) * 4
+      const bg = ctx.createRadialGradient(bx - 16, by - 22, 4, bx, by, 58)
+      bg.addColorStop(0, '#e79a83')
+      bg.addColorStop(0.55, '#b4553f')
+      bg.addColorStop(1, '#5c2418')
+      ctx.fillStyle = bg
+      ctx.beginPath()
+      ctx.ellipse(bx, by, 44, 54, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.strokeStyle = 'rgba(255,232,214,0.42)'
+      ctx.lineWidth = 3
+      ctx.beginPath()
+      ctx.ellipse(bx - 12, by - 14, 16, 24, -0.5, Math.PI * 1.05, Math.PI * 1.55)
+      ctx.stroke()
+      ctx.fillStyle = '#7a2f20'
+      ctx.beginPath()
+      ctx.moveTo(bx - 6, by + 53)
+      ctx.lineTo(bx + 6, by + 53)
+      ctx.lineTo(bx, by + 64)
+      ctx.closePath()
+      ctx.fill()
+      ctx.strokeStyle = 'rgba(214,182,118,0.4)'
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.moveTo(bx, by + 64)
+      ctx.quadraticCurveTo(bx + 12 + Math.sin(t * 1.3) * 5, by + 92, bx - 2, by + 118)
+      ctx.stroke()
+      for (let i = 0; i < 10; i++) {
+        const ang = -0.9 + i * 0.24 + (i % 3) * 0.05
+        const phase = (t * 0.24 + i * 0.137) % 1
+        const dist = 92 - phase * 58
+        const px = bx + Math.cos(ang) * dist
+        const py = by + 22 + Math.sin(ang) * dist * 0.5 + (i % 2) * 10
+        ctx.save()
+        ctx.translate(px, py)
+        ctx.rotate(i * 0.9 + t * 0.6)
+        ctx.fillStyle = `rgba(238,226,200,${0.35 + 0.5 * (1 - phase * 0.5)})`
+        ctx.fillRect(-3.5, -2.5, 7, 5)
+        ctx.restore()
+      }
+      if (o.labels) label(ctx, '气球吸起碎纸屑', x - 6, cy + 146, { align: 'center', alpha: 0.74, size: 13.5 })
+    }
+
+    /* ④ 碰金属门把 */
+    {
+      const x = xs[3]
+      ctx.save()
+      ctx.translate(x, cy)
+      const dg = ctx.createLinearGradient(-80, 0, 60, 0)
+      dg.addColorStop(0, '#2b2a2e')
+      dg.addColorStop(1, '#171a20')
+      ctx.fillStyle = dg
+      ctx.beginPath()
+      ctx.roundRect(-88, -92, 132, 180, 4)
+      ctx.fill()
+      ctx.strokeStyle = 'rgba(214,182,118,0.16)'
+      ctx.lineWidth = 1
+      ctx.strokeRect(-76, -80, 108, 70)
+      ctx.strokeRect(-76, 0, 108, 74)
+      ctx.fillStyle = '#8a6c36'
+      ctx.beginPath()
+      ctx.ellipse(48, -8, 11, 18, 0, 0, Math.PI * 2)
+      ctx.fill()
+      const kg = ctx.createRadialGradient(60, -14, 2, 68, -6, 22)
+      kg.addColorStop(0, '#ffeab8')
+      kg.addColorStop(0.5, '#caa45c')
+      kg.addColorStop(1, '#5c4318')
+      ctx.fillStyle = kg
+      ctx.beginPath()
+      ctx.ellipse(68, -6, 19, 16, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.restore()
+      ctx.fillStyle = 'rgba(214,178,140,0.9)'
+      ctx.beginPath()
+      ctx.ellipse(x + 110, cy - 14, 17, 9, 0.25, 0, Math.PI * 2)
+      ctx.fill()
+      spark(ctx, x + 84, cy - 18, 11, 0.55 + 0.35 * Math.sin(t * 4), t, 9)
+      if (o.labels) label(ctx, '碰金属门把，被电一下', x, cy + 146, { align: 'center', alpha: 0.74, size: 13.5 })
+    }
+
+    vignette(ctx, 800, 400, 0.62)
+    grain(ctx, 0.45)
+    fadeIn(ctx, t)
   },
 }
